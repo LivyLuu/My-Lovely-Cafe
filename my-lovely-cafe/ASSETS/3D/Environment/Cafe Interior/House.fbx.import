@@ -39,9 +39,19 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"Light": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/M_light.tres",
+"use_external/path": "uid://dx6dejidsxo3q"
+},
+"Tables": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/House/m_table.tres",
+"use_external/path": "uid://dt6rp2g05lma"
+},
 "Window": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://ASSETS/Materials/m_glass.tres",
+"use_external/fallback_path": "res://ASSETS/3D/Cats/Materials/m_glass.tres",
 "use_external/path": "uid://bm41pa800v0up"
 }
 }

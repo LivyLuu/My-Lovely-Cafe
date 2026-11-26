@@ -36,13 +36,14 @@
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
-[sub_resource type="Sky" id="Sky_yk7y5"]
+[sub_resource type="Sky" id="Sky_ob17w"]
 sky_material = SubResource("ProceduralSkyMaterial_gwwsu")
 
 [sub_resource type="Environment" id="Environment_r8ipk"]
 background_mode = 2
-sky = SubResource("Sky_yk7y5")
+sky = SubResource("Sky_ob17w")
 tonemap_mode = 2
+glow_enabled = true
 
 [sub_resource type="Resource" id="Resource_rmk41"]
 script = ExtResource("19_ob17w")
@@ -150,7 +151,7 @@ coffee_maker = NodePath("../STATIONS/Coffee Maker")
 [node name="UI" type="Node" parent="." unique_id=45341639]
 
 [node name="Viewport2Din3D" parent="UI" unique_id=1046643593 instance=ExtResource("7_klqu3")]
-transform = Transform3D(-2.1855694e-10, 0, 0.005, 0, 0.005, 0, -0.005, 0, -2.1855694e-10, -8.110741, 2.177468, -5.964712)
+transform = Transform3D(0.005, 0, 2.3283064e-10, 0, 0.005, 0, -2.3283064e-10, 0, 0.005, -6.8384633, 2.177468, -10.066364)
 screen_size = Vector2(640, 360)
 scene = ExtResource("8_joe64")
 viewport_size = Vector2(640, 360)
@@ -172,7 +173,8 @@ texture = ExtResource("10_lcw5u")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4612856, 0)
 visible = false
 
-[node name="House" parent="ENVIRONMENT" unique_id=1829617261 instance=ExtResource("3_n71f8")]
+[node name="House" parent="ENVIRONMENT" unique_id=1882235024 instance=ExtResource("3_n71f8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.905, 0)
 
 [node name="Glowy Dust" parent="ENVIRONMENT" unique_id=2031279548 instance=ExtResource("6_5ahwy")]
 
@@ -189,6 +191,55 @@ right_controller = NodePath("../../XROrigin3D/RightHand")
 
 [node name="Grandpa Cat" parent="ENVIRONMENT" unique_id=279397168 instance=ExtResource("20_ob17w")]
 transform = Transform3D(0.12208354, 0, -0.118303046, 0, 0.17, 0, 0.118303046, 0, 0.12208354, -5.8297267, 1.0433257, -9.393576)
+
+[node name="Skeleton3D" parent="ENVIRONMENT/Grandpa Cat/KittyCar/Armature" parent_id_path=PackedInt32Array(279397168, 573715638, 2070347157) index="0" unique_id=1647141428]
+bones/0/position = Vector3(0.013916016, 1.3218534, -0.5556104)
+bones/0/rotation = Quaternion(0.7223649, -0.010126795, -0.010126786, 0.69136375)
+bones/1/position = Vector3(-0.00012729577, 0.20255023, -0.00888557)
+bones/1/rotation = Quaternion(-0.008242861, -1.164892e-08, 0.00011809021, 0.999966)
+bones/2/position = Vector3(-9.0221874e-10, 0.77210426, 2.3993198e-07)
+bones/2/rotation = Quaternion(-0.14011304, 0.014208423, 0.0018129133, 0.9900319)
+bones/3/rotation = Quaternion(-0.4953627, -4.4665416e-08, -2.8007928e-08, 0.86868626)
+bones/7/rotation = Quaternion(0.00047104145, -0.41854206, -0.31499416, 0.8518222)
+bones/8/rotation = Quaternion(-0.13267675, 0.22837347, 0.2737479, 0.92482674)
+bones/9/rotation = Quaternion(0.00047095408, 0.41854227, 0.31499425, 0.851822)
+bones/10/rotation = Quaternion(-0.13267669, -0.22837341, -0.27374792, 0.9248268)
+bones/15/rotation = Quaternion(0.24892628, 0.26259083, -0.05732218, 0.93048155)
+bones/18/rotation = Quaternion(0.23219222, 0.25185907, 0.028789317, 0.9390554)
+bones/22/rotation = Quaternion(0.15583201, 0.21976745, 0.17186342, 0.94756615)
+bones/25/rotation = Quaternion(-0.3564767, -0.59914684, -0.45091698, 0.5573341)
+bones/26/rotation = Quaternion(-0.024450663, -0.038729805, -0.024578296, 0.9986481)
+bones/29/rotation = Quaternion(0.31367323, 0.70314884, 0.5291886, -0.3565814)
+bones/30/rotation = Quaternion(-0.14631829, -0.27775842, -0.0042175194, 0.9494332)
+bones/33/position = Vector3(-0.39736632, 0.33410355, 0.47724634)
+bones/37/position = Vector3(-0.40195498, 0.26170504, 0.4900096)
+bones/37/rotation = Quaternion(-0.31367323, 0.70314896, 0.52918845, 0.3565813)
+bones/41/position = Vector3(0.4568366, 0.5456439, 0.08689679)
+bones/41/rotation = Quaternion(0.8116818, -0.06621565, -0.00844876, 0.5802731)
+bones/42/rotation = Quaternion(-0.15304343, 0.0052809287, 0.009363885, 0.988161)
+bones/43/rotation = Quaternion(-0.4665866, 0.06808561, -0.01254173, 0.8817619)
+bones/44/position = Vector3(-0.49048397, 0.5456438, 0.086896636)
+bones/44/rotation = Quaternion(0.81168175, 0.06621567, 0.008448902, 0.5802731)
+bones/45/rotation = Quaternion(-0.15304324, -0.0052810083, -0.009363858, 0.988161)
+bones/46/rotation = Quaternion(-0.46658695, -0.06808576, 0.012541764, 0.88176167)
+bones/47/position = Vector3(-0.012515206, -0.4965484, -0.426021)
+bones/47/rotation = Quaternion(0.9966292, 0.0003380712, -0.014285537, 0.08078436)
+bones/48/rotation = Quaternion(0.22020623, -8.211275e-05, -0.0004991364, 0.9754532)
+bones/49/rotation = Quaternion(0.34344366, 1.40022705e-08, -8.0595495e-09, 0.9391733)
+bones/50/rotation = Quaternion(0.20455077, 1.7144563e-08, 1.8679582e-09, 0.97885597)
+bones/51/rotation = Quaternion(0.32357192, 2.5829705e-08, 1.7455138e-08, 0.9462036)
+bones/52/rotation = Quaternion(0.27354005, 1.5490079e-08, 2.6628491e-08, 0.9618606)
+bones/53/rotation = Quaternion(0.4725001, -5.982168e-09, 5.03989e-08, 0.8813306)
+bones/54/rotation = Quaternion(0.41855428, -3.2764163e-08, 2.6703935e-08, 0.9081918)
+bones/55/rotation = Quaternion(0.32114255, -3.067118e-08, -1.4973337e-09, 0.9470309)
+bones/56/position = Vector3(0.4919469, -0.20496665, -0.28934172)
+bones/56/rotation = Quaternion(0.7103031, -0.070381, -0.008632625, 0.70031524)
+bones/57/rotation = Quaternion(-0.14502141, 0.015446358, 0.00061938533, 0.98930776)
+bones/58/rotation = Quaternion(-0.4665866, 0.068085656, -0.012541759, 0.8817619)
+bones/59/position = Vector3(-0.5421982, -0.20431706, -0.25971884)
+bones/59/rotation = Quaternion(0.71030307, 0.08995836, -0.012148778, 0.69801825)
+bones/60/rotation = Quaternion(-0.1450214, -0.015446402, -0.0006193881, 0.98930776)
+bones/61/rotation = Quaternion(-0.46658656, -0.06808556, 0.0125417365, 0.8817619)
 
 [node name="XROrigin3D" parent="." unique_id=1179157175 instance=ExtResource("3_r8ipk")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.2292347, 0, -6.6518846)
@@ -251,6 +302,8 @@ transform = Transform3D(0.69049114, 0, 0.72334087, 0, 1, 0, -0.72334087, 0, 0.69
 
 [node name="AudioStreamPlayer3D" parent="." unique_id=2099111245 instance=ExtResource("24_xfgne")]
 
+[editable path="ENVIRONMENT/Grandpa Cat"]
+[editable path="ENVIRONMENT/Grandpa Cat/KittyCar"]
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/LeftHand/LeftHand"]
 [editable path="XROrigin3D/LeftHand/LeftHand/Hand_Nails_low_L"]

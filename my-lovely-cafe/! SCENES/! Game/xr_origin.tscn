@@ -109,7 +109,7 @@ transform = Transform3D(0.9928992, 0, -0.11895853, 0, 1, 0, 0.11895853, 0, 0.992
 [node name="Hand_Nails_low_L" parent="LeftHand/LeftHand" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0, 0.05)
 
-[node name="Skeleton3D" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature" index="0" unique_id=163288285]
+[node name="Skeleton3D" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature" index="0" unique_id=216235949]
 bones/1/rotation = Quaternion(0.323537, -2.5658142e-05, -0.027220426, 0.9458239)
 bones/2/rotation = Quaternion(-0.045950316, -0.027135659, -0.07525719, 0.9957353)
 bones/3/rotation = Quaternion(0.055640668, 0.010326135, 0.0139847435, 0.99829954)
@@ -130,7 +130,7 @@ bones/21/rotation = Quaternion(-0.089286014, 0.0031680658, -0.006739117, 0.99597
 bones/22/rotation = Quaternion(0.044925757, 0.032807987, -0.18505947, 0.9811516)
 bones/23/rotation = Quaternion(-0.018054772, 0.011455278, -0.107075006, 0.994021)
 
-[node name="mesh_Hand_Nails_low_L" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="0" unique_id=1030398498]
+[node name="mesh_Hand_Nails_low_L" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="0" unique_id=1657581255]
 surface_material_override/0 = ExtResource("6_ix2tb")
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="1" unique_id=987670786]
@@ -175,7 +175,7 @@ crouch_type = 1
 [node name="RightHand" parent="RightHand" unique_id=1636239549 instance=ExtResource("8_12hxu")]
 transform = Transform3D(0.989925, 0, 0.14159237, 0, 1, 0, -0.14159237, 0, 0.989925, 0.013295889, -0.035308123, 0.034568906)
 
-[node name="Skeleton3D" parent="RightHand/RightHand/Hand_Nails_low_R/Armature" index="0" unique_id=486185916]
+[node name="Skeleton3D" parent="RightHand/RightHand/Hand_Nails_low_R/Armature" index="0" unique_id=1830954075]
 bones/1/rotation = Quaternion(0.323537, 2.5658142e-05, 0.027220426, 0.9458239)
 bones/2/rotation = Quaternion(-0.045950316, 0.027135659, 0.07525719, 0.9957353)
 bones/3/rotation = Quaternion(0.055640668, -0.010326135, -0.0139847435, 0.99829954)
@@ -196,7 +196,7 @@ bones/21/rotation = Quaternion(-0.089286014, -0.0031680658, 0.006739117, 0.99597
 bones/22/rotation = Quaternion(0.044925757, -0.032807987, 0.18505947, 0.9811516)
 bones/23/rotation = Quaternion(-0.018054772, -0.011455278, 0.107075006, 0.994021)
 
-[node name="mesh_Hand_Nails_low_R" parent="RightHand/RightHand/Hand_Nails_low_R/Armature/Skeleton3D" index="0" unique_id=787001360]
+[node name="mesh_Hand_Nails_low_R" parent="RightHand/RightHand/Hand_Nails_low_R/Armature/Skeleton3D" index="0" unique_id=354473272]
 surface_material_override/0 = ExtResource("6_ix2tb")
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="RightHand/RightHand/Hand_Nails_low_R/Armature/Skeleton3D" index="1" unique_id=257449830]

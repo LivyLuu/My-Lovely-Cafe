@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dw8id1l0s3lnn"]
 
 [ext_resource type="PackedScene" uid="uid://c0twrskviakt8" path="res://ASSETS/3D/Environment/Counter.fbx" id="1_8shar"]
+[ext_resource type="Material" uid="uid://cv06e24tpqrvt" path="res://ASSETS/M/M_glass.tres" id="2_g122q"]
 [ext_resource type="Shader" uid="uid://c7tj7pybqon4n" path="res://ASSETS/Shaders/pour_effect.gdshader" id="2_njs5c"]
 [ext_resource type="Shader" uid="uid://degyrnpylgcx5" path="res://ASSETS/Shaders/water_surface.gdshader" id="3_bhygc"]
 
@@ -77,7 +78,10 @@ shader_parameter/rim_strength = 0.6
 
 [node name="Counter" unique_id=1533794548 instance=ExtResource("1_8shar")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Counterspace" parent_id_path=PackedInt32Array(2034561911) index="0" unique_id=1810147908]
+[node name="Counterspace" parent="." index="0" unique_id=2034561911]
+surface_material_override/2 = ExtResource("2_g122q")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Counterspace" index="0" unique_id=1810147908]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Counterspace/StaticBody3D" index="0" unique_id=1389195631]
 shape = SubResource("ConcavePolygonShape3D_8shar")
