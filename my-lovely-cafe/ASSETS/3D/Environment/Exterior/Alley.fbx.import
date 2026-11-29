@@ -1,0 +1,77 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://qre76tsdl7al"
+path="res://.godot/imported/Alley.fbx-36e7fc7d8307b1bf7e6f99e91f2782bc.scn"
+
+[deps]
+
+source_file="res://ASSETS/3D/Environment/Exterior/Alley.fbx"
+dest_files=["res://.godot/imported/Alley.fbx-36e7fc7d8307b1bf7e6f99e91f2782bc.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=true
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Black": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/M_black.tres",
+"use_external/path": "uid://daxst8uvgm34s"
+},
+"Darkness": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/M_DARKNESSS.tres",
+"use_external/path": "uid://bah1ap46r6x44"
+},
+"Gate": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/M_cutout.tres",
+"use_external/path": "uid://nd5xwm3y2ug7"
+},
+"Light": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/M_light.tres",
+"use_external/path": "uid://dx6dejidsxo3q"
+},
+"Silver": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/M_silver.tres",
+"use_external/path": "uid://t3s8w6emrc25"
+},
+"Wall": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/M_wallpaper.tres",
+"use_external/path": "uid://btkuj3tljt67l"
+}
+}
+}
+fbx/importer=0
+fbx/allow_geometry_helper_nodes=false
+fbx/embedded_image_handling=1
+fbx/naming_version=2

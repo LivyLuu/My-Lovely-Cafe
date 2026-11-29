@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://nd5xwm3y2ug7"]
+
+[ext_resource type="Shader" uid="uid://ddfdhi1cep4o0" path="res://ASSETS/Shaders/anime_atmospheric_cutout_double_sided.gdshader" id="1_f8uld"]
+[ext_resource type="Texture2D" uid="uid://bn6xy34crhhin" path="res://ASSETS/2D/Gate.png" id="2_gxnhy"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_f8uld")
+shader_parameter/base_color = Color(0.61, 0.7075, 1, 0)
+shader_parameter/albedo_texture = ExtResource("2_gxnhy")
+shader_parameter/alpha_cutoff = 0.5
+shader_parameter/shade_color = Color(0.26093838, 0.23060909, 0.3311797, 1)
+shader_parameter/shade_threshold = 0.0
+shader_parameter/shade_softness = 0.08
+shader_parameter/rim_color = Color(0.0646, 0.075140014, 0.17, 1)
+shader_parameter/rim_power = 1.0
+shader_parameter/rim_strength = 2.0
+shader_parameter/highlight_strength = 0.0
+shader_parameter/highlight_size = 1.0
+shader_parameter/receive_world_shadows = true
+shader_parameter/use_emission = false
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_intensity = 1.0
+shader_parameter/unaffected_by_bloom = false
+shader_parameter/bloom_threshold = 1.0

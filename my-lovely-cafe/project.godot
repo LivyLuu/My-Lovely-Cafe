@@ -84,7 +84,7 @@ window/size/viewport_height=1832
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot-xr-tools/plugin.cfg", "res://addons/dialogic/plugin.cfg")
+enabled=PackedStringArray("res://addons/anime_shader_tools/plugin.cfg", "res://addons/dialogic/plugin.cfg", "res://addons/godot-xr-tools/plugin.cfg")
 
 [file_customization]
 

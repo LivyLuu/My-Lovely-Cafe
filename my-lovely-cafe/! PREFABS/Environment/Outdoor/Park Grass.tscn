@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://y8nm6lk82iqd"]
+
+[ext_resource type="PackedScene" uid="uid://rdglqnwh6qxx" path="res://ASSETS/3D/Environment/Exterior/Park.fbx" id="1_wntlb"]
+[ext_resource type="Material" uid="uid://icr1ev8wc3ql" path="res://ASSETS/M/M_Grass.tres" id="2_1epb8"]
+[ext_resource type="Script" uid="uid://bsd1egonjhrx6" path="res://ASSETS/Shaders/grass_patch.gd" id="3_kevxb"]
+[ext_resource type="Shader" uid="uid://erngo4ck7sbj" path="res://ASSETS/Shaders/grass_quest.gdshader" id="4_tidye"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1epb8"]
+render_priority = 0
+shader = ExtResource("4_tidye")
+shader_parameter/grass_length = 0.25
+shader_parameter/blade_width = 0.038
+shader_parameter/droop = 0.25
+shader_parameter/wind_strength = 0.2
+shader_parameter/wind_speed = 1.6
+shader_parameter/wind_direction = Vector2(1, 0.35)
+shader_parameter/wave_size = 4.0
+shader_parameter/flutter = 0.25
+shader_parameter/root_color = Color(0.07, 0.23, 0.17, 1)
+shader_parameter/tip_color = Color(0.4, 0.69, 0.27, 1)
+shader_parameter/patch_color = Color(0.72, 0.72, 0.26, 1)
+shader_parameter/patch_amount = 0.6
+shader_parameter/patch_size = 2.5
+shader_parameter/blade_variation = 0.3
+shader_parameter/wind_sheen = 0.18
+shader_parameter/shade_color = Color(0.45, 0.5, 0.75, 1)
+shader_parameter/brightness = 0.9
+
+[node name="Park" unique_id=1417021098 instance=ExtResource("1_wntlb")]
+
+[node name="Park Grass" parent="." index="0" unique_id=2057635071]
+surface_material_override/0 = ExtResource("2_1epb8")
+script = ExtResource("3_kevxb")
+material = SubResource("ShaderMaterial_1epb8")

@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://btkuj3tljt67l"]
+
+[ext_resource type="Shader" uid="uid://c2es1mt72lmws" path="res://ASSETS/Shaders/anime_atmospheric_double_sided.gdshader" id="1_f88uf"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_f88uf")
+shader_parameter/base_color = Color(0.61, 0.7075, 1, 1)
+shader_parameter/shade_color = Color(0.35533613, 0.20216924, 0.19225714, 1)
+shader_parameter/shade_threshold = 0.0
+shader_parameter/shade_softness = 0.08
+shader_parameter/rim_color = Color(0.0646, 0.075140014, 0.17, 1)
+shader_parameter/rim_power = 1.0
+shader_parameter/rim_strength = 2.0
+shader_parameter/highlight_strength = 0.0
+shader_parameter/highlight_size = 1.0
+shader_parameter/receive_world_shadows = true
+shader_parameter/use_emission = false
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_intensity = 1.0
+shader_parameter/unaffected_by_bloom = false
+shader_parameter/bloom_threshold = 1.0

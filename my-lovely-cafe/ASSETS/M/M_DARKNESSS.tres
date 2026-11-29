@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bah1ap46r6x44"]
+
+[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://ASSETS/Shaders/anime_atmospheric.gdshader" id="1_6svy4"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_6svy4")
+shader_parameter/base_color = Color(0, 0, 0, 1)
+shader_parameter/shade_color = Color(0, 0, 0, 1)
+shader_parameter/shade_threshold = -1.0
+shader_parameter/shade_softness = 0.00999999977648
+shader_parameter/rim_color = Color(0, 0, 0, 1)
+shader_parameter/rim_power = 1.0
+shader_parameter/rim_strength = 0.0
+shader_parameter/highlight_strength = 0.0
+shader_parameter/highlight_size = 1.0
+shader_parameter/receive_world_shadows = false
+shader_parameter/use_emission = true
+shader_parameter/emission_color = Color(0, 0, 0, 1)
+shader_parameter/emission_intensity = 15.999999642368
+shader_parameter/unaffected_by_bloom = true
+shader_parameter/bloom_threshold = 1.0

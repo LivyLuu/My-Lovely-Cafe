@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c73e8pdrenosw"]
+
+[ext_resource type="PackedScene" uid="uid://qre76tsdl7al" path="res://ASSETS/3D/Environment/Exterior/Alley.fbx" id="1_eqkx8"]
+[ext_resource type="Material" uid="uid://daxst8uvgm34s" path="res://ASSETS/M/M_black.tres" id="3_klpmg"]
+[ext_resource type="Material" uid="uid://t3s8w6emrc25" path="res://ASSETS/M/M_silver.tres" id="4_2myim"]
+[ext_resource type="Material" uid="uid://nd5xwm3y2ug7" path="res://ASSETS/M/M_cutout.tres" id="4_klpmg"]
+[ext_resource type="Material" uid="uid://dx6dejidsxo3q" path="res://ASSETS/M/M_light.tres" id="5_klpmg"]
+
+[node name="Alley" unique_id=1607737679 instance=ExtResource("1_eqkx8")]
+
+[node name="Garbage_003" parent="." index="10" unique_id=1809385674]
+surface_material_override/0 = ExtResource("3_klpmg")
+
+[node name="Gate" parent="." index="12" unique_id=1303495592]
+surface_material_override/0 = ExtResource("4_klpmg")
+
+[node name="Light" parent="." index="13" unique_id=1016650492]
+surface_material_override/0 = ExtResource("4_2myim")
+surface_material_override/1 = ExtResource("5_klpmg")
+
+[node name="Pipe" parent="." index="16" unique_id=950444328]
+surface_material_override/0 = ExtResource("4_2myim")
