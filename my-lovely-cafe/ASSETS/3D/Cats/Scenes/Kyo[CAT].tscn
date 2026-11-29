@@ -7,6 +7,8 @@
 [ext_resource type="Material" uid="uid://dqbmokyg8ti8k" path="res://ASSETS/3D/Cats/M/M_Eye[BLACK].tres" id="4_6wgi2"]
 [ext_resource type="Material" uid="uid://dit3lx4j3mxhw" path="res://ASSETS/3D/Cats/Materials/m_white.tres" id="5_6qfil"]
 [ext_resource type="Script" uid="uid://cgo02wvyuus2n" path="res://ASSETS/3D/Cats/M/FinalFur.gd" id="6_52w30"]
+[ext_resource type="Texture2D" uid="uid://cxraav33udjdf" path="res://! PREFABS/Cats/T/GrandpaCat_fur_height.png" id="7_lxjja"]
+[ext_resource type="Script" uid="uid://ctsuggo81eup7" path="res://ASSETS/Shaders/fur_look.gd" id="8_elsb3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lga1p"]
 render_priority = 0
@@ -21,6 +23,49 @@ shader_parameter/rim_strength = 0.5
 shader_parameter/highlight_strength = 0.0
 shader_parameter/highlight_size = 48.0
 shader_parameter/receive_world_shadows = false
+shader_parameter/use_emission = false
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_intensity = 1.0
+shader_parameter/unaffected_by_bloom = false
+shader_parameter/bloom_threshold = 1.0
+shader_parameter/use_matcap = false
+shader_parameter/matcap_strength = 1.0
+shader_parameter/matcap_tint = Color(1, 1, 1, 1)
+shader_parameter/use_cubemap = false
+shader_parameter/cubemap_strength = 0.4
+shader_parameter/cubemap_blur = 0.0
+shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_8a6cm"]
+resource_name = "white long fur - hidden base"
+script = ExtResource("8_elsb3")
+fur_layers = 12
+fur_length = 0.054
+gravity = 0.15
+strand_density = 40.0
+fur_density = 1.0
+min_strand_height = 0.6
+clumping = 0.15
+clump_size = 5.0
+tip_softness = 0.7
+silhouette_softness = 0.45
+strand_detail = 0.5
+fluff_amount = 0.15
+fluff_size = 0.02
+bump_strength = 0.04
+use_surface_texture = false
+height_map = ExtResource("7_lxjja")
+fur_tint = Color(0.82, 0.53682667, 0.21319999, 1)
+match_base = 0.0
+root_tint = Color(0.97, 0.86, 0.93, 1)
+root_shade = 0.95
+tip_shade = 1.12
+strand_variation = 0.08
+softness = 0.9
+rim_color = Color(1, 0.88, 0.94, 1)
+rim_strength = 0.4
+smooth_normals = 1.0
+solid_core = 0.4
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f3r1m"]
 size = Vector3(10.51062, 1, 7.2651978)
@@ -80,11 +125,13 @@ bones/60/rotation = Quaternion(-0.14502138, -0.015446406, -0.00061938545, 0.9893
 bones/61/rotation = Quaternion(-0.4665866, -0.06808556, 0.012541735, 0.8817619)
 
 [node name="CatBase_001" parent="KittyCar/Armature/Skeleton3D" index="0" unique_id=338152641]
+process_priority = 1000
+"blend_shapes/Nose Foreward" = 0.07971
 surface_material_override/0 = SubResource("ShaderMaterial_lga1p")
 surface_material_override/1 = ExtResource("4_6wgi2")
 surface_material_override/2 = ExtResource("5_6qfil")
 script = ExtResource("6_52w30")
-fur_look = ExtResource("3_otv64")
+fur_look = SubResource("Resource_8a6cm")
 
 [node name="LookAtModifier3D" type="LookAtModifier3D" parent="KittyCar/Armature/Skeleton3D" index="1" unique_id=1513854731]
 transform = Transform3D(1, 0, 0, 0, -1.1920929e-07, 0.9999999, 0, -0.9999999, -1.1920929e-07, 0, 0, 0)
@@ -277,6 +324,7 @@ bones/61/rotation = Quaternion(-0.4665866, -0.068085566, 0.01254174, 0.8817619)
 bones/61/scale = Vector3(0.99999994, 1, 0.99999994)
 
 [node name="CatBase_001" parent="Armature/Skeleton3D" index="0" unique_id=1421970786]
+process_priority = 1000
 script = ExtResource("6_52w30")
 fur_look = ExtResource("3_otv64")
 gravity = 0.0

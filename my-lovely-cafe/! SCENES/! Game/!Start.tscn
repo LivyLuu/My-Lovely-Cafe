@@ -16,7 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://db7leb75txeb2" path="res://ASSETS/2D/speech_bubble.png" id="9_hh6dn"]
 [ext_resource type="Texture2D" uid="uid://dtli0hxctnp15" path="res://ASSETS/2D/coffee_ico.png" id="10_lcw5u"]
 [ext_resource type="PackedScene" uid="uid://dw8id1l0s3lnn" path="res://! PREFABS/Environment/counter.tscn" id="15_xfgne"]
-[ext_resource type="PackedScene" uid="uid://ddcmqqev03o4o" path="res://! PREFABS/Characters/grandpa_cat.tscn" id="16_upc1c"]
+[ext_resource type="PackedScene" uid="uid://ddcmqqev03o4o" path="res://! PREFABS/Characters/grandpa_cat_png.tscn" id="16_upc1c"]
 [ext_resource type="PackedScene" uid="uid://cqivpjcq0ya4h" path="res://! SCENES/! Game/CafeTiles/spawn.tscn" id="17_gwe36"]
 [ext_resource type="PackedScene" uid="uid://c4di77hp5e04g" path="res://! SCENES/! Game/checkout_station.tscn" id="17_lcw5u"]
 [ext_resource type="PackedScene" uid="uid://b7y8048afn1vj" path="res://! PREFABS/dialogue_box_editablerety.tscn" id="17_vkrpm"]
@@ -31,6 +31,75 @@
 [ext_resource type="PackedScene" uid="uid://bfcju6pxct8lq" path="res://! SCENES/Props/bean_grinder.tscn" id="22_upc1c"]
 [ext_resource type="PackedScene" uid="uid://dhmc7wmref8bc" path="res://! PREFABS/World_music.tscn" id="24_xfgne"]
 [ext_resource type="PackedScene" uid="uid://wtpox7m5vu2b" path="res://addons/godot-xr-tools/effects/fade.tscn" id="25_fade"]
+[ext_resource type="PackedScene" uid="uid://cuxgpxjcippuj" path="res://! PREFABS/Cats/grandpa[CAT].tscn" id="32_rmk41"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_v04rj"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dhoaa"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_wxoye"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Little_Distal_L", "Armature/Skeleton3D:Little_Intermediate_L", "Armature/Skeleton3D:Little_Metacarpal_L", "Armature/Skeleton3D:Little_Proximal_L", "Armature/Skeleton3D:Middle_Distal_L", "Armature/Skeleton3D:Middle_Intermediate_L", "Armature/Skeleton3D:Middle_Metacarpal_L", "Armature/Skeleton3D:Middle_Proximal_L", "Armature/Skeleton3D:Ring_Distal_L", "Armature/Skeleton3D:Ring_Intermediate_L", "Armature/Skeleton3D:Ring_Metacarpal_L", "Armature/Skeleton3D:Ring_Proximal_L", "Armature/Skeleton3D:Thumb_Distal_L", "Armature/Skeleton3D:Thumb_Metacarpal_L", "Armature/Skeleton3D:Thumb_Proximal_L", "Armature/Skeleton:Little_Distal_L", "Armature/Skeleton:Little_Intermediate_L", "Armature/Skeleton:Little_Proximal_L", "Armature/Skeleton:Middle_Distal_L", "Armature/Skeleton:Middle_Intermediate_L", "Armature/Skeleton:Middle_Proximal_L", "Armature/Skeleton:Ring_Distal_L", "Armature/Skeleton:Ring_Intermediate_L", "Armature/Skeleton:Ring_Proximal_L", "Armature/Skeleton:Thumb_Distal_L", "Armature/Skeleton:Thumb_Proximal_L"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5qg2y"]
+animation = &"Default pose"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_bal56"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Index_Distal_L", "Armature/Skeleton3D:Index_Intermediate_L", "Armature/Skeleton3D:Index_Metacarpal_L", "Armature/Skeleton3D:Index_Proximal_L", "Armature/Skeleton:Index_Distal_L", "Armature/Skeleton:Index_Intermediate_L", "Armature/Skeleton:Index_Proximal_L"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_vbymj"]
+graph_offset = Vector2(-536, 11)
+nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_v04rj")
+nodes/ClosedHand1/position = Vector2(-600, 300)
+nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_dhoaa")
+nodes/ClosedHand2/position = Vector2(-360, 300)
+nodes/Grip/node = SubResource("AnimationNodeBlend2_wxoye")
+nodes/Grip/position = Vector2(0, 20)
+nodes/OpenHand/node = SubResource("AnimationNodeAnimation_5qg2y")
+nodes/OpenHand/position = Vector2(-600, 100)
+nodes/Trigger/node = SubResource("AnimationNodeBlend2_bal56")
+nodes/Trigger/position = Vector2(-360, 20)
+node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_c7jmy"]
+resource_local_to_scene = true
+material = ExtResource("21_epe7i")
+size = Vector3(0.002, 0.002, 10)
+subdivide_depth = 20
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3pspr"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a4da4"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_lgf07"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Little_Distal_R", "Armature/Skeleton3D:Little_Intermediate_R", "Armature/Skeleton3D:Little_Metacarpal_R", "Armature/Skeleton3D:Little_Proximal_R", "Armature/Skeleton3D:Middle_Distal_R", "Armature/Skeleton3D:Middle_Intermediate_R", "Armature/Skeleton3D:Middle_Metacarpal_R", "Armature/Skeleton3D:Middle_Proximal_R", "Armature/Skeleton3D:Ring_Distal_R", "Armature/Skeleton3D:Ring_Intermediate_R", "Armature/Skeleton3D:Ring_Metacarpal_R", "Armature/Skeleton3D:Ring_Proximal_R", "Armature/Skeleton3D:Thumb_Distal_R", "Armature/Skeleton3D:Thumb_Metacarpal_R", "Armature/Skeleton3D:Thumb_Proximal_R", "Armature/Skeleton:Little_Distal_R", "Armature/Skeleton:Little_Intermediate_R", "Armature/Skeleton:Little_Proximal_R", "Armature/Skeleton:Middle_Distal_R", "Armature/Skeleton:Middle_Intermediate_R", "Armature/Skeleton:Middle_Proximal_R", "Armature/Skeleton:Ring_Distal_R", "Armature/Skeleton:Ring_Intermediate_R", "Armature/Skeleton:Ring_Proximal_R", "Armature/Skeleton:Thumb_Distal_R", "Armature/Skeleton:Thumb_Proximal_R"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_koafw"]
+animation = &"Default pose"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_d5dgl"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Index_Distal_R", "Armature/Skeleton3D:Index_Intermediate_R", "Armature/Skeleton3D:Index_Metacarpal_R", "Armature/Skeleton3D:Index_Proximal_R", "Armature/Skeleton:Index_Distal_R", "Armature/Skeleton:Index_Intermediate_R", "Armature/Skeleton:Index_Proximal_R"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_a23a0"]
+graph_offset = Vector2(-552.664, 107.301)
+nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_3pspr")
+nodes/ClosedHand1/position = Vector2(-600, 300)
+nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_a4da4")
+nodes/ClosedHand2/position = Vector2(-360, 300)
+nodes/Grip/node = SubResource("AnimationNodeBlend2_lgf07")
+nodes/Grip/position = Vector2(0, 40)
+nodes/OpenHand/node = SubResource("AnimationNodeAnimation_koafw")
+nodes/OpenHand/position = Vector2(-600, 100)
+nodes/Trigger/node = SubResource("AnimationNodeBlend2_d5dgl")
+nodes/Trigger/position = Vector2(-360, 40)
+node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gwwsu"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -51,76 +120,20 @@ character_id = &"Grandfather Cat"
 events = Array[String](["", "", "", "", "", "", ""])
 metadata/_custom_type_script = "uid://ceuedwpotbi47"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ob17w"]
-animation = &"Grip"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rmk41"]
-animation = &"Grip"
-
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_v04rj"]
-filter_enabled = true
-filters = ["Armature/Skeleton3D:Little_Distal_L", "Armature/Skeleton3D:Little_Intermediate_L", "Armature/Skeleton3D:Little_Metacarpal_L", "Armature/Skeleton3D:Little_Proximal_L", "Armature/Skeleton3D:Middle_Distal_L", "Armature/Skeleton3D:Middle_Intermediate_L", "Armature/Skeleton3D:Middle_Metacarpal_L", "Armature/Skeleton3D:Middle_Proximal_L", "Armature/Skeleton3D:Ring_Distal_L", "Armature/Skeleton3D:Ring_Intermediate_L", "Armature/Skeleton3D:Ring_Metacarpal_L", "Armature/Skeleton3D:Ring_Proximal_L", "Armature/Skeleton3D:Thumb_Distal_L", "Armature/Skeleton3D:Thumb_Metacarpal_L", "Armature/Skeleton3D:Thumb_Proximal_L", "Armature/Skeleton:Little_Distal_L", "Armature/Skeleton:Little_Intermediate_L", "Armature/Skeleton:Little_Proximal_L", "Armature/Skeleton:Middle_Distal_L", "Armature/Skeleton:Middle_Intermediate_L", "Armature/Skeleton:Middle_Proximal_L", "Armature/Skeleton:Ring_Distal_L", "Armature/Skeleton:Ring_Intermediate_L", "Armature/Skeleton:Ring_Proximal_L", "Armature/Skeleton:Thumb_Distal_L", "Armature/Skeleton:Thumb_Proximal_L"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dhoaa"]
-animation = &"Default pose"
-
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_wxoye"]
-filter_enabled = true
-filters = ["Armature/Skeleton3D:Index_Distal_L", "Armature/Skeleton3D:Index_Intermediate_L", "Armature/Skeleton3D:Index_Metacarpal_L", "Armature/Skeleton3D:Index_Proximal_L", "Armature/Skeleton:Index_Distal_L", "Armature/Skeleton:Index_Intermediate_L", "Armature/Skeleton:Index_Proximal_L"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_5qg2y"]
-graph_offset = Vector2(-536, 11)
-nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_ob17w")
-nodes/ClosedHand1/position = Vector2(-600, 300)
-nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_rmk41")
-nodes/ClosedHand2/position = Vector2(-360, 300)
-nodes/Grip/node = SubResource("AnimationNodeBlend2_v04rj")
-nodes/Grip/position = Vector2(0, 20)
-nodes/OpenHand/node = SubResource("AnimationNodeAnimation_dhoaa")
-nodes/OpenHand/position = Vector2(-600, 100)
-nodes/Trigger/node = SubResource("AnimationNodeBlend2_wxoye")
-nodes/Trigger/position = Vector2(-360, 20)
-node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_bal56"]
-resource_local_to_scene = true
-material = ExtResource("21_epe7i")
-size = Vector3(0.002, 0.002, 10)
-subdivide_depth = 20
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vbymj"]
-animation = &"Grip"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_c7jmy"]
-animation = &"Grip"
-
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_3pspr"]
-filter_enabled = true
-filters = ["Armature/Skeleton3D:Little_Distal_R", "Armature/Skeleton3D:Little_Intermediate_R", "Armature/Skeleton3D:Little_Metacarpal_R", "Armature/Skeleton3D:Little_Proximal_R", "Armature/Skeleton3D:Middle_Distal_R", "Armature/Skeleton3D:Middle_Intermediate_R", "Armature/Skeleton3D:Middle_Metacarpal_R", "Armature/Skeleton3D:Middle_Proximal_R", "Armature/Skeleton3D:Ring_Distal_R", "Armature/Skeleton3D:Ring_Intermediate_R", "Armature/Skeleton3D:Ring_Metacarpal_R", "Armature/Skeleton3D:Ring_Proximal_R", "Armature/Skeleton3D:Thumb_Distal_R", "Armature/Skeleton3D:Thumb_Metacarpal_R", "Armature/Skeleton3D:Thumb_Proximal_R", "Armature/Skeleton:Little_Distal_R", "Armature/Skeleton:Little_Intermediate_R", "Armature/Skeleton:Little_Proximal_R", "Armature/Skeleton:Middle_Distal_R", "Armature/Skeleton:Middle_Intermediate_R", "Armature/Skeleton:Middle_Proximal_R", "Armature/Skeleton:Ring_Distal_R", "Armature/Skeleton:Ring_Intermediate_R", "Armature/Skeleton:Ring_Proximal_R", "Armature/Skeleton:Thumb_Distal_R", "Armature/Skeleton:Thumb_Proximal_R"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a4da4"]
-animation = &"Default pose"
-
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_lgf07"]
-filter_enabled = true
-filters = ["Armature/Skeleton3D:Index_Distal_R", "Armature/Skeleton3D:Index_Intermediate_R", "Armature/Skeleton3D:Index_Metacarpal_R", "Armature/Skeleton3D:Index_Proximal_R", "Armature/Skeleton:Index_Distal_R", "Armature/Skeleton:Index_Intermediate_R", "Armature/Skeleton:Index_Proximal_R"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_koafw"]
-graph_offset = Vector2(-552.664, 107.301)
-nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_vbymj")
-nodes/ClosedHand1/position = Vector2(-600, 300)
-nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_c7jmy")
-nodes/ClosedHand2/position = Vector2(-360, 300)
-nodes/Grip/node = SubResource("AnimationNodeBlend2_3pspr")
-nodes/Grip/position = Vector2(0, 40)
-nodes/OpenHand/node = SubResource("AnimationNodeAnimation_a4da4")
-nodes/OpenHand/position = Vector2(-600, 100)
-nodes/Trigger/node = SubResource("AnimationNodeBlend2_lgf07")
-nodes/Trigger/position = Vector2(-360, 40)
-node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
-
 [node name="!Start" type="Node3D" unique_id=1824626723]
 script = ExtResource("1_gwwsu")
+
+[node name="XROrigin3D" parent="." unique_id=1179157175 instance=ExtResource("3_r8ipk")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.2292347, 0, -6.6518846)
+
+[node name="AnimationTree" parent="XROrigin3D/LeftHand/LeftHand" parent_id_path=PackedInt32Array(1179157175, 130582469) index="1"]
+tree_root = SubResource("AnimationNodeBlendTree_vbymj")
+
+[node name="Laser" parent="XROrigin3D/LeftHand/FunctionPointer" parent_id_path=PackedInt32Array(1179157175, 624210100) index="1"]
+mesh = SubResource("BoxMesh_c7jmy")
+
+[node name="AnimationTree" parent="XROrigin3D/RightHand/RightHand" parent_id_path=PackedInt32Array(1179157175, 1636239549) index="1"]
+tree_root = SubResource("AnimationNodeBlendTree_a23a0")
 
 [node name="Fade" parent="." unique_id=538961830 instance=ExtResource("25_fade")]
 
@@ -180,78 +193,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.905, 0)
 
 [node name="Counter" parent="ENVIRONMENT" unique_id=1533794548 instance=ExtResource("15_xfgne")]
 
-[node name="GrandpaCat" parent="ENVIRONMENT" unique_id=1147907184 instance=ExtResource("16_upc1c")]
-transform = Transform3D(-0.9163348, 0, 0.40041292, 0, 1, 0, -0.40041292, 0, -0.9163348, -7.626298, 1.2139505, -4.232138)
-
 [node name="DialogueBoxEDITABLE" parent="ENVIRONMENT" unique_id=749628244 node_paths=PackedStringArray("left_controller", "right_controller") instance=ExtResource("17_vkrpm")]
 transform = Transform3D(-0.860893, 0, 0.508786, 0, 1, 0, -0.508786, 0, -0.860893, -7.492201, 1.4117937, -4.397694)
 events = Array[ExtResource("18_epe7i")]([SubResource("Resource_rmk41"), null, null, null])
 left_controller = NodePath("../../XROrigin3D/LeftHand")
 right_controller = NodePath("../../XROrigin3D/RightHand")
-
-[node name="Grandpa Cat" parent="ENVIRONMENT" unique_id=279397168 instance=ExtResource("20_ob17w")]
-transform = Transform3D(0.12208354, 0, -0.118303046, 0, 0.17, 0, 0.118303046, 0, 0.12208354, -5.8297267, 1.0433257, -9.393576)
-
-[node name="Skeleton3D" parent="ENVIRONMENT/Grandpa Cat/KittyCar/Armature" parent_id_path=PackedInt32Array(279397168, 573715638, 2070347157) index="0" unique_id=1647141428]
-bones/0/position = Vector3(0.013916016, 1.3218534, -0.5556104)
-bones/0/rotation = Quaternion(0.7223649, -0.010126795, -0.010126786, 0.69136375)
-bones/1/position = Vector3(-0.00012729577, 0.20255023, -0.00888557)
-bones/1/rotation = Quaternion(-0.008242861, -1.164892e-08, 0.00011809021, 0.999966)
-bones/2/position = Vector3(-9.0221874e-10, 0.77210426, 2.3993198e-07)
-bones/2/rotation = Quaternion(-0.14011304, 0.014208423, 0.0018129133, 0.9900319)
-bones/3/rotation = Quaternion(-0.4953627, -4.4665416e-08, -2.8007928e-08, 0.86868626)
-bones/7/rotation = Quaternion(0.00047104145, -0.41854206, -0.31499416, 0.8518222)
-bones/8/rotation = Quaternion(-0.13267675, 0.22837347, 0.2737479, 0.92482674)
-bones/9/rotation = Quaternion(0.00047095408, 0.41854227, 0.31499425, 0.851822)
-bones/10/rotation = Quaternion(-0.13267669, -0.22837341, -0.27374792, 0.9248268)
-bones/15/rotation = Quaternion(0.24892628, 0.26259083, -0.05732218, 0.93048155)
-bones/18/rotation = Quaternion(0.23219222, 0.25185907, 0.028789317, 0.9390554)
-bones/22/rotation = Quaternion(0.15583201, 0.21976745, 0.17186342, 0.94756615)
-bones/25/rotation = Quaternion(-0.3564767, -0.59914684, -0.45091698, 0.5573341)
-bones/26/rotation = Quaternion(-0.024450663, -0.038729805, -0.024578296, 0.9986481)
-bones/29/rotation = Quaternion(0.31367323, 0.70314884, 0.5291886, -0.3565814)
-bones/30/rotation = Quaternion(-0.14631829, -0.27775842, -0.0042175194, 0.9494332)
-bones/33/position = Vector3(-0.39736632, 0.33410355, 0.47724634)
-bones/37/position = Vector3(-0.40195498, 0.26170504, 0.4900096)
-bones/37/rotation = Quaternion(-0.31367323, 0.70314896, 0.52918845, 0.3565813)
-bones/41/position = Vector3(0.4568366, 0.5456439, 0.08689679)
-bones/41/rotation = Quaternion(0.8116818, -0.06621565, -0.00844876, 0.5802731)
-bones/42/rotation = Quaternion(-0.15304343, 0.0052809287, 0.009363885, 0.988161)
-bones/43/rotation = Quaternion(-0.4665866, 0.06808561, -0.01254173, 0.8817619)
-bones/44/position = Vector3(-0.49048397, 0.5456438, 0.086896636)
-bones/44/rotation = Quaternion(0.81168175, 0.06621567, 0.008448902, 0.5802731)
-bones/45/rotation = Quaternion(-0.15304324, -0.0052810083, -0.009363858, 0.988161)
-bones/46/rotation = Quaternion(-0.46658695, -0.06808576, 0.012541764, 0.88176167)
-bones/47/position = Vector3(-0.012515206, -0.4965484, -0.426021)
-bones/47/rotation = Quaternion(0.9966292, 0.0003380712, -0.014285537, 0.08078436)
-bones/48/rotation = Quaternion(0.22020623, -8.211275e-05, -0.0004991364, 0.9754532)
-bones/49/rotation = Quaternion(0.34344366, 1.40022705e-08, -8.0595495e-09, 0.9391733)
-bones/50/rotation = Quaternion(0.20455077, 1.7144563e-08, 1.8679582e-09, 0.97885597)
-bones/51/rotation = Quaternion(0.32357192, 2.5829705e-08, 1.7455138e-08, 0.9462036)
-bones/52/rotation = Quaternion(0.27354005, 1.5490079e-08, 2.6628491e-08, 0.9618606)
-bones/53/rotation = Quaternion(0.4725001, -5.982168e-09, 5.03989e-08, 0.8813306)
-bones/54/rotation = Quaternion(0.41855428, -3.2764163e-08, 2.6703935e-08, 0.9081918)
-bones/55/rotation = Quaternion(0.32114255, -3.067118e-08, -1.4973337e-09, 0.9470309)
-bones/56/position = Vector3(0.4919469, -0.20496665, -0.28934172)
-bones/56/rotation = Quaternion(0.7103031, -0.070381, -0.008632625, 0.70031524)
-bones/57/rotation = Quaternion(-0.14502141, 0.015446358, 0.00061938533, 0.98930776)
-bones/58/rotation = Quaternion(-0.4665866, 0.068085656, -0.012541759, 0.8817619)
-bones/59/position = Vector3(-0.5421982, -0.20431706, -0.25971884)
-bones/59/rotation = Quaternion(0.71030307, 0.08995836, -0.012148778, 0.69801825)
-bones/60/rotation = Quaternion(-0.1450214, -0.015446402, -0.0006193881, 0.98930776)
-bones/61/rotation = Quaternion(-0.46658656, -0.06808556, 0.0125417365, 0.8817619)
-
-[node name="XROrigin3D" parent="." unique_id=1179157175 instance=ExtResource("3_r8ipk")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.2292347, 0, -6.6518846)
-
-[node name="AnimationTree" parent="XROrigin3D/LeftHand/LeftHand" parent_id_path=PackedInt32Array(1179157175, 130582469) index="1"]
-tree_root = SubResource("AnimationNodeBlendTree_5qg2y")
-
-[node name="Laser" parent="XROrigin3D/LeftHand/FunctionPointer" parent_id_path=PackedInt32Array(1179157175, 624210100) index="1"]
-mesh = SubResource("BoxMesh_bal56")
-
-[node name="AnimationTree" parent="XROrigin3D/RightHand/RightHand" parent_id_path=PackedInt32Array(1179157175, 1636239549) index="1"]
-tree_root = SubResource("AnimationNodeBlendTree_koafw")
 
 [node name="STATIONS" type="Node" parent="." unique_id=486600263]
 
@@ -302,8 +248,66 @@ transform = Transform3D(0.69049114, 0, 0.72334087, 0, 1, 0, -0.72334087, 0, 0.69
 
 [node name="AudioStreamPlayer3D" parent="." unique_id=2099111245 instance=ExtResource("24_xfgne")]
 
-[editable path="ENVIRONMENT/Grandpa Cat"]
-[editable path="ENVIRONMENT/Grandpa Cat/KittyCar"]
+[node name="CATS" type="Node" parent="." unique_id=1911788030]
+
+[node name="GrandpaCat" parent="CATS" unique_id=1147907184 instance=ExtResource("16_upc1c")]
+transform = Transform3D(-0.9163348, 0, 0.40041292, 0, 1, 0, -0.40041292, 0, -0.9163348, -7.626298, 1.2139505, -4.232138)
+
+[node name="Grandpa Cat" parent="CATS" unique_id=279397168 instance=ExtResource("20_ob17w")]
+transform = Transform3D(0.12208354, 0, -0.118303046, 0, 0.17, 0, 0.118303046, 0, 0.12208354, -5.8297267, 1.0433257, -9.393576)
+
+[node name="Skeleton3D" parent="CATS/Grandpa Cat/KittyCar/Armature" parent_id_path=PackedInt32Array(279397168, 573715638, 2070347157) index="0" unique_id=1647141428]
+bones/0/position = Vector3(0.013916016, 1.3218534, -0.5556104)
+bones/0/rotation = Quaternion(0.7223649, -0.010126795, -0.010126786, 0.69136375)
+bones/1/position = Vector3(-0.00012729577, 0.20255023, -0.00888557)
+bones/1/rotation = Quaternion(-0.008242861, -1.164892e-08, 0.00011809021, 0.999966)
+bones/2/position = Vector3(-9.0221874e-10, 0.77210426, 2.3993198e-07)
+bones/2/rotation = Quaternion(-0.14011304, 0.014208423, 0.0018129133, 0.9900319)
+bones/3/rotation = Quaternion(-0.4953627, -4.4665416e-08, -2.8007928e-08, 0.86868626)
+bones/7/rotation = Quaternion(0.00047104145, -0.41854206, -0.31499416, 0.8518222)
+bones/8/rotation = Quaternion(-0.13267675, 0.22837347, 0.2737479, 0.92482674)
+bones/9/rotation = Quaternion(0.00047095408, 0.41854227, 0.31499425, 0.851822)
+bones/10/rotation = Quaternion(-0.13267669, -0.22837341, -0.27374792, 0.9248268)
+bones/15/rotation = Quaternion(0.24892628, 0.26259083, -0.05732218, 0.93048155)
+bones/18/rotation = Quaternion(0.23219222, 0.25185907, 0.028789317, 0.9390554)
+bones/22/rotation = Quaternion(0.15583201, 0.21976745, 0.17186342, 0.94756615)
+bones/25/rotation = Quaternion(-0.3564767, -0.59914684, -0.45091698, 0.5573341)
+bones/26/rotation = Quaternion(-0.024450663, -0.038729805, -0.024578296, 0.9986481)
+bones/29/rotation = Quaternion(0.31367323, 0.70314884, 0.5291886, -0.3565814)
+bones/30/rotation = Quaternion(-0.14631829, -0.27775842, -0.0042175194, 0.9494332)
+bones/33/position = Vector3(-0.39736632, 0.33410355, 0.47724634)
+bones/37/position = Vector3(-0.40195498, 0.26170504, 0.4900096)
+bones/37/rotation = Quaternion(-0.31367323, 0.70314896, 0.52918845, 0.3565813)
+bones/41/position = Vector3(0.4568366, 0.5456439, 0.08689679)
+bones/41/rotation = Quaternion(0.8116818, -0.06621565, -0.00844876, 0.5802731)
+bones/42/rotation = Quaternion(-0.15304343, 0.0052809287, 0.009363885, 0.988161)
+bones/43/rotation = Quaternion(-0.4665866, 0.06808561, -0.01254173, 0.8817619)
+bones/44/position = Vector3(-0.49048397, 0.5456438, 0.086896636)
+bones/44/rotation = Quaternion(0.81168175, 0.06621567, 0.008448902, 0.5802731)
+bones/45/rotation = Quaternion(-0.15304324, -0.0052810083, -0.009363858, 0.988161)
+bones/46/rotation = Quaternion(-0.46658695, -0.06808576, 0.012541764, 0.88176167)
+bones/47/position = Vector3(-0.012515206, -0.4965484, -0.426021)
+bones/47/rotation = Quaternion(0.9966292, 0.0003380712, -0.014285537, 0.08078436)
+bones/48/rotation = Quaternion(0.22020623, -8.211275e-05, -0.0004991364, 0.9754532)
+bones/49/rotation = Quaternion(0.34344366, 1.40022705e-08, -8.0595495e-09, 0.9391733)
+bones/50/rotation = Quaternion(0.20455077, 1.7144563e-08, 1.8679582e-09, 0.97885597)
+bones/51/rotation = Quaternion(0.32357192, 2.5829705e-08, 1.7455138e-08, 0.9462036)
+bones/52/rotation = Quaternion(0.27354005, 1.5490079e-08, 2.6628491e-08, 0.9618606)
+bones/53/rotation = Quaternion(0.4725001, -5.982168e-09, 5.03989e-08, 0.8813306)
+bones/54/rotation = Quaternion(0.41855428, -3.2764163e-08, 2.6703935e-08, 0.9081918)
+bones/55/rotation = Quaternion(0.32114255, -3.067118e-08, -1.4973337e-09, 0.9470309)
+bones/56/position = Vector3(0.4919469, -0.20496665, -0.28934172)
+bones/56/rotation = Quaternion(0.7103031, -0.070381, -0.008632625, 0.70031524)
+bones/57/rotation = Quaternion(-0.14502141, 0.015446358, 0.00061938533, 0.98930776)
+bones/58/rotation = Quaternion(-0.4665866, 0.068085656, -0.012541759, 0.8817619)
+bones/59/position = Vector3(-0.5421982, -0.20431706, -0.25971884)
+bones/59/rotation = Quaternion(0.71030307, 0.08995836, -0.012148778, 0.69801825)
+bones/60/rotation = Quaternion(-0.1450214, -0.015446402, -0.0006193881, 0.98930776)
+bones/61/rotation = Quaternion(-0.46658656, -0.06808556, 0.0125417365, 0.8817619)
+
+[node name="Grandpa [CAT]" parent="CATS" unique_id=1430257116 instance=ExtResource("32_rmk41")]
+transform = Transform3D(-0.05348012, 0, 0.16136876, 0, 0.17, 0, -0.16136876, 0, -0.05348012, -7.8973546, 1.1122158, -5.0899467)
+
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/LeftHand/LeftHand"]
 [editable path="XROrigin3D/LeftHand/LeftHand/Hand_Nails_low_L"]
@@ -312,3 +316,5 @@ transform = Transform3D(0.69049114, 0, 0.72334087, 0, 1, 0, -0.72334087, 0, 0.69
 [editable path="XROrigin3D/RightHand/RightHand/Hand_Nails_low_R"]
 [editable path="STATIONS/Coffee Maker"]
 [editable path="STATIONS/Checkout Station"]
+[editable path="CATS/Grandpa Cat"]
+[editable path="CATS/Grandpa Cat/KittyCar"]

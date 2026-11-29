@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://cuxgpxjcippuj"]
 
-[ext_resource type="PackedScene" uid="uid://dgbjdets4x1el" path="res://ASSETS/3D/Cats/Cat Base.fbx" id="1_6wp4y"]
-[ext_resource type="PackedScene" uid="uid://c4u8ryti3ll3k" path="res://ASSETS/3D/Cats/KittyCar.glb" id="2_5ujry"]
-[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://ASSETS/Shaders/anime_atmospheric.gdshader" id="3_3the1"]
-[ext_resource type="Material" uid="uid://dqbmokyg8ti8k" path="res://ASSETS/3D/Cats/M/M_Eye[BLACK].tres" id="4_mqu0t"]
-[ext_resource type="Material" uid="uid://dit3lx4j3mxhw" path="res://ASSETS/3D/Cats/Materials/m_white.tres" id="5_gmv58"]
-[ext_resource type="Script" uid="uid://cgo02wvyuus2n" path="res://ASSETS/3D/Cats/M/FinalFur.gd" id="6_61uww"]
-[ext_resource type="Resource" uid="uid://cyoxnkk2tcm1o" path="res://ASSETS/3D/Cats/Fur Styles/Kyo[SHOR].tres" id="7_11qvo"]
+[ext_resource type="PackedScene" uid="uid://dgbjdets4x1el" path="res://ASSETS/3D/Cats/Cat Base.fbx" id="1_bvebo"]
+[ext_resource type="PackedScene" uid="uid://c4u8ryti3ll3k" path="res://ASSETS/3D/Cats/KittyCar.glb" id="2_367pj"]
+[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://ASSETS/Shaders/anime_atmospheric.gdshader" id="3_htmrf"]
+[ext_resource type="Material" uid="uid://dqbmokyg8ti8k" path="res://ASSETS/3D/Cats/M/M_Eye[BLACK].tres" id="4_tn8hm"]
+[ext_resource type="Material" uid="uid://dit3lx4j3mxhw" path="res://ASSETS/3D/Cats/Materials/m_white.tres" id="5_flmok"]
+[ext_resource type="Script" uid="uid://cgo02wvyuus2n" path="res://ASSETS/3D/Cats/M/FinalFur.gd" id="6_i7vap"]
+[ext_resource type="Resource" uid="uid://cyoxnkk2tcm1o" path="res://ASSETS/3D/Cats/Fur Styles/Kyo[SHOR].tres" id="7_bw41m"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lga1p"]
 render_priority = 0
-shader = ExtResource("3_3the1")
-shader_parameter/base_color = Color(0.62, 0.3625967, 0.29140002, 1)
+shader = ExtResource("3_htmrf")
+shader_parameter/base_color = Color(0.36, 0.21054003, 0.16920002, 1)
 shader_parameter/shade_color = Color(0.55, 0.5, 0.68, 1)
 shader_parameter/shade_threshold = 0.0
 shader_parameter/shade_softness = 0.08
@@ -37,10 +37,10 @@ shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_f3r1m"]
 size = Vector3(10.51062, 1, 7.2651978)
 
-[node name="Kyo [CAT]" unique_id=1430257116 instance=ExtResource("1_6wp4y")]
+[node name="Grandpa [CAT]" unique_id=1430257116 instance=ExtResource("1_bvebo")]
 transform = Transform3D(0.17, 0, 0, 0, 0.17, 0, 0, 0, 0.17, 0, 0, 0)
 
-[node name="KittyCar" parent="." index="0" unique_id=573715638 instance=ExtResource("2_5ujry")]
+[node name="KittyCar" parent="." index="0" unique_id=573715638 instance=ExtResource("2_367pj")]
 
 [node name="Skeleton3D" parent="KittyCar/Armature" parent_id_path=PackedInt32Array(573715638, 2070347157) index="0" unique_id=1647141428]
 bones/0/position = Vector3(0.013916007, 1.3218532, -0.5556105)
@@ -92,11 +92,13 @@ bones/60/rotation = Quaternion(-0.14502138, -0.015446406, -0.00061938545, 0.9893
 bones/61/rotation = Quaternion(-0.4665866, -0.06808556, 0.012541735, 0.8817619)
 
 [node name="CatBase_001" parent="KittyCar/Armature/Skeleton3D" index="0" unique_id=338152641]
+process_priority = 1000
+"blend_shapes/Nose Foreward" = 0.05072
 surface_material_override/0 = SubResource("ShaderMaterial_lga1p")
-surface_material_override/1 = ExtResource("4_mqu0t")
-surface_material_override/2 = ExtResource("5_gmv58")
-script = ExtResource("6_61uww")
-fur_look = ExtResource("7_11qvo")
+surface_material_override/1 = ExtResource("4_tn8hm")
+surface_material_override/2 = ExtResource("5_flmok")
+script = ExtResource("6_i7vap")
+fur_look = ExtResource("7_bw41m")
 
 [node name="LookAtModifier3D" type="LookAtModifier3D" parent="KittyCar/Armature/Skeleton3D" index="1" unique_id=1513854731]
 transform = Transform3D(1, 0, 0, 0, -1.1920929e-07, 0.9999999, 0, -0.9999999, -1.1920929e-07, 0, 0, 0)
@@ -289,8 +291,9 @@ bones/61/rotation = Quaternion(-0.4665866, -0.068085566, 0.01254174, 0.8817619)
 bones/61/scale = Vector3(0.99999994, 1, 0.99999994)
 
 [node name="CatBase_001" parent="Armature/Skeleton3D" index="0" unique_id=1421970786]
-script = ExtResource("6_61uww")
-fur_look = ExtResource("7_11qvo")
+process_priority = 1000
+script = ExtResource("6_i7vap")
+fur_look = ExtResource("7_bw41m")
 gravity = 0.0
 clump_size = 24.0
 fluff_size = 0.02

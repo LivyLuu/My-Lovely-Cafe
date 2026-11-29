@@ -1,12 +1,13 @@
 [gd_resource type="Resource" script_class="FurLook" format=3 uid="uid://cyoxnkk2tcm1o"]
 
+[ext_resource type="Texture2D" uid="uid://cxraav33udjdf" path="res://! PREFABS/Cats/T/GrandpaCat_fur_height.png" id="1_ttb6i"]
 [ext_resource type="Script" uid="uid://ctsuggo81eup7" path="res://ASSETS/Shaders/fur_look.gd" id="1_uf1ht"]
 
 [resource]
 resource_name = "white long fur - hidden base"
 script = ExtResource("1_uf1ht")
 fur_layers = 12
-fur_length = 0.007
+fur_length = 0.129
 gravity = 0.15
 strand_density = 40.0
 fur_density = 1.0
@@ -20,7 +21,8 @@ fluff_amount = 0.15
 fluff_size = 0.02
 bump_strength = 0.04
 use_surface_texture = false
-fur_tint = Color(0.9187362, 0.49009126, 0, 1)
+height_map = ExtResource("1_ttb6i")
+fur_tint = Color(0.28845, 0.279, 0.3, 1)
 match_base = 0.0
 root_tint = Color(0.97, 0.86, 0.93, 1)
 root_shade = 0.95
