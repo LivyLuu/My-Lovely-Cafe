@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dq40b6xbvapk3" path="res://SCRIPTS/!start.gd" id="1_gwwsu"]
 [ext_resource type="Script" uid="uid://23m2nc6ysn27" path="res://SCRIPTS/Managers/level_manager.gd" id="2_yk7y5"]
-[ext_resource type="PackedScene" uid="uid://dewrxehv3x0uy" path="res://! SCENES/! Game/customer.tscn" id="3_5ahwy"]
+[ext_resource type="PackedScene" uid="uid://dewrxehv3x0uy" path="res://! PREFABS/Customer/customer.tscn" id="3_5ahwy"]
 [ext_resource type="PackedScene" uid="uid://bn56reoabl3gf" path="res://! PREFABS/Environment/house.tscn" id="3_n71f8"]
 [ext_resource type="PackedScene" uid="uid://uexyammaps33" path="res://! SCENES/! Game/xr_origin.tscn" id="3_r8ipk"]
 [ext_resource type="Script" uid="uid://d2uuto752ydm6" path="res://SCRIPTS/resources/menu_items.gd" id="4_6g45d"]
@@ -134,6 +134,8 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="💡" unique_id=1213882274]
 environment = SubResource("Environment_r8ipk")
 
+[node name="Glowy Dust" parent="💡" unique_id=2031279548 instance=ExtResource("6_5ahwy")]
+
 [node name="♫" type="Node" parent="." unique_id=149998679]
 
 [node name="AudioStreamPlayer3D" parent="♫" unique_id=73031278 instance=ExtResource("24_xfgne")]
@@ -175,8 +177,6 @@ visible = false
 
 [node name="House" parent="ENVIRONMENT" unique_id=1882235024 instance=ExtResource("3_n71f8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.905, 0)
-
-[node name="Glowy Dust" parent="ENVIRONMENT" unique_id=2031279548 instance=ExtResource("6_5ahwy")]
 
 [node name="Counter" parent="ENVIRONMENT" unique_id=1533794548 instance=ExtResource("15_xfgne")]
 

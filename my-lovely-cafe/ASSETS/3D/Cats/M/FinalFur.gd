@@ -248,17 +248,37 @@ var _base_hider: ShaderMaterial
 var _base_hidden_now := false
 var _watched_material: Material
 var _watched_mesh: Mesh
+# Blend shapes the fur follows: this mesh's index for each of the fur mesh's blend shapes, and the
+# values last copied across.
+var _blend_links := PackedInt32Array()
+var _blend_last := PackedFloat32Array()
 
 
 func _ready() -> void:
-	# Editor only: Godot silently re-applies a surface's real material whenever it is edited, which
-	# would un-hide the base. Watch for that so the hide survives changing the material by hand.
-	set_process(Engine.is_editor_hint())
+	# Run after AnimationPlayers (default priority 0), so the fur copies this frame's face, not last frame's.
+	process_priority = 1000
 	_rebuild()
 
 
 func _process(_delta: float) -> void:
-	_check_base_material_changed()
+	# Editor only: Godot silently re-applies a surface's real material whenever it is edited, which
+	# would un-hide the base. Watch for that so the hide survives changing the material by hand.
+	if Engine.is_editor_hint():
+		_check_base_material_changed()
+	_sync_blend_shapes(false)
+
+
+# Copies this mesh's blend shape values (blink, etc.) onto the fur. Does nothing unless one changed.
+func _sync_blend_shapes(force: bool) -> void:
+	for j in _blend_links.size():
+		var weight := get_blend_shape_value(_blend_links[j])
+		if not force and weight == _blend_last[j]:
+			continue
+		_blend_last[j] = weight
+		for node_name in [NEAR_NODE, FAR_NODE]:
+			var fur := get_node_or_null(node_name) as MeshInstance3D
+			if fur != null and j < fur.get_blend_shape_count():
+				fur.set_blend_shape_value(j, weight)
 
 
 func _check_base_material_changed() -> void:
@@ -299,6 +319,8 @@ func _rebuild() -> void:
 	_pending = false
 	if not is_inside_tree():
 		return
+	_blend_links = PackedInt32Array()
+	set_process(Engine.is_editor_hint()) # turned on below if the fur has blend shapes to follow
 	if mesh == null or surface_index >= mesh.get_surface_count():
 		_remove_fur_node(NEAR_NODE)
 		_remove_fur_node(FAR_NODE)
@@ -329,6 +351,7 @@ func _rebuild() -> void:
 	var region_len := PackedFloat32Array()
 	var bone_sets := []
 	var all_skinned := rigged
+	var surface_shapes := [] # per surface: [its arrays, its blend shape arrays]
 	for entry in surfaces:
 		var arrays := mesh.surface_get_arrays(entry[0])
 		var baked := arrays.duplicate()
@@ -356,6 +379,8 @@ func _rebuild() -> void:
 		for i in sv.size():
 			region_len.append(entry[1])
 		bone_sets.append([arrays[Mesh.ARRAY_BONES], arrays[Mesh.ARRAY_WEIGHTS], sv.size()])
+		var shape_arrays := (mesh as ArrayMesh).surface_get_blend_shape_arrays(entry[0]) if mesh is ArrayMesh else []
+		surface_shapes.append([arrays, shape_arrays])
 	for i in rest_verts.size():
 		bounds = AABB(rest_verts[i], Vector3.ZERO) if i == 0 else bounds.expand(rest_verts[i])
 	var body_size := bounds.get_longest_axis_size()
@@ -381,30 +406,39 @@ func _rebuild() -> void:
 		use_lod = lod_dist > 0.0 and layer_count >= 4 and (fade_dist <= 0.0 or lod_dist < fade_dist)
 		near_end = lod_dist if use_lod else fade_dist
 	var far_layers := maxi(roundi(layer_count * 0.5), 2)
+	var shapes := _fur_blend_shapes(surface_shapes) # only the blend shapes that actually move fur
 
-	if all_skinned:
-		# ANIMATED cat. A MultiMesh can't be skinned, so every layer is baked into one skinned mesh
-		# that shares this cat's skeleton and skin: the fur bends with the body, still one draw call.
-		# Skinning happens before the shader runs, so the smoothed normals are baked into the normal
-		# itself (custom vertex data would not rotate with the bones).
+	if all_skinned or not shapes.is_empty():
+		# ANIMATED cat (bones and/or blend shapes). A MultiMesh can't be skinned or morphed, so every layer
+		# is baked into one mesh that shares this cat's skeleton, skin and blend shapes: the fur bends and
+		# blinks with the body, still one draw call. The GPU applies bones and blend shapes before the
+		# shader runs, so the smoothed normals are baked into the normal itself (custom vertex data would
+		# not move with them).
 		material.set_shader_parameter("layered_mesh", 1.0)
 		material.set_shader_parameter("smooth_amount", 0.0)
-		var skin_key := "%d|%s|%d|%.5f|%.3f|%.3f|%d" % [mesh.get_instance_id(), str(surfaces), verts.size(),
-				length_local, smooth_amount, float(s.fluff_amount), indices.size()]
+		var skin_key := "%d|%s|%d|%.5f|%.3f|%.3f|%d|%s" % [mesh.get_instance_id(), str(surfaces), verts.size(),
+				length_local, smooth_amount, float(s.fluff_amount), indices.size(), str(all_skinned)]
 		var base_normals := PackedVector3Array()
 		base_normals.resize(normals.size())
 		for i in normals.size():
 			var smoothed: Vector3 = welded[0][i]
 			base_normals[i] = normals[i].lerp(smoothed, smooth_amount).normalized() if smooth_amount > 0.0 else normals[i]
+		var morphs := _blend_shape_data(shapes, surface_shapes, base_normals)
+		var skin_sets := bone_sets if all_skinned else []
 		var near_mesh := _layered_mesh(skin_key, layer_count, verts, base_normals, rest_verts, uvs, indices,
-				welded[1], bone_sets)
-		_setup_skinned_node(NEAR_NODE, near_mesh, material, 0.0, near_end, reach)
+				welded[1], skin_sets, morphs)
+		_setup_skinned_node(NEAR_NODE, near_mesh, material, 0.0, near_end, reach, all_skinned)
 		if use_lod:
 			var far_mesh := _layered_mesh(skin_key, far_layers, verts, base_normals, rest_verts, uvs, indices,
-					welded[1], bone_sets)
-			_setup_skinned_node(FAR_NODE, far_mesh, material, lod_dist, fade_dist, reach)
+					welded[1], skin_sets, morphs)
+			_setup_skinned_node(FAR_NODE, far_mesh, material, lod_dist, fade_dist, reach, all_skinned)
 		else:
 			_remove_fur_node(FAR_NODE)
+		if not shapes.is_empty():
+			_blend_links = shapes
+			_blend_last.resize(shapes.size())
+			_sync_blend_shapes(true) # a fresh mesh starts with every value at zero
+			set_process(true)
 		return
 
 	# STATIC mesh: one MultiMesh, each instance is one layer. The first custom vertex attribute carries,
@@ -443,14 +477,16 @@ func _rebuild() -> void:
 #             while the cat animates.
 static var _layered_cache := {}
 
+# `bone_sets` is empty for a mesh without bones. `morphs` is from _blend_shape_data().
 func _layered_mesh(key: String, layer_count: int, verts: PackedVector3Array, normals: PackedVector3Array,
 		rest_verts: PackedVector3Array, uvs: PackedVector2Array, indices: PackedInt32Array,
-		region_len: PackedFloat32Array, bone_sets: Array) -> ArrayMesh:
+		region_len: PackedFloat32Array, bone_sets: Array, morphs: Array) -> ArrayMesh:
 	var full_key := "%s|%d" % [key, layer_count]
 	if _layered_cache.has(full_key) and is_instance_valid(_layered_cache[full_key]):
 		return _layered_cache[full_key]
 	if _layered_cache.size() > 8:
 		_layered_cache.clear()
+	var skinned := not bone_sets.is_empty()
 	var per_vertex := 4
 	for set in bone_sets:
 		per_vertex = maxi(per_vertex, (set[0] as PackedInt32Array).size() / maxi(set[2], 1))
@@ -502,25 +538,97 @@ func _layered_mesh(key: String, layer_count: int, verts: PackedVector3Array, nor
 	arrays[Mesh.ARRAY_VERTEX] = all_verts
 	arrays[Mesh.ARRAY_NORMAL] = all_normals
 	arrays[Mesh.ARRAY_TEX_UV] = all_uvs
-	arrays[Mesh.ARRAY_BONES] = all_bones
-	arrays[Mesh.ARRAY_WEIGHTS] = all_weights
+	if skinned:
+		arrays[Mesh.ARRAY_BONES] = all_bones
+		arrays[Mesh.ARRAY_WEIGHTS] = all_weights
 	arrays[Mesh.ARRAY_INDEX] = all_indices
 	arrays[Mesh.ARRAY_CUSTOM0] = custom0
 	arrays[Mesh.ARRAY_CUSTOM1] = custom1
 	var flags := (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) \
 			| (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)
-	if per_vertex == 8:
+	if skinned and per_vertex == 8:
 		flags |= Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS
 	var fur_mesh := ArrayMesh.new()
-	fur_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, flags)
+	var blend_arrays := []
+	if not morphs.is_empty():
+		fur_mesh.blend_shape_mode = (mesh as ArrayMesh).blend_shape_mode
+		for morph in morphs: # [name, positions, normals]: repeated for every layer, like the base mesh
+			fur_mesh.add_blend_shape(morph[0])
+			var shape_verts := PackedVector3Array()
+			var shape_normals := PackedVector3Array()
+			for layer in layer_count:
+				shape_verts.append_array(morph[1])
+				shape_normals.append_array(morph[2])
+			var shape := []
+			shape.resize(Mesh.ARRAY_MAX)
+			shape[Mesh.ARRAY_VERTEX] = shape_verts
+			shape[Mesh.ARRAY_NORMAL] = shape_normals
+			blend_arrays.append(shape)
+	fur_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, blend_arrays, {}, flags)
 	_layered_cache[full_key] = fur_mesh
 	return fur_mesh
 
 
-# Skinned fur node: a MeshInstance3D that uses the SAME skin and skeleton as this node, so the GPU
-# bends the fur with the body. It is internal and has no owner, so it is never saved into scenes.
+# Which of this mesh's blend shapes move any vertex of the fur surfaces. Shapes that only move other
+# surfaces (a mouth, a nose) are left out, so they cost the fur nothing.
+func _fur_blend_shapes(surface_shapes: Array) -> PackedInt32Array:
+	var found := PackedInt32Array()
+	var source := mesh as ArrayMesh
+	if source == null:
+		return found
+	var tolerance := source.get_aabb().get_longest_axis_size() * 0.0005
+	var relative := source.blend_shape_mode == Mesh.BLEND_SHAPE_MODE_RELATIVE
+	for k in source.get_blend_shape_count():
+		var moves := false
+		for pair in surface_shapes:
+			if k >= pair[1].size():
+				continue
+			var base: PackedVector3Array = pair[0][Mesh.ARRAY_VERTEX]
+			var shaped: PackedVector3Array = pair[1][k][Mesh.ARRAY_VERTEX]
+			for v in base.size():
+				var offset := shaped[v] if relative else shaped[v] - base[v]
+				if offset.length() > tolerance:
+					moves = true
+					break
+			if moves:
+				break
+		if moves:
+			found.append(k)
+	return found
+
+
+# For each of those shapes: [name, vertex positions, normals] over all the fur surfaces, in the same
+# order as the merged fur mesh. The normals get the same smoothing as the base ones.
+func _blend_shape_data(shapes: PackedInt32Array, surface_shapes: Array, base_normals: PackedVector3Array) -> Array:
+	var out := []
+	var source := mesh as ArrayMesh
+	for k in shapes:
+		var positions := PackedVector3Array()
+		var shape_normals := PackedVector3Array()
+		var relative := source.blend_shape_mode == Mesh.BLEND_SHAPE_MODE_RELATIVE
+		var at := 0
+		for pair in surface_shapes:
+			var normals: PackedVector3Array = pair[0][Mesh.ARRAY_NORMAL]
+			var shaped: PackedVector3Array = pair[1][k][Mesh.ARRAY_VERTEX]
+			var turned = pair[1][k][Mesh.ARRAY_NORMAL]
+			positions.append_array(shaped)
+			for v in normals.size():
+				if turned == null or turned.size() != normals.size():
+					shape_normals.append(Vector3.ZERO if relative else base_normals[at + v])
+				elif relative:
+					shape_normals.append(turned[v])
+				else:
+					# keep the smoothing: start from the smoothed normal and apply the shape's change to it
+					shape_normals.append((base_normals[at + v] + turned[v] - normals[v]).normalized())
+			at += normals.size()
+		out.append([source.get_blend_shape_name(k), positions, shape_normals])
+	return out
+
+
+# Skinned / morphing fur node: a MeshInstance3D that uses the SAME skin and skeleton as this node, so the
+# GPU bends the fur with the body. It is internal and has no owner, so it is never saved into scenes.
 func _setup_skinned_node(node_name: String, fur_mesh: ArrayMesh, material: ShaderMaterial,
-		range_begin: float, range_end: float, reach: float) -> void:
+		range_begin: float, range_end: float, reach: float, skinned: bool) -> void:
 	var existing := get_node_or_null(node_name)
 	if existing != null and not existing is MeshInstance3D:
 		_free_fur_node(node_name)
@@ -531,8 +639,8 @@ func _setup_skinned_node(node_name: String, fur_mesh: ArrayMesh, material: Shade
 		fur.name = node_name
 		add_child(fur, false, Node.INTERNAL_MODE_BACK)
 	fur.mesh = fur_mesh
-	fur.skin = get_skin()
-	fur.skeleton = fur.get_path_to(get_node(skeleton))
+	fur.skin = get_skin() if skinned else null
+	fur.skeleton = fur.get_path_to(get_node(skeleton)) if skinned else NodePath()
 	fur.transform = Transform3D.IDENTITY
 	fur.material_override = material
 	fur.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
