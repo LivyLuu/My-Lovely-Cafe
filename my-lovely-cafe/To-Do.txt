@@ -1,0 +1,16 @@
+Check sizing of everything in game
+cute 3d model ballz
+shots
+back area modeled
+
+
+bean scoop phys and liquid pour physics
+
+pour beans into it with scooper
+
+Beans grind timer
+
+Breakable glass
+glass sound on queue
+
+umbrella hold with rain droplets
