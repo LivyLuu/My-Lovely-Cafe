@@ -8,7 +8,9 @@
 // versions mean an opaque material never pays for transparency or double-sided drawing.
 //   Opaque       solid; any transparency in the texture is ignored. The cheapest.
 //   Cutout       holes where the texture is transparent (gates, fences, leaves). Hard edges, casts
-//                correct shadows, no sorting problems. Almost as cheap as opaque.
+//                correct shadows, no sorting problems. Almost as cheap as opaque. With NO texture,
+//                Base Color's alpha decides instead: under Alpha Cutoff the whole thing disappears
+//                (and is skipped entirely, which costs nothing).
 //   Transparent  smooth see-through (glass, ghosts). Texture alpha x Base Color alpha. The most expensive,
 //                can sort wrongly against other see-through things, and casts no shadow.
 
@@ -17,8 +19,26 @@ uniform vec4 base_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 uniform sampler2D albedo_texture : source_color;
 
 #ifdef ANIME_CUTOUT
-// Pixels whose texture alpha is below this are not drawn at all. Base Color's alpha is not used here.
+// Pixels whose alpha is below this are not drawn at all. The alpha is the texture's alpha; Base Color's
+// alpha only counts when there is no texture (see below).
 uniform float alpha_cutoff : hint_range(0.01, 1.0, 0.01) = 0.5;
+
+// Cutout with NO texture has no holes to cut, so Base Color's alpha decides instead: under Alpha Cutoff
+// the whole surface disappears. With a texture only the texture's alpha is used, whatever Base Color's
+// alpha is, so a textured gate or leaf keeps working.
+// An empty texture slot gives Godot's built-in 4x4 white texture (checked in Godot 4.6, both renderers),
+// so that size means "no texture". Should Godot ever change it, this just falls back to texture alpha only.
+varying flat float plain_cutout; // 1 = no texture, so Base Color's alpha is the alpha
+
+void vertex() {
+	plain_cutout = textureSize(albedo_texture, 0) == ivec2(4, 4) ? 1.0 : 0.0;
+	// Nothing could survive the cutout: don't draw the mesh at all. Squashing every vertex to one point
+	// makes every triangle flat, so the GPU throws the whole mesh away (the shadow pass too) instead of
+	// testing and discarding every pixel one by one, which is far cheaper on Quest.
+	if (plain_cutout > 0.5 && base_color.a < alpha_cutoff) {
+		VERTEX = vec3(0.0);
+	}
+}
 #endif
 
 // The shadow band is TINTED rather than just darkened — this is the
@@ -136,7 +156,7 @@ void fragment() {
 	// Writing ALPHA at all is what makes Godot treat a material as see-through, so the opaque versions
 	// must not even contain these lines (that is why they are #ifdef'd and not a normal setting).
 #ifdef ANIME_CUTOUT
-	ALPHA = albedo_sample.a;
+	ALPHA = albedo_sample.a * mix(1.0, base_color.a, plain_cutout);
 	ALPHA_SCISSOR_THRESHOLD = alpha_cutoff;
 #endif
 #ifdef ANIME_TRANSPARENT

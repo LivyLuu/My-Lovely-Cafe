@@ -49,10 +49,15 @@ _subresources={
 "use_external/fallback_path": "res://ASSETS/M/House/m_table.tres",
 "use_external/path": "uid://dt6rp2g05lma"
 },
+"Walls": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/M_wallpaper.tres",
+"use_external/path": "uid://btkuj3tljt67l"
+},
 "Window": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://ASSETS/3D/Cats/Materials/m_glass.tres",
-"use_external/path": "uid://bm41pa800v0up"
+"use_external/fallback_path": "res://ASSETS/M/M_glass.tres",
+"use_external/path": "uid://cv06e24tpqrvt"
 }
 }
 }

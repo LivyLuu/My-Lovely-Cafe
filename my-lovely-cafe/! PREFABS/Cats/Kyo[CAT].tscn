@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bcddmwrun5bab"]
+
+[ext_resource type="PackedScene" uid="uid://42fwdc24y2a8" path="res://! PREFABS/Cats/base[CAT].tscn" id="1_1uvst"]
+
+[node name="Kyo [CAT]" type="Node3D" unique_id=1320547379]
+
+[node name="Base [CAT]" parent="." unique_id=1430257116 instance=ExtResource("1_1uvst")]

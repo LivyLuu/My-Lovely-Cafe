@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://cuxgpxjcippuj"]
 
-[ext_resource type="PackedScene" uid="uid://dgbjdets4x1el" path="res://ASSETS/3D/Cats/Cat Base.fbx" id="1_bvebo"]
-[ext_resource type="PackedScene" uid="uid://c4u8ryti3ll3k" path="res://ASSETS/3D/Cats/KittyCar.glb" id="2_367pj"]
+[ext_resource type="PackedScene" path="res://ASSETS/3D/Cats/Cat Base.fbx" id="1_bvebo"]
+[ext_resource type="PackedScene" uid="uid://c4u8ryti3ll3k" path="res://ASSETS/3D/KittyCar.glb" id="2_367pj"]
 [ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://ASSETS/Shaders/anime_atmospheric.gdshader" id="3_htmrf"]
-[ext_resource type="Material" uid="uid://dqbmokyg8ti8k" path="res://ASSETS/3D/Cats/M/M_Eye[BLACK].tres" id="4_tn8hm"]
-[ext_resource type="Material" uid="uid://dit3lx4j3mxhw" path="res://ASSETS/3D/Cats/Materials/m_white.tres" id="5_flmok"]
-[ext_resource type="Script" uid="uid://cgo02wvyuus2n" path="res://ASSETS/3D/Cats/M/FinalFur.gd" id="6_i7vap"]
-[ext_resource type="Resource" uid="uid://cyoxnkk2tcm1o" path="res://ASSETS/3D/Cats/Fur Styles/Kyo[SHOR].tres" id="7_bw41m"]
+[ext_resource type="Material" uid="uid://dqbmokyg8ti8k" path="res://! PREFABS/Cats/M/M_Eye[BLACK].tres" id="4_tn8hm"]
+[ext_resource type="Material" path="res://ASSETS/3D/Cats/Materials/m_white.tres" id="5_flmok"]
+[ext_resource type="Script" uid="uid://cgo02wvyuus2n" path="res://! PREFABS/Cats/Fur Styles/FinalFur.gd" id="6_i7vap"]
+[ext_resource type="Resource" uid="uid://cyoxnkk2tcm1o" path="res://! PREFABS/Cats/Fur Styles/Kyo[SHOR].tres" id="7_bw41m"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lga1p"]
 render_priority = 0
