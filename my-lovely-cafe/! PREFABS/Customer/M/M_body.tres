@@ -1,9 +1,18 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://cj20pasiitrqh"]
 
+[ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://ASSETS/Shaders/new_outline.gdshader" id="1_hde6m"]
 [ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://ASSETS/Shaders/anime_atmospheric.gdshader" id="1_n4lqp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uytim"]
+render_priority = 0
+shader = ExtResource("1_hde6m")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 2.0
+shader_parameter/outline_enabled = true
 
 [resource]
 render_priority = 0
+next_pass = SubResource("ShaderMaterial_uytim")
 shader = ExtResource("1_n4lqp")
 shader_parameter/base_color = Color(1, 1, 1, 1)
 shader_parameter/shade_color = Color(0.55, 0.5, 0.68, 1)

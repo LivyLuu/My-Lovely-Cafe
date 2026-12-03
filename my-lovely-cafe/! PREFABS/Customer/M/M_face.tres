@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://b42lgwylmeoto"]
 
-[ext_resource type="Shader" uid="uid://dppp6quig3sum" path="res://ASSETS/Shaders/anime_outline.gdshader" id="1_hgq4i"]
+[ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://ASSETS/Shaders/new_outline.gdshader" id="1_hgq4i"]
 [ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://ASSETS/Shaders/anime_atmospheric.gdshader" id="2_0rim6"]
 [ext_resource type="Texture2D" uid="uid://ctc54uquadm13" path="res://! PREFABS/Customer/T/guy face.png" id="3_vgtx6"]
 
@@ -8,7 +8,7 @@
 render_priority = 0
 shader = ExtResource("1_hgq4i")
 shader_parameter/outline_color = Color(0.05, 0.05, 0.08, 1)
-shader_parameter/outline_width = 0.0
+shader_parameter/outline_width = 2.0
 shader_parameter/outline_enabled = true
 
 [resource]

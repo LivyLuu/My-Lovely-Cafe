@@ -1,6 +1,16 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://csh1cue87v48p"]
 
+[ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://ASSETS/Shaders/new_outline.gdshader" id="1_wi1hi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_53gqi"]
+render_priority = 0
+shader = ExtResource("1_wi1hi")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 2.431
+shader_parameter/outline_enabled = true
+
 [resource]
+next_pass = SubResource("ShaderMaterial_53gqi")
 shading_mode = 0
 diffuse_mode = 1
-albedo_color = Color(1, 1, 1, 0.7411765)
+albedo_color = Color(0.30544624, 0.3054462, 0.3054462, 0.7411765)

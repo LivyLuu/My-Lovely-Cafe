@@ -1,13 +1,13 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dt6rp2g05lma"]
 
-[ext_resource type="Shader" uid="uid://dppp6quig3sum" path="res://ASSETS/Shaders/anime_outline.gdshader" id="1_2w3es"]
+[ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://ASSETS/Shaders/new_outline.gdshader" id="1_2w3es"]
 [ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://ASSETS/Shaders/anime_atmospheric.gdshader" id="2_r5433"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_452x0"]
 render_priority = 0
 shader = ExtResource("1_2w3es")
-shader_parameter/outline_color = Color(0.24357852, 0.1267066, 0.14526567, 1)
-shader_parameter/outline_width = 0.0010000000475
+shader_parameter/outline_color = Color(0.1580123, 0.07361249, 0.08771262, 1)
+shader_parameter/outline_width = 2.0
 shader_parameter/outline_enabled = true
 
 [resource]
