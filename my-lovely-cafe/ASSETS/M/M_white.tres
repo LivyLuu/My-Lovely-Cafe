@@ -7,7 +7,7 @@ render_priority = 0
 shader = ExtResource("1_wi1hi")
 shader_parameter/outline_color = Color(1, 1, 1, 1)
 shader_parameter/outline_width = 2.431
-shader_parameter/outline_enabled = true
+shader_parameter/outline_enabled = false
 
 [resource]
 next_pass = SubResource("ShaderMaterial_53gqi")

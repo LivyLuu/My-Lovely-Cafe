@@ -20,9 +20,10 @@ size = Vector3(0.1, 0.1, 0.1)
 transform = Transform3D(100, 0, 0, 0, -4.3711384e-06, 99.99999, 0, -99.99999, -4.3711384e-06, 0, 0, 0)
 surface_material_override/0 = ExtResource("2_p48jp")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cash Register" index="0" unique_id=1718823703]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cash Register" index="0" unique_id=1718823703 node_paths=PackedStringArray("outline_object")]
 collision_layer = 1048576
 script = ExtResource("2_prt4x")
+outline_object = NodePath("..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cash Register/StaticBody3D" index="0" unique_id=1706374108]
 shape = SubResource("ConcavePolygonShape3D_3lbie")
