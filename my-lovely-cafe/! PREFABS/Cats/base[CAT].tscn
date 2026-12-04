@@ -7,7 +7,7 @@
 [ext_resource type="Resource" uid="uid://cyoxnkk2tcm1o" path="res://! PREFABS/Cats/Fur Styles/Kyo[SHOR].tres" id="4_urw0h"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sbpan"]
-size = Vector3(10.51062, 4.310547, 9.517242)
+size = Vector3(10.51062, 4.310547, 11.61409)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2nbu6"]
 animation = &"Sit"
@@ -385,6 +385,22 @@ settings/10/joints/8/bone = 55
 settings/10/enable_all_child_collisions = true
 settings/10/exclude_collision_count = 0
 
+[node name="LEarCollision" type="SpringBoneCollisionCapsule3D" parent="Armature/Skeleton3D/SpringBoneSimulator3D" index="0" unique_id=1345312053]
+transform = Transform3D(0.76841235, 0.41065216, -0.4908232, -0.18599066, 0.87716436, 0.44270924, 0.61233157, -0.24889453, 0.75040066, 0.5008679, 2.8653402, 1.279973)
+bone_name = "LowerEar.L"
+bone = 7
+position_offset = Vector3(-0.01, 0.09, 0)
+rotation_offset = Quaternion(-0.235, 0, 0.335, 1)
+height = 0.646
+
+[node name="REarCollision" type="SpringBoneCollisionCapsule3D" parent="Armature/Skeleton3D/SpringBoneSimulator3D" index="1" unique_id=53041477]
+transform = Transform3D(-0.018612033, -0.5858614, -0.8101977, -0.4345832, 0.7345273, -0.52116036, 0.90043926, 0.34239805, -0.2682765, -0.48667923, 2.8667803, 1.1906552)
+bone_name = "LowerEar.R"
+bone = 9
+position_offset = Vector3(0.025, 0.075, 0)
+rotation_offset = Quaternion(-0.18, -3.055, 0.155, 1)
+height = 0.646
+
 [node name="Face" type="Marker3D" parent="Armature/Skeleton3D" index="3" unique_id=1373915675]
 transform = Transform3D(5.9604645e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, 5.9604645e-08, 0, 2.0276341, 1.4176505)
 
@@ -392,7 +408,7 @@ transform = Transform3D(5.9604645e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, 5.9
 collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/VisionArea" index="0" unique_id=1874016396]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.062316895, 1.6552733, 4.912491)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.062316895, 1.6552733, 3.8640673)
 shape = SubResource("BoxShape3D_sbpan")
 
 [node name="CheckPlayerTimer" type="Timer" parent="." index="2" unique_id=2044604464]
