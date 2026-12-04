@@ -224,7 +224,7 @@ transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -8.1
 transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -8.122908, 1.1751981, -8.850415)
 
 [node name="Bean_Grinder" parent="PROPS" unique_id=1114308332 instance=ExtResource("22_upc1c")]
-transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, -6.0679536, 0.9173064, -9.284043)
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, -6.0679536, 1.0372661, -9.284043)
 
 [node name="CUSTOMERPATH" type="Node" parent="." unique_id=716826471]
 
