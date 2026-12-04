@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bb05heqr85u2y"]
 
 [ext_resource type="PackedScene" uid="uid://b58g0qyd7sswt" path="res://ASSETS/3D/cash_register.fbx" id="1_3lbie"]
+[ext_resource type="Material" uid="uid://csh1cue87v48p" path="res://ASSETS/M/M_white.tres" id="2_p48jp"]
 [ext_resource type="Script" uid="uid://ckbm3yilw5ht6" path="res://SCRIPTS/Stations/cash_register.gd" id="2_prt4x"]
 [ext_resource type="PackedScene" uid="uid://cme66uldrjl2i" path="res://addons/godot-xr-tools/interactables/interactable_area_button.tscn" id="3_p48jp"]
 
@@ -17,6 +18,7 @@ size = Vector3(0.1, 0.1, 0.1)
 
 [node name="Cash Register" parent="." index="0" unique_id=79162755]
 transform = Transform3D(100, 0, 0, 0, -4.3711384e-06, 99.99999, 0, -99.99999, -4.3711384e-06, 0, 0, 0)
+surface_material_override/0 = ExtResource("2_p48jp")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Cash Register" index="0" unique_id=1718823703]
 collision_layer = 1048576
@@ -43,6 +45,7 @@ shape = SubResource("BoxShape3D_prt4x")
 [node name="Button Mesh" type="MeshInstance3D" parent="RigidBody3D2" index="1" unique_id=2075286446]
 transform = Transform3D(3.4283042, 0, 0, 0, 0.7896447, 0, 0, 0, 3.2301397, 0.6895036, 0.4216326, -0.00037536025)
 mesh = SubResource("BoxMesh_lwc32")
+surface_material_override/0 = ExtResource("2_p48jp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D2" index="2" unique_id=1262825168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56844044, 0.41973957, 0.00034831837)

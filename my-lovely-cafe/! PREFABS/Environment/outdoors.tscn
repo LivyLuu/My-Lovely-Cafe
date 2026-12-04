@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://2eunpo7spxvw"]
 
-[ext_resource type="PackedScene" uid="uid://d1wvjc5oo7pmg" path="res://ASSETS/3D/Environment/Cafe Interior/Outdoors.fbx" id="1_iyk6r"]
+[ext_resource type="PackedScene" uid="uid://d1wvjc5oo7pmg" path="res://ASSETS/3D/Environment/Interior/Outdoors.fbx" id="1_iyk6r"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g0kig"]
 albedo_color = Color(0.24313726, 0.827451, 0.45882353, 1)

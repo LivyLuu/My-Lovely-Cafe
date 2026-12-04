@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bn56reoabl3gf"]
 
-[ext_resource type="PackedScene" uid="uid://1ikyjhgq5dvp" path="res://ASSETS/3D/Environment/Cafe Interior/House.fbx" id="1_au8ig"]
+[ext_resource type="PackedScene" uid="uid://1ikyjhgq5dvp" path="res://ASSETS/3D/Environment/Interior/House.fbx" id="1_au8ig"]
 [ext_resource type="Material" uid="uid://0qdqf3isegd6" path="res://ASSETS/M/M_empty.tres" id="2_061x7"]
 [ext_resource type="Material" uid="uid://dt6rp2g05lma" path="res://ASSETS/M/House/m_table.tres" id="2_3436j"]
 

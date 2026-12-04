@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://d1wvjc5oo7pmg"
-path="res://.godot/imported/Outdoors.fbx-ec50edda18f596469b4eb9563b7f3889.scn"
+uid="uid://bc10lcyoe11ll"
+path="res://.godot/imported/Air Vent.fbx-1ba2d8b5da4b58988191b8815030e9f1.scn"
 
 [deps]
 
-source_file="res://ASSETS/3D/Environment/Cafe Interior/Outdoors.fbx"
-dest_files=["res://.godot/imported/Outdoors.fbx-ec50edda18f596469b4eb9563b7f3889.scn"]
+source_file="res://ASSETS/3D/Environment/Interior/Misc/Air Vent.fbx"
+dest_files=["res://.godot/imported/Air Vent.fbx-1ba2d8b5da4b58988191b8815030e9f1.scn"]
 
 [params]
 
