@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b3sqbst3u0lxm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_85bv0"]
+size = Vector3(10.51062, 21.839966, 11.61409)
+
+[node name="Desktop Mode" type="Node3D" unique_id=162016151]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=284015548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+
+[node name="BodyCollider" type="Area3D" parent="." unique_id=428073746 groups=["player_body"]]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BodyCollider" unique_id=2093608727 groups=["player_body"]]
+transform = Transform3D(0.105, 0, 0, 0, 0.105, 0, 0, 0, 0.105, -0.062316895, 1.0097964, -0.106257915)
+shape = SubResource("BoxShape3D_85bv0")

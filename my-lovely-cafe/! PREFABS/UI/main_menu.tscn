@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://h0gvnykbmljl"]
+
+[ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="1_p4r1y"]
+[ext_resource type="PackedScene" uid="uid://cbohsvo48qf2e" path="res://UI/main_menu.tscn" id="2_fbauc"]
+[ext_resource type="PackedScene" uid="uid://wtpox7m5vu2b" path="res://addons/godot-xr-tools/effects/fade.tscn" id="3_bl0sa"]
+
+[node name="Main Menu" type="Node3D" unique_id=608901803]
+
+[node name="Viewport2Din3D" parent="." unique_id=1926616214 instance=ExtResource("1_p4r1y")]
+transform = Transform3D(0.0049999985, 0, 0, 0, 0.0050000004, 0, 0, 0, 0.004999999, 0, 0, 0)
+screen_size = Vector2(200, 250)
+scene = ExtResource("2_fbauc")
+viewport_size = Vector2(200, 250)
+transparent = 1
+scene_properties_keys = PackedStringArray("main_menu.gd", "new_game_scene")
+new_game_scene = "uid://dg8kcfxni5bjm"
+
+[node name="Fade" parent="." unique_id=26165228 instance=ExtResource("3_bl0sa")]

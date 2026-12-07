@@ -5,12 +5,38 @@ signal money_changed(new_total: int)
 
 #region ---------GAME SAVE DATA ---------
 @export var levels: Array[PackedScene] = []
-
 #endregion ------------------------------
+
+#region ---------DESKTOP MODE SCENE ---------
+@export var desktop_player_scene: PackedScene = preload("res://! PREFABS/Player/desktop_mode.tscn")
+#endregion ------------------------------
+
 var total_money: int = 0
 var current_level: int = 1
 var highest_level_unlocked: int = 1
-
+func _ready() -> void:
+	#region ------ recieve signals ------------
+	get_tree().node_added.connect(_on_node_added)
+	#endregion -------------------------------
+func _on_node_added(node: Node) -> void:
+	if node is XRToolsStartXR:
+		node.xr_failed_to_initialize.connect(on_xr_failed_to_initialize)
+		
+func on_xr_failed_to_initialize() -> void:
+	_enter_desktop_mode.call_deferred()
+	
+func _enter_desktop_mode() -> void:
+	print("no open XR detected, appending Desktop Mode Scene")
+	var scene := get_tree().current_scene
+	var origin := scene.find_children("*", "XROrigin3D", true, false).front() as XROrigin3D
+	var desktop_player := desktop_player_scene.instantiate() as Node3D
+	scene.add_child(desktop_player)
+	if origin:
+		desktop_player.global_transform = origin.global_transform  # spawn where the rig was
+		origin.visible = false
+		origin.process_mode = Node.PROCESS_MODE_DISABLED
+	desktop_player.get_node("Camera3D").current = true
+	
 #region --------- SAVE ---------
 func get_current_level_scene() -> PackedScene:
 	return levels[current_level - 1]

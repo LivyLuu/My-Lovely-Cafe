@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://clt88d5d1dje4" path="res://addons/godot-xr-tools/functions/movement_crouch.tscn" id="6_7vge4"]
 [ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="6_12hxu"]
 [ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="8_12hxu"]
+[ext_resource type="PackedScene" uid="uid://h0gvnykbmljl" path="res://! PREFABS/UI/main_menu.tscn" id="9_7yrv1"]
 [ext_resource type="Material" uid="uid://de1v0uf27cv0e" path="res://ASSETS/M/M_skin.tres" id="13_1v7qx"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1v7qx"]
@@ -75,6 +76,9 @@ nodes/Trigger/node = SubResource("AnimationNodeBlend2_qnljl")
 nodes/Trigger/position = Vector2(-360, 40)
 node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ix2tb"]
+size = Vector3(10.51062, 21.839966, 11.61409)
+
 [node name="XROrigin3D" type="XROrigin3D" unique_id=1179157175]
 
 [node name="XRCamera3D" type="XRCamera3D" parent="." unique_id=701675855]
@@ -132,6 +136,10 @@ bone_idx = 9
 
 [node name="Poke" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D/BoneAttachment3D" unique_id=2102479901 instance=ExtResource("6_1p0xc")]
 color = Color(0.8, 0.8, 1, 0)
+
+[node name="Main Menu" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="2" unique_id=608901803 instance=ExtResource("9_7yrv1")]
+transform = Transform3D(0.46785665, -0.18022251, 0.093434446, 0, 0.23473349, 0.45276943, -0.20300283, -0.4153553, 0.21533653, -0.0037887692, 0.11169207, -0.048179746)
+visible = false
 
 [node name="AnimationTree" parent="LeftHand/LeftHand" index="1"]
 root_node = NodePath("../Hand_Nails_low_L")
@@ -200,6 +208,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.05, -0.1)
 show_laser = 2
 laser_length = 1
 show_target = true
+
+[node name="BodyCollider" type="Area3D" parent="." unique_id=1400742345 groups=["player_body"]]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BodyCollider" unique_id=1678488250 groups=["player_body"]]
+transform = Transform3D(0.105, 0, 0, 0, 0.105, 0, 0, 0, 0.105, -0.062316895, 1.0097964, -0.106257915)
+shape = SubResource("BoxShape3D_ix2tb")
 
 [editable path="LeftHand/LeftHand"]
 [editable path="LeftHand/LeftHand/Hand_Nails_low_L"]
