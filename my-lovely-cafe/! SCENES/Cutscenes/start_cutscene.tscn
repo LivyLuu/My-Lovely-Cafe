@@ -13,73 +13,77 @@
 [ext_resource type="Script" uid="uid://ceuedwpotbi47" path="res://SCRIPTS/Dialogue/text_event.gd" id="10_cbsiy"]
 [ext_resource type="PackedScene" uid="uid://briqqlmnhff5l" path="res://! SCENES/! Game/!Start.tscn" id="11_cbsiy"]
 [ext_resource type="Script" uid="uid://b4r7y3fbwdojp" path="res://SCRIPTS/Dialogue/event_trigger.gd" id="12_e31qu"]
+[ext_resource type="PackedScene" uid="uid://c73e8pdrenosw" path="res://! PREFABS/Environment/Outdoor/alley.tscn" id="12_pkw5v"]
 [ext_resource type="PackedScene" uid="uid://cuxgpxjcippuj" path="res://! PREFABS/Cats/grandpa[CAT].tscn" id="14_injm0"]
+[ext_resource type="Shader" uid="uid://cr15ldcsf7un2" path="res://ASSETS/Shaders/rain.gdshader" id="16_8wspb"]
+[ext_resource type="Shader" uid="uid://nhigdd1i5du6" path="res://ASSETS/Shaders/rain_splash.gdshader" id="17_nfkm3"]
+[ext_resource type="Shader" uid="uid://csuwjlfwcufvm" path="res://ASSETS/Shaders/rain_droplet.gdshader" id="18_vpknu"]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e31qu"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jq8f0"]
 animation = &"Grip"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_injm0"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8wawo"]
 animation = &"Grip"
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_uyi5i"]
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_oinvr"]
 filter_enabled = true
 filters = ["Armature/Skeleton3D:Little_Distal_L", "Armature/Skeleton3D:Little_Intermediate_L", "Armature/Skeleton3D:Little_Metacarpal_L", "Armature/Skeleton3D:Little_Proximal_L", "Armature/Skeleton3D:Middle_Distal_L", "Armature/Skeleton3D:Middle_Intermediate_L", "Armature/Skeleton3D:Middle_Metacarpal_L", "Armature/Skeleton3D:Middle_Proximal_L", "Armature/Skeleton3D:Ring_Distal_L", "Armature/Skeleton3D:Ring_Intermediate_L", "Armature/Skeleton3D:Ring_Metacarpal_L", "Armature/Skeleton3D:Ring_Proximal_L", "Armature/Skeleton3D:Thumb_Distal_L", "Armature/Skeleton3D:Thumb_Metacarpal_L", "Armature/Skeleton3D:Thumb_Proximal_L", "Armature/Skeleton:Little_Distal_L", "Armature/Skeleton:Little_Intermediate_L", "Armature/Skeleton:Little_Proximal_L", "Armature/Skeleton:Middle_Distal_L", "Armature/Skeleton:Middle_Intermediate_L", "Armature/Skeleton:Middle_Proximal_L", "Armature/Skeleton:Ring_Distal_L", "Armature/Skeleton:Ring_Intermediate_L", "Armature/Skeleton:Ring_Proximal_L", "Armature/Skeleton:Thumb_Distal_L", "Armature/Skeleton:Thumb_Proximal_L"]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6rlgk"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nhdve"]
 animation = &"Default pose"
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_pkw5v"]
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_pupk3"]
 filter_enabled = true
 filters = ["Armature/Skeleton3D:Index_Distal_L", "Armature/Skeleton3D:Index_Intermediate_L", "Armature/Skeleton3D:Index_Metacarpal_L", "Armature/Skeleton3D:Index_Proximal_L", "Armature/Skeleton:Index_Distal_L", "Armature/Skeleton:Index_Intermediate_L", "Armature/Skeleton:Index_Proximal_L"]
 
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8wspb"]
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_f3mob"]
 graph_offset = Vector2(-536, 11)
-nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_e31qu")
+nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_jq8f0")
 nodes/ClosedHand1/position = Vector2(-600, 300)
-nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_injm0")
+nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_8wawo")
 nodes/ClosedHand2/position = Vector2(-360, 300)
-nodes/Grip/node = SubResource("AnimationNodeBlend2_uyi5i")
+nodes/Grip/node = SubResource("AnimationNodeBlend2_oinvr")
 nodes/Grip/position = Vector2(0, 20)
-nodes/OpenHand/node = SubResource("AnimationNodeAnimation_6rlgk")
+nodes/OpenHand/node = SubResource("AnimationNodeAnimation_nhdve")
 nodes/OpenHand/position = Vector2(-600, 100)
-nodes/Trigger/node = SubResource("AnimationNodeBlend2_pkw5v")
+nodes/Trigger/node = SubResource("AnimationNodeBlend2_pupk3")
 nodes/Trigger/position = Vector2(-360, 20)
 node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_nfkm3"]
+[sub_resource type="BoxMesh" id="BoxMesh_8xhed"]
 resource_local_to_scene = true
 material = ExtResource("4_jrayf")
 size = Vector3(0.002, 0.002, 10)
 subdivide_depth = 20
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vpknu"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i6yif"]
 animation = &"Grip"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jq8f0"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tkmwf"]
 animation = &"Grip"
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_8wawo"]
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_yoev8"]
 filter_enabled = true
 filters = ["Armature/Skeleton3D:Little_Distal_R", "Armature/Skeleton3D:Little_Intermediate_R", "Armature/Skeleton3D:Little_Metacarpal_R", "Armature/Skeleton3D:Little_Proximal_R", "Armature/Skeleton3D:Middle_Distal_R", "Armature/Skeleton3D:Middle_Intermediate_R", "Armature/Skeleton3D:Middle_Metacarpal_R", "Armature/Skeleton3D:Middle_Proximal_R", "Armature/Skeleton3D:Ring_Distal_R", "Armature/Skeleton3D:Ring_Intermediate_R", "Armature/Skeleton3D:Ring_Metacarpal_R", "Armature/Skeleton3D:Ring_Proximal_R", "Armature/Skeleton3D:Thumb_Distal_R", "Armature/Skeleton3D:Thumb_Metacarpal_R", "Armature/Skeleton3D:Thumb_Proximal_R", "Armature/Skeleton:Little_Distal_R", "Armature/Skeleton:Little_Intermediate_R", "Armature/Skeleton:Little_Proximal_R", "Armature/Skeleton:Middle_Distal_R", "Armature/Skeleton:Middle_Intermediate_R", "Armature/Skeleton:Middle_Proximal_R", "Armature/Skeleton:Ring_Distal_R", "Armature/Skeleton:Ring_Intermediate_R", "Armature/Skeleton:Ring_Proximal_R", "Armature/Skeleton:Thumb_Distal_R", "Armature/Skeleton:Thumb_Proximal_R"]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_oinvr"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xqg3k"]
 animation = &"Default pose"
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_nhdve"]
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_xidhi"]
 filter_enabled = true
 filters = ["Armature/Skeleton3D:Index_Distal_R", "Armature/Skeleton3D:Index_Intermediate_R", "Armature/Skeleton3D:Index_Metacarpal_R", "Armature/Skeleton3D:Index_Proximal_R", "Armature/Skeleton:Index_Distal_R", "Armature/Skeleton:Index_Intermediate_R", "Armature/Skeleton:Index_Proximal_R"]
 
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_pupk3"]
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_qq0n6"]
 graph_offset = Vector2(-552.664, 107.301)
-nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_vpknu")
+nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_i6yif")
 nodes/ClosedHand1/position = Vector2(-600, 300)
-nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_jq8f0")
+nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_tkmwf")
 nodes/ClosedHand2/position = Vector2(-360, 300)
-nodes/Grip/node = SubResource("AnimationNodeBlend2_8wawo")
+nodes/Grip/node = SubResource("AnimationNodeBlend2_yoev8")
 nodes/Grip/position = Vector2(0, 40)
-nodes/OpenHand/node = SubResource("AnimationNodeAnimation_oinvr")
+nodes/OpenHand/node = SubResource("AnimationNodeAnimation_xqg3k")
 nodes/OpenHand/position = Vector2(-600, 100)
-nodes/Trigger/node = SubResource("AnimationNodeBlend2_nhdve")
+nodes/Trigger/node = SubResource("AnimationNodeBlend2_xidhi")
 nodes/Trigger/position = Vector2(-360, 40)
 node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
 
@@ -120,16 +124,99 @@ trigger_object_name = "HouseSpawnTrigger"
 metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gwwsu"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+sky_top_color = Color(0.05229719, 0.11843046, 0.23613003, 1)
+sky_horizon_color = Color(0.020295221, 0.03466887, 0.11643007, 1)
+sky_curve = 0.52233005
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.01974909, 0.085855834, 0.14539912, 1)
+use_debanding = false
 
-[sub_resource type="Sky" id="Sky_yk7y5"]
+[sub_resource type="Sky" id="Sky_sladx"]
 sky_material = SubResource("ProceduralSkyMaterial_gwwsu")
 
 [sub_resource type="Environment" id="Environment_r8ipk"]
 background_mode = 2
-sky = SubResource("Sky_yk7y5")
+background_energy_multiplier = 0.57
+sky = SubResource("Sky_sladx")
 tonemap_mode = 2
+glow_enabled = true
+glow_strength = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_357oh"]
+size = Vector3(11.795, 18.61, 10.09)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rain"]
+emission_shape = 3
+emission_box_extents = Vector3(3, 0.05, 3)
+direction = Vector3(0, -1, 0)
+spread = 2.0
+initial_velocity_min = 4.0
+initial_velocity_max = 6.0
+scale_min = 0.8
+scale_max = 1.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rain"]
+render_priority = 0
+shader = ExtResource("16_8wspb")
+shader_parameter/rain_color = Color(0.75, 0.92, 1, 0.35)
+shader_parameter/holo_tint_a = Color(0.55, 1, 1, 1)
+shader_parameter/holo_tint_b = Color(1, 0.65, 1, 1)
+shader_parameter/scroll_speed = 5.0
+shader_parameter/edge_softness = 0.35
+shader_parameter/glow_strength = 1.2
+shader_parameter/streak_length = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_rain"]
+material = SubResource("ShaderMaterial_rain")
+size = Vector2(0.03, 0.4)
+
+[sub_resource type="Gradient" id="Gradient_splash"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_splash"]
+gradient = SubResource("Gradient_splash")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_splash"]
+emission_shape = 3
+emission_box_extents = Vector3(3, 0.01, 3)
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_max = 0.2
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.1
+color_ramp = SubResource("GradientTexture1D_splash")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_splash"]
+render_priority = 0
+shader = ExtResource("17_nfkm3")
+shader_parameter/splash_color = Color(0.6, 0.95, 1, 1)
+shader_parameter/ring_thickness = 0.12
+shader_parameter/ring_radius = 0.75
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_splash"]
+material = SubResource("ShaderMaterial_splash")
+size = Vector2(0.25, 0.25)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_droplets"]
+emission_shape = 3
+emission_box_extents = Vector3(3, 0.01, 3)
+direction = Vector3(0, 1, 0)
+spread = 35.0
+initial_velocity_min = 0.8
+initial_velocity_max = 1.6
+scale_min = 0.7
+scale_max = 1.3
+color_ramp = SubResource("GradientTexture1D_splash")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_droplet"]
+render_priority = 0
+shader = ExtResource("18_vpknu")
+shader_parameter/droplet_color = Color(0.65, 0.95, 1, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_droplet"]
+material = SubResource("ShaderMaterial_droplet")
+size = Vector2(0.03, 0.03)
 
 [node name="!Start" type="Node3D" unique_id=1824626723]
 script = ExtResource("1_uyi5i")
@@ -144,13 +231,13 @@ enabled = false
 enabled = false
 
 [node name="AnimationTree" parent="XROrigin3D/LeftHand/LeftHand" parent_id_path=PackedInt32Array(1179157175, 130582469) index="1"]
-tree_root = SubResource("AnimationNodeBlendTree_8wspb")
+tree_root = SubResource("AnimationNodeBlendTree_f3mob")
 
 [node name="Laser" parent="XROrigin3D/LeftHand/FunctionPointer" parent_id_path=PackedInt32Array(1179157175, 624210100) index="1" unique_id=57717007]
-mesh = SubResource("BoxMesh_nfkm3")
+mesh = SubResource("BoxMesh_8xhed")
 
 [node name="AnimationTree" parent="XROrigin3D/RightHand/RightHand" parent_id_path=PackedInt32Array(1179157175, 1636239549) index="1"]
-tree_root = SubResource("AnimationNodeBlendTree_pupk3")
+tree_root = SubResource("AnimationNodeBlendTree_qq0n6")
 
 [node name="IntroDialogue" parent="." unique_id=749628244 instance=ExtResource("8_h8eww")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49337053, 1.5862257, 11.575755)
@@ -158,17 +245,63 @@ events = Array[ExtResource("9_ssj38")]([SubResource("Resource_xculm"), SubResour
 scene_change_after_dialogue = true
 next_scene = ExtResource("11_cbsiy")
 
+[node name="Grandpa [CAT]" parent="." unique_id=81972877 instance=ExtResource("14_injm0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49337053, 0.16563511, 12.191647)
+animation_to_play = "idle"
+animation_to_play = "idle"
+
 [node name="💡" type="Node" parent="." unique_id=156462932]
 
 [node name="Fade In on Load" parent="💡" unique_id=26165228 instance=ExtResource("2_jrayf")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="💡" unique_id=1715697911]
 transform = Transform3D(-0.74557614, -0.36207867, 0.5594776, 0.15864986, 0.7189542, 0.6767091, -0.64726055, 0.59329903, -0.47859126, -5.78261, 1.7456923, -4.2149963)
-light_color = Color(1, 0.6039216, 0.3372549, 1)
+light_color = Color(0.16883388, 0.13550991, 0.3474771, 1)
+light_energy = 0.788
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="💡" unique_id=1213882274]
 environment = SubResource("Environment_r8ipk")
+
+[node name="Street Light" type="OmniLight3D" parent="💡" unique_id=1033601414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.22929, 0.71045446, 8.177438)
+light_color = Color(1, 0.31666666, 0, 1)
+light_energy = 2.345
+light_indirect_energy = 1.05
+light_volumetric_fog_energy = 1.92
+light_size = 0.102
+omni_range = 5.187
+omni_attenuation = 0.823
+
+[node name="Street Light3" type="OmniLight3D" parent="💡" unique_id=1162687005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.607821, 3.4614673, 12.506293)
+light_color = Color(0.3299999, 0, 0.45, 1)
+light_energy = 2.345
+light_indirect_energy = 1.05
+light_volumetric_fog_energy = 1.92
+light_size = 0.102
+omni_range = 5.187
+omni_attenuation = 0.823
+
+[node name="Street Light4" type="OmniLight3D" parent="💡" unique_id=1289350457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0656607, 3.4614673, 5.6148024)
+light_color = Color(0.36871383, 0.12270384, 0.13339323, 1)
+light_energy = 2.345
+light_indirect_energy = 1.05
+light_volumetric_fog_energy = 1.92
+light_size = 0.102
+omni_range = 5.187
+omni_attenuation = 0.823
+
+[node name="Street Light2" type="OmniLight3D" parent="💡" unique_id=1968952671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7518871, 1.4295144, 12.2141905)
+light_color = Color(0.33, 0.2145, 0, 1)
+light_energy = 2.345
+light_indirect_energy = 1.05
+light_volumetric_fog_energy = 1.92
+light_size = 0.102
+omni_range = 5.187
+omni_attenuation = 1.885
 
 [node name="♫" type="Node" parent="." unique_id=149998679]
 
@@ -177,20 +310,61 @@ volume_db = -51.915
 max_db = -13.755
 area_mask = 0
 
+[node name="UI" type="Node" parent="." unique_id=45341639]
+
+[node name="Fade" parent="UI" unique_id=1192562254 instance=ExtResource("2_jrayf")]
+
 [node name="ENVIRONMENT" type="Node" parent="." unique_id=747379394]
+
+[node name="Alley" parent="ENVIRONMENT" unique_id=1461023833 instance=ExtResource("12_pkw5v")]
 
 [node name="Outdoors" parent="ENVIRONMENT" unique_id=789773746 instance=ExtResource("6_nfkm3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4612856, 0)
 
-[node name="House" parent="ENVIRONMENT" unique_id=1829617261 instance=ExtResource("7_vpknu")]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ENVIRONMENT/Outdoors" unique_id=614218330]
+transform = Transform3D(2.7569058, 0, 0, 0, 1, 0, 0, 0, 1, 7.6411037, 9.229409, -26.255304)
+mesh = SubResource("BoxMesh_357oh")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="ENVIRONMENT/Outdoors" unique_id=1122042814]
+transform = Transform3D(2.7569058, 0, 0, 0, 1, 0, 0, 0, 1, -31.818003, 9.229409, -26.255304)
+mesh = SubResource("BoxMesh_357oh")
+
+[node name="House" parent="ENVIRONMENT" unique_id=1850824511 instance=ExtResource("7_vpknu")]
 
 [node name="Glowy Dust" parent="ENVIRONMENT" unique_id=2031279548 instance=ExtResource("8_jq8f0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15.184461)
 
-[node name="Grandpa [CAT]" parent="." unique_id=81972877 instance=ExtResource("14_injm0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49337053, 0.16563511, 12.191647)
-animation_to_play = "idle"
-animation_to_play = "idle"
+[node name="Rain" type="Node3D" parent="ENVIRONMENT" unique_id=1050950824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7494946, 0, 11.260605)
+
+[node name="RainFall" type="GPUParticles3D" parent="ENVIRONMENT/Rain" unique_id=1978115248]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 5, 0)
+amount = 1892
+amount_ratio = 0.5301
+lifetime = 2.5
+speed_scale = 0.95
+randomness = 0.4
+visibility_aabb = AABB(-4, -6, -4, 8, 8, 8)
+process_material = SubResource("ParticleProcessMaterial_rain")
+draw_pass_1 = SubResource("QuadMesh_rain")
+
+[node name="RainSplash" type="GPUParticles3D" parent="ENVIRONMENT/Rain" unique_id=1724440427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.47865486, -0.67082787)
+amount = 40
+lifetime = 0.4
+randomness = 1.0
+visibility_aabb = AABB(-4, -1, -4, 8, 2, 8)
+process_material = SubResource("ParticleProcessMaterial_splash")
+draw_pass_1 = SubResource("PlaneMesh_splash")
+
+[node name="RainSplashDroplets" type="GPUParticles3D" parent="ENVIRONMENT/Rain" unique_id=999605397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.44470453, -2.2493858)
+amount = 25
+lifetime = 0.45
+randomness = 1.0
+visibility_aabb = AABB(-4, -1, -4, 8, 2, 8)
+process_material = SubResource("ParticleProcessMaterial_droplets")
+draw_pass_1 = SubResource("QuadMesh_droplet")
 
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/LeftHand/LeftHand"]
