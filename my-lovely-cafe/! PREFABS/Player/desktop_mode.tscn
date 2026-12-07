@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b3sqbst3u0lxm"]
 
-[ext_resource type="Script" uid="uid://d0x657cuogodk" path="res://Claude outputs/desktop_origin.gd" id="1_bacht"]
+[ext_resource type="Script" uid="uid://beuw6c2ptwskl" path="res://SCRIPTS/Managers/desktop_mode.gd" id="1_bacht"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_85bv0"]
 size = Vector3(10.51062, 21.839966, 11.61409)

@@ -10,10 +10,12 @@ signal brewing_started()
 signal brewing_ended() 
 signal customer_is_ordering()
 signal cup_filled()
-	
+
 signal sell_items_checkout()
+signal start_desktop_mode()
 
 func customer_starts_walking():
 	pass
+	
 func customer_stops_walking():
 	pass

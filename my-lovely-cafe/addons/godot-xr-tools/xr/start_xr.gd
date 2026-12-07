@@ -27,6 +27,7 @@ signal xr_ended
 ## This signal is emitted if XR fails to initialize.
 signal xr_failed_to_initialize
 
+signal start_desktop_mode
 
 ## XR active flag
 static var _xr_active : bool = false
@@ -133,7 +134,11 @@ func _setup_for_openxr() -> bool:
 		if not xr_interface.initialize():
 			push_error("OpenXR: Failed to initialize")
 			xr_failed_to_initialize.emit()
+			print("time for desktop mode !")   # add this
+			SignalBus.start_desktop_mode.emit()
+			print("desktop mode signal sent to signal bus")
 			return false
+			
 
 	# Connect the OpenXR events
 	xr_interface.connect("session_begun", _on_openxr_session_begun)

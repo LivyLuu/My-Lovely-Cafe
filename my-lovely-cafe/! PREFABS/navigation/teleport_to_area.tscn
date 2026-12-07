@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://sgnr8jf720p0"]
+
+[ext_resource type="Script" uid="uid://b08roeyoo7h1" path="res://SCRIPTS/Navigation/teleport_to_area.gd" id="1_5ss50"]
+[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://ASSETS/Shaders/anime_atmospheric.gdshader" id="2_evjdd"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_my1w6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pc8sh"]
+render_priority = 0
+shader = ExtResource("2_evjdd")
+shader_parameter/base_color = Color(0.72, 0.64800006, 0, 1)
+shader_parameter/shade_color = Color(0.55, 0.5, 0.68, 1)
+shader_parameter/shade_threshold = 0.0
+shader_parameter/shade_softness = 0.08
+shader_parameter/rim_color = Color(1, 0.85, 0.65, 1)
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_strength = 0.5
+shader_parameter/highlight_strength = 0.0
+shader_parameter/highlight_size = 48.0
+shader_parameter/receive_world_shadows = false
+shader_parameter/use_emission = true
+shader_parameter/emission_color = Color(1, 0.45000005, 0, 1)
+shader_parameter/emission_intensity = 1.0
+shader_parameter/unaffected_by_bloom = false
+shader_parameter/bloom_threshold = 1.2699999753382802
+shader_parameter/use_matcap = false
+shader_parameter/matcap_strength = 1.0
+shader_parameter/matcap_tint = Color(0.80407286, 0.76256037, 1.92523e-06, 1)
+shader_parameter/use_cubemap = false
+shader_parameter/cubemap_strength = 0.4
+shader_parameter/cubemap_blur = 0.0
+shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
+
+[node name="Teleport To Area" type="Node3D" unique_id=218637691]
+script = ExtResource("1_5ss50")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=62007654]
+mesh = SubResource("PlaneMesh_my1w6")
+surface_material_override/0 = SubResource("ShaderMaterial_pc8sh")

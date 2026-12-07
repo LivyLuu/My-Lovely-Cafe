@@ -2,27 +2,31 @@ extends Node
 
 signal money_changed(new_total: int)
 
+#region ---------DESKTOP MODE SCENE ---------
+@export var desktop_player_scene: PackedScene = preload("res://! PREFABS/Player/desktop_mode.tscn")
+#endregion ------------------------------
 
 #region ---------GAME SAVE DATA ---------
 @export var levels: Array[PackedScene] = []
 #endregion ------------------------------
 
-#region ---------DESKTOP MODE SCENE ---------
-@export var desktop_player_scene: PackedScene = preload("res://! PREFABS/Player/desktop_mode.tscn")
-#endregion ------------------------------
 
 var total_money: int = 0
 var current_level: int = 1
 var highest_level_unlocked: int = 1
 func _ready() -> void:
+	print("Game manager running")
 	#region ------ recieve signals ------------
-	get_tree().node_added.connect(_on_node_added)
+	SignalBus.start_desktop_mode.connect(on_xr_failed_to_initialize)
+	print("GM obtained desktop scene -- ready, listening for nodes")
 	#endregion -------------------------------
-func _on_node_added(node: Node) -> void:
+func _desktop_starting(node: Node) -> void:
 	if node is XRToolsStartXR:
+		print("added desktop scene : found a StartXR node")
 		node.xr_failed_to_initialize.connect(on_xr_failed_to_initialize)
 		
 func on_xr_failed_to_initialize() -> void:
+	print(" XR signal to receive")
 	_enter_desktop_mode.call_deferred()
 	
 func _enter_desktop_mode() -> void:
@@ -36,7 +40,7 @@ func _enter_desktop_mode() -> void:
 		origin.visible = false
 		origin.process_mode = Node.PROCESS_MODE_DISABLED
 	desktop_player.get_node("Camera3D").current = true
-	
+	#
 #region --------- SAVE ---------
 func get_current_level_scene() -> PackedScene:
 	return levels[current_level - 1]

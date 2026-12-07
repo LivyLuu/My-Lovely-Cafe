@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://cgo02wvyuus2n" path="res://! PREFABS/Cats/Fur Styles/FinalFur.gd" id="3_2nbu6"]
 [ext_resource type="Material" uid="uid://dqbmokyg8ti8k" path="res://! PREFABS/Cats/M/M_Eye[BLACK].tres" id="4_a6brh"]
 [ext_resource type="Resource" uid="uid://cyoxnkk2tcm1o" path="res://! PREFABS/Cats/Fur Styles/Kyo[SHOR].tres" id="4_urw0h"]
-[ext_resource type="PackedScene" uid="uid://uexyammaps33" path="res://! SCENES/! Game/xr_origin.tscn" id="6_tu3q0"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sbpan"]
 size = Vector3(10.51062, 4.310547, 11.61409)
@@ -416,8 +415,5 @@ wait_time = 0.5
 [node name="AnimationTree" type="AnimationTree" parent="." index="5" unique_id=1344553246]
 tree_root = SubResource("AnimationNodeStateMachine_2nbu6")
 anim_player = NodePath("../AnimationPlayer")
-
-[node name="XROrigin3D" parent="." index="6" unique_id=1179157175 instance=ExtResource("6_tu3q0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16.003784)
 
 [connection signal="timeout" from="CheckPlayerTimer" to="." method="_on_check_player_timer_timeout"]
