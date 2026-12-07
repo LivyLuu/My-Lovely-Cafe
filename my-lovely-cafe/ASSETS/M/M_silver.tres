@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://t3s8w6emrc25"]
 
-[ext_resource type="Shader" uid="uid://dppp6quig3sum" path="res://ASSETS/Shaders/anime_outline.gdshader" id="1_s6xla"]
+[ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://ASSETS/Shaders/new_outline.gdshader" id="1_s6xla"]
 [ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://ASSETS/Shaders/anime_atmospheric.gdshader" id="2_thas5"]
 [ext_resource type="Texture2D" uid="uid://dcsehn2m1ik36" path="res://ASSETS/2D/Matcaps/matcap_silver.png" id="3_thas5"]
 
