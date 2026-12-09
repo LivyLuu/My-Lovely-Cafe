@@ -2,13 +2,13 @@
 extends Node3D
 class_name DialogueSequence
 
-@export_group("Dialogue") # color: pink
+@export_group("Dialogue") # color: #816da7
 @export var dialogue_entrance: String
 @export var events: Array[DialogueEvent] = []
 @onready var speaker_label: Label3D = $DialogueDisplay/SpeakerName
 @onready var dialogue_label: Label3D = $DialogueDisplay/DialogueText
 
-@export_group("Settings")
+@export_group("⚙️ Settings") # color: #424242
 @export var characters_per_second: float = 30.0
 @export var scene_change_after_dialogue: bool = false:
 	set(value):
