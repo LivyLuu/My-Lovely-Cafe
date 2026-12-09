@@ -256,12 +256,13 @@ mesh = SubResource("BoxMesh_nhdve")
 tree_root = SubResource("AnimationNodeBlendTree_yoev8")
 
 [node name="IntroDialogue" parent="." unique_id=749628244 node_paths=PackedStringArray("left_controller", "right_controller") instance=ExtResource("8_h8eww")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49337053, 1.5862257, 11.575755)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49337053, 1.4057624, 10.321901)
+dialogue_entrance = "deez"
 events = Array[ExtResource("9_ssj38")]([SubResource("Resource_xculm"), SubResource("Resource_wjwnr"), SubResource("Resource_t32gl"), SubResource("Resource_yfmf0"), SubResource("Resource_yo067"), SubResource("Resource_8xhed")])
-left_controller = NodePath("../XROrigin3D/LeftHand")
-right_controller = NodePath("../XROrigin3D/RightHand")
 scene_change_after_dialogue = true
 next_scene = ExtResource("11_cbsiy")
+left_controller = NodePath("../XROrigin3D/LeftHand")
+right_controller = NodePath("../XROrigin3D/RightHand")
 
 [node name="Grandpa [CAT]" parent="." unique_id=81972877 instance=ExtResource("14_injm0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49337053, 0.16563511, 12.191647)

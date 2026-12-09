@@ -2,18 +2,21 @@
 extends Node3D
 class_name DialogueSequence
 
+@export_group("Dialogue") # color: pink
+@export var dialogue_entrance: String
 @export var events: Array[DialogueEvent] = []
 @onready var speaker_label: Label3D = $DialogueDisplay/SpeakerName
 @onready var dialogue_label: Label3D = $DialogueDisplay/DialogueText
-@export var left_controller: XRController3D
-@export var right_controller: XRController3D
+
+@export_group("Settings")
 @export var characters_per_second: float = 30.0
 @export var scene_change_after_dialogue: bool = false:
 	set(value):
 		scene_change_after_dialogue = value
 		notify_property_list_changed() 
-
 @export var next_scene: PackedScene
+@export var left_controller: XRController3D
+@export var right_controller: XRController3D
 
 func _validate_property(property: Dictionary) -> void:
 	if property.name == "next_scene":
