@@ -4,7 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://bl4y2vyn8p3nb" path="res://! PREFABS/Environment/invisible_floor.tscn" id="2_xgmc0"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xgmc0"]
-size = Vector3(8.138916, 2.3823242, 0.060058594)
+size = Vector3(0.61276245, 0.22790527, 0.060058594)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_061x7"]
+size = Vector3(0.61276245, 0.22790527, 0.060058594)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3436j"]
+size = Vector3(0.1540184, 0.22790527, 0.060058594)
 
 [node name="CAFE" type="Node3D" unique_id=770336884]
 
@@ -16,19 +22,15 @@ lock_rotation = true
 freeze = true
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="COLLIDERS" unique_id=1031294916]
-transform = Transform3D(19.725, 0, 0, 0, 19.725, 0, 0, 0, 19.725, 0, 21.729387, -68.0058)
+transform = Transform3D(19.725, 0, 0, 0, 19.725, 0, 0, 0, 19.725, -2.4165645, 2.0489316, -10.8020315)
 shape = SubResource("BoxShape3D_xgmc0")
 
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="COLLIDERS" unique_id=767220132]
-transform = Transform3D(19.725, 0, 0, 0, 19.725, 0, 0, 0, 19.725, 0, 21.729387, 68.02261)
-shape = SubResource("BoxShape3D_xgmc0")
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="COLLIDERS" unique_id=510367755]
+transform = Transform3D(-8.622072e-07, 0, 19.725, 0, 19.725, 0, -19.725, 0, -8.622072e-07, -8.9379635, 2.0489316, -6.076194)
+shape = SubResource("BoxShape3D_061x7")
 
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="COLLIDERS" unique_id=698385315]
-transform = Transform3D(-8.622072e-07, 0, 19.725, 0, 19.725, 0, -19.725, 0, -8.622072e-07, 78.49737, 21.729387, -8.809486)
-shape = SubResource("BoxShape3D_xgmc0")
-
-[node name="CollisionShape3D5" type="CollisionShape3D" parent="COLLIDERS" unique_id=2023907472]
-transform = Transform3D(-8.622072e-07, 0, 19.725, 0, 19.725, 0, -19.725, 0, -8.622072e-07, -77.04563, 21.729387, -8.809486)
-shape = SubResource("BoxShape3D_xgmc0")
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="COLLIDERS" unique_id=1524520493]
+transform = Transform3D(-19.725, 0, -1.7244145e-06, 0, 19.725, 0, 1.7244145e-06, 0, -19.725, -8.189473, 2.0489316, -1.3556514)
+shape = SubResource("BoxShape3D_3436j")
 
 [node name="InvisibleFloor" parent="COLLIDERS" unique_id=802506138 instance=ExtResource("2_xgmc0")]

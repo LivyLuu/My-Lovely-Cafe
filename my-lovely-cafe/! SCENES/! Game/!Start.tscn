@@ -189,7 +189,7 @@ texture = ExtResource("10_lcw5u")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4612856, 0)
 visible = false
 
-[node name="House" parent="ENVIRONMENT" unique_id=1850824511 instance=ExtResource("3_n71f8")]
+[node name="CAFE" parent="ENVIRONMENT" unique_id=1850824511 instance=ExtResource("3_n71f8")]
 
 [node name="Counter" parent="ENVIRONMENT" unique_id=1533794548 instance=ExtResource("15_xfgne")]
 
