@@ -3,6 +3,7 @@ extends Node3D
 class_name DialogueSequence
 
 @export_group("Dialogue") # color: #816da7
+@export var follow_user: bool = false
 @export var dialogue_entrance: String
 @export var events: Array[DialogueEvent] = []
 @onready var speaker_label: Label3D = $DialogueDisplay/SpeakerName
