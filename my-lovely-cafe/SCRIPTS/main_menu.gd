@@ -26,3 +26,6 @@ func _on_btn_exit_pressed() -> void:
 
 func _on_btn_back_to_main_menu_pressed() -> void:
 	$"Level Select".hide()
+
+func _on_btn_restart_level_pressed() -> void:
+	get_tree().reload_current_scene()

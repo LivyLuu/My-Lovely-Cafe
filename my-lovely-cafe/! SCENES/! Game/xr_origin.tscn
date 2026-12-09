@@ -11,9 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://clt88d5d1dje4" path="res://addons/godot-xr-tools/functions/movement_crouch.tscn" id="6_7vge4"]
 [ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="6_12hxu"]
 [ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="8_12hxu"]
-[ext_resource type="PackedScene" uid="uid://h0gvnykbmljl" path="res://! PREFABS/UI/main_menu.tscn" id="9_7yrv1"]
 [ext_resource type="Script" uid="uid://boeqoblcemv5m" path="res://addons/candy_bones/candy_bone_collider.gd" id="10_1v7qx"]
-[ext_resource type="Script" uid="uid://h64hvh04fjjd" path="res://SCRIPTS/Managers/menu_toggle_button.gd" id="10_l3e56"]
+[ext_resource type="PackedScene" uid="uid://dr0kox54opcdr" path="res://! PREFABS/UI/in_level_menu.tscn" id="10_l3e56"]
 [ext_resource type="Material" uid="uid://de1v0uf27cv0e" path="res://ASSETS/M/M_skin.tres" id="13_1v7qx"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bocxy"]
@@ -142,11 +141,7 @@ bone_idx = 9
 [node name="Poke" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D/BoneAttachment3D" unique_id=2102479901 instance=ExtResource("6_1p0xc")]
 color = Color(0.8, 0.8, 1, 0)
 
-[node name="Main Menu" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="2" unique_id=608901803 instance=ExtResource("9_7yrv1")]
-transform = Transform3D(0.46785665, -0.18022251, 0.093434446, 0, 0.23473349, 0.45276943, -0.20300283, -0.4153553, 0.21533653, -0.0037887692, 0.11169207, -0.048179746)
-script = ExtResource("10_l3e56")
-
-[node name="PointCollide" type="Node3D" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="3" unique_id=88751055 node_paths=PackedStringArray("skeleton")]
+[node name="PointCollide" type="Node3D" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="2" unique_id=88751055 node_paths=PackedStringArray("skeleton")]
 transform = Transform3D(0.96752554, 0.25232592, -0.015030168, -0.015030145, 0.116784245, 0.9930434, 0.25232583, -0.96056914, 0.11678413, -0.0066580204, 0.042791266, -0.16986834)
 script = ExtResource("10_1v7qx")
 radius = 0.017
@@ -156,7 +151,7 @@ bone_name = "Index_Tip_L"
 collision_layer = 131072
 metadata/_custom_type_script = "uid://boeqoblcemv5m"
 
-[node name="PalmCollide" type="Node3D" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="4" unique_id=578185086 node_paths=PackedStringArray("skeleton")]
+[node name="PalmCollide" type="Node3D" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="3" unique_id=578185086 node_paths=PackedStringArray("skeleton")]
 transform = Transform3D(1, 3.123641e-06, -3.13861e-06, -3.1237046e-06, 0.99999994, -1.9788626e-05, 3.1385441e-06, 1.9788858e-05, 0.9999999, 0.03078075, -0.04197209, -0.039950535)
 script = ExtResource("10_1v7qx")
 shape = 3
@@ -168,6 +163,10 @@ skeleton = NodePath("..")
 bone_name = "Palm_L"
 collision_layer = 131072
 metadata/_custom_type_script = "uid://boeqoblcemv5m"
+
+[node name="MENU" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="4" unique_id=608901803 instance=ExtResource("10_l3e56")]
+transform = Transform3D(0.36469874, -0.13471311, 0.14516293, 0.015418825, 0.32258528, 0.2606261, -0.19743901, -0.22364277, 0.28849044, -0.0043661, 0.100004196, -0.03644228)
+visible = false
 
 [node name="AnimationTree" parent="LeftHand/LeftHand" index="1"]
 root_node = NodePath("../Hand_Nails_low_L")
