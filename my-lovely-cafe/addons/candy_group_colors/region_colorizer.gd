@@ -46,6 +46,7 @@ var _painted := {} # CodeEdit id -> lines we colored last time
 var _pending := {} # CodeEdit id -> true while a repaint is queued
 var _sample := {} # CodeEdit id -> [line, Color]: one painted line, to notice when Godot wipes them
 var _wrappers := {} # CodeEdit id -> RegionHighlighter
+var _folds := {} # CodeEdit id -> the folded lines last time we looked
 var _current: CodeEdit # the script editor currently on screen
 
 
@@ -63,6 +64,7 @@ func _ensure_state() -> void:
 	if typeof(_pending) != TYPE_DICTIONARY: _pending = {}
 	if typeof(_sample) != TYPE_DICTIONARY: _sample = {}
 	if typeof(_wrappers) != TYPE_DICTIONARY: _wrappers = {}
+	if typeof(_folds) != TYPE_DICTIONARY: _folds = {}
 
 
 # Once per frame, cheaply:
@@ -70,6 +72,7 @@ func _ensure_state() -> void:
 #  - put our highlighter back if Godot swapped it out
 #  - repaint if Godot cleared the line backgrounds (it does when it re-checks a script for errors,
 #    shortly after it opens and after you stop typing)
+#  - repaint when a region is folded or unfolded (Godot paints its own color on a folded line)
 func _process(_delta: float) -> void:
 	_ensure_state()
 	var editor := EditorInterface.get_script_editor().get_current_editor()
@@ -82,6 +85,11 @@ func _process(_delta: float) -> void:
 	var id := _current.get_instance_id()
 	if _wrappers.has(id) and _current.syntax_highlighter != _wrappers[id]:
 		_wrap(_current) # Godot replaced the highlighter: wrap the new one
+		_queue_paint(_current)
+		return
+	var folds := _current.get_folded_lines()
+	if folds != _folds.get(id):
+		_folds[id] = folds
 		_queue_paint(_current)
 		return
 	var s = _sample.get(id)
@@ -100,7 +108,10 @@ func _exit_tree() -> void:
 			# moved since the last paint are caught too, and Godot's own marked lines are left alone).
 			for line in ce.get_line_count():
 				if _is_ours(ce.get_line_background_color(line)):
-					ce.set_line_background_color(line, Color(0, 0, 0, 0))
+					# a folded region line goes back to Godot's own folded color, anything else to plain
+					var folded_region := ce.is_line_folded(line) and ce.is_line_code_region_start(line)
+					ce.set_line_background_color(line,
+							ce.get_theme_color("folded_code_region_color") if folded_region else Color(0, 0, 0, 0))
 	for id in _wrappers:
 		var ce := instance_from_id(id) as CodeEdit
 		var w: RegionHighlighter = _wrappers[id]
@@ -182,10 +193,12 @@ func _paint(ce: CodeEdit) -> void:
 				and _is_ours(ce.get_line_background_color(line)):
 			ce.set_line_background_color(line, Color(0, 0, 0, 0))
 	var painted := PackedInt32Array()
+	var godot_fold := ce.get_theme_color("folded_code_region_color")
 	for line in backgrounds:
 		var existing := ce.get_line_background_color(line)
-		if existing.a > 0.0 and not _is_ours(existing):
+		if existing.a > 0.0 and not _is_ours(existing) and not existing.is_equal_approx(godot_fold):
 			continue # Godot marked this line itself (an error or warning): its mark wins
+		# (Godot's plain "folded region" color is replaced, so a folded region keeps its own color)
 		ce.set_line_background_color(line, backgrounds[line])
 		painted.append(line)
 	_painted[id] = painted

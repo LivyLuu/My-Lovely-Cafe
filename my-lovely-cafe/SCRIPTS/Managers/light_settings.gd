@@ -17,7 +17,7 @@ extends Node
 		time_of_day_changed.emit(time_of_day)
 		
 @export_group("Weather") # color: #335b62
-@export_enum("s☀️", "🌧️", "❄️", "🌫️") var weather_type : int
+@export_enum("☀️", "🌧️", "❄️", "🌫️") var weather_type : int
 
 #on ready get the light scene
 @onready var world_light: WorldEnvironment = $WorldEnvironment

@@ -9,7 +9,7 @@ class_name EventTrigger
 
 @export var delay_time: float = 2.0
 @export var trigger_object_name: String
-@export_enum("reveal", "hide", "destroy") var event_type : int
+@export_enum("reveal", "hide", "destroy", "lighting") var event_type : int
 
 #THING THAT SHOWS THE SETTING ON TOGGLE TRUE
 func _validate_property(property: Dictionary) -> void:
