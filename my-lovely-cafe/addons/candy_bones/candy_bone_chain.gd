@@ -10,10 +10,10 @@ extends SpringBoneSimulator3D
 ## scene whose layer matches [member collision_mask].
 ##
 ## How it works (and why it is fast): the springy physics still runs inside Godot's
-## own C++ SpringBoneSimulator3D. For each matching collider this node keeps one
-## native SpringBoneCollision3D "proxy" child, and in [method _process] it only
-## moves a proxy when its collider actually moved. Layers are matched once when
-## things change, never per frame.
+## own C++ SpringBoneSimulator3D. For each matching collider this node keeps native
+## SpringBoneCollision3D "proxy" children (one for a sphere, capsule or plane, a few
+## for a box), and in [method _process] it only moves them when their collider
+## actually moved. Layers are matched once when things change, never per frame.
 ##
 ## Already have a SpringBoneSimulator3D? Select it, choose Attach Script and pick
 ## candy_bone_chain.gd. Your settings stay as they are.
@@ -56,10 +56,11 @@ extends SpringBoneSimulator3D
 		if Engine.is_editor_hint():
 			update_configuration_warnings()
 
-# One collider and the native proxy node that stands in for it.
+# One collider and the native proxy nodes that stand in for it.
 class _Link:
 	var collider: CandyBoneCollider
-	var proxy: SpringBoneCollision3D
+	var proxies: Array[SpringBoneCollision3D] = []
+	var locals: Array[Transform3D] = [] # where each proxy sits inside the collider's shape (meters)
 	var shape := 0
 	var motion_id := -1
 	var revision := -1
@@ -163,7 +164,7 @@ func _rebuild_links() -> void:
 		var idx := -1
 		if is_instance_valid(link.collider):
 			idx = wanted.find(link.collider)
-		if idx >= 0 and is_instance_valid(link.proxy) and link.shape == link.collider.shape:
+		if idx >= 0 and _proxies_ok(link) and link.shape == link.collider.shape:
 			wanted.remove_at(idx)
 			kept.append(link)
 		else:
@@ -180,25 +181,46 @@ func _make_link(c: CandyBoneCollider) -> _Link:
 	var link := _Link.new()
 	link.collider = c
 	link.shape = c.shape
-	if c.shape == CandyBoneCollider.Shape.CAPSULE:
-		link.proxy = SpringBoneCollisionCapsule3D.new()
-	elif c.shape == CandyBoneCollider.Shape.PLANE:
-		link.proxy = SpringBoneCollisionPlane3D.new()
+	return link # its proxies are made by _apply_geometry() on the first sync
+
+
+func _proxies_ok(link: _Link) -> bool:
+	for proxy in link.proxies:
+		if not is_instance_valid(proxy):
+			return false
+	return true
+
+
+func _new_proxy(kind: int, proxy_name: String) -> SpringBoneCollision3D:
+	var proxy: SpringBoneCollision3D
+	if kind == CandyBoneCollider.Shape.CAPSULE:
+		proxy = SpringBoneCollisionCapsule3D.new()
+	elif kind == CandyBoneCollider.Shape.PLANE:
+		proxy = SpringBoneCollisionPlane3D.new()
 	else:
-		link.proxy = SpringBoneCollisionSphere3D.new()
-	link.proxy.top_level = true # its transform is a world transform, we don't want parent math
-	link.proxy.name = "CandyProxy_" + str(c.name)
-	add_child(link.proxy) # the simulator notices new SpringBoneCollision3D children by itself
-	return link
+		proxy = SpringBoneCollisionSphere3D.new()
+	proxy.top_level = true # its transform is a world transform, we don't want parent math
+	proxy.name = proxy_name
+	add_child(proxy) # the simulator notices new SpringBoneCollision3D children by itself
+	return proxy
+
+
+static func _kind_of(proxy: SpringBoneCollision3D) -> int:
+	if proxy is SpringBoneCollisionCapsule3D:
+		return CandyBoneCollider.Shape.CAPSULE
+	if proxy is SpringBoneCollisionPlane3D:
+		return CandyBoneCollider.Shape.PLANE
+	return CandyBoneCollider.Shape.SPHERE
 
 
 func _free_link(link: _Link) -> void:
-	if not is_instance_valid(link.proxy):
-		return
-	var proxy: SpringBoneCollision3D = link.proxy
-	if proxy.get_parent() == self:
-		remove_child(proxy) # leaves the collision list right now, not at the end of the frame
-	proxy.queue_free()
+	for proxy in link.proxies:
+		if not is_instance_valid(proxy):
+			continue
+		if proxy.get_parent() == self:
+			remove_child(proxy) # leaves the collision list right now, not at the end of the frame
+		proxy.queue_free()
+	link.proxies.clear()
 
 
 # --- per-frame work ---------------------------------------------------------------------
@@ -214,23 +236,44 @@ func _sync_links(force: bool) -> void:
 			_apply_geometry(link, c)
 		if force or link.motion_id != c.motion_id:
 			link.motion_id = c.motion_id
-			link.proxy.global_transform = Transform3D(c.world_xf.basis * _unit, c.world_xf.origin)
+			for i in link.proxies.size():
+				var xf := c.world_xf * link.locals[i] # this piece in the world, in meters
+				link.proxies[i].global_transform = Transform3D(xf.basis * _unit, xf.origin)
 
 
-# Copies the size of a collider onto its proxy. All lengths are divided by _unit because the
-# simulator measures lengths in the units of its own space (see _prepare_space()).
+# Copies the pieces of a collider (see CandyBoneCollider.pieces) onto its proxies. Proxies are
+# only made again when the number or kind of pieces changed; resizing just sets numbers.
+# All lengths are divided by _unit because the simulator measures lengths in the units of its
+# own space (see _prepare_space()).
 func _apply_geometry(link: _Link, c: CandyBoneCollider) -> void:
-	var r := c.world_radius / _unit
-	if link.proxy is SpringBoneCollisionCapsule3D:
-		var cap := link.proxy as SpringBoneCollisionCapsule3D
-		cap.height = c.world_height / _unit # height first, because its setter can shrink the radius
-		cap.radius = r
-		cap.inside = c.inside
-	elif link.proxy is SpringBoneCollisionSphere3D:
-		var ball := link.proxy as SpringBoneCollisionSphere3D
-		ball.radius = r
-		ball.inside = c.inside
-	# A plane has no size, only a position and a facing direction.
+	var pieces: Array = c.pieces
+	var same := pieces.size() == link.proxies.size()
+	if same:
+		for i in pieces.size():
+			if not is_instance_valid(link.proxies[i]) or _kind_of(link.proxies[i]) != pieces[i][0]:
+				same = false
+				break
+	if not same:
+		_free_link(link)
+		for i in pieces.size():
+			var proxy_name := "CandyProxy_%s" % c.name if pieces.size() == 1 else "CandyProxy_%s_%d" % [c.name, i]
+			link.proxies.append(_new_proxy(pieces[i][0], proxy_name))
+	link.locals.resize(pieces.size())
+	for i in pieces.size():
+		var piece: Array = pieces[i]
+		link.locals[i] = piece[1]
+		var proxy := link.proxies[i]
+		if proxy is SpringBoneCollisionCapsule3D:
+			var cap := proxy as SpringBoneCollisionCapsule3D
+			cap.height = piece[3] / _unit # height first, because its setter can shrink the radius
+			cap.radius = piece[2] / _unit
+			cap.inside = piece[4]
+		elif proxy is SpringBoneCollisionSphere3D:
+			var ball := proxy as SpringBoneCollisionSphere3D
+			ball.radius = piece[2] / _unit
+			ball.inside = piece[4]
+		# A plane has no size, only a position and a facing direction.
+	link.motion_id = -1 # the pieces may sit differently inside the shape now: place them again
 
 
 # --- scaled skeletons -------------------------------------------------------------------

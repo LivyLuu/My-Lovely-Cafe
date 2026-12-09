@@ -38,6 +38,13 @@ Two nodes. There is **no plugin to enable**.
 
 The default layer and mask are both layer 1, so a collider and a chain you did not touch already see each other.
 
+### Fingertips
+
+1. Add a `CandyBoneCollider` as a child of the hand's `Skeleton3D` (with Godot XR Tools hands: `LeftHand/Hand_Nails_low_L/Armature/Skeleton3D`, turn on **Editable Children** first).
+2. Under **Attach to Bone**, assign the hand's `Skeleton3D` to **Skeleton** first. The **Bone Name** list then appears with that skeleton's bones: pick `Index_Tip_L` (or `Thumb_Tip_L`, `Middle_Tip_L`, `Ring_Tip_L`, `Little_Tip_L`). The collider jumps onto the bone.
+3. Shape **Sphere**, Radius about `0.01`. If it sits a little inside the finger, nudge it with **Position Offset** instead of moving the node.
+4. Duplicate it (Ctrl+D) for the other fingers and just change Bone Name.
+
 ---
 
 ## 🧩 The nodes
@@ -47,14 +54,24 @@ The default layer and mask are both layer 1, so a collider and a chain you did n
 | Property | What it does |
 |---|---|
 | **Enabled** | Off = no chain reacts to it. It also stops reacting while the node or a parent is hidden. |
-| **Shape** | `Sphere`, `Capsule` or `Plane`. |
+| **Shape** | `Sphere`, `Capsule`, `Plane` or `Box`. |
 | **Radius** | Sphere size, or capsule thickness (meters). |
 | **Height** | Capsule total height including both round ends. The long axis is the node's local **Y** axis. |
+| **Size** | Box width, height and depth (meters), along the node's x, y and z. |
+| **Position Offset** | Moves the shape away from the node, in the node's own axes (meters). Only the shape moves, never a bone. |
+| **Rotation Offset** | Turns the shape relative to the node (capsules and planes; hidden for spheres). |
 | **Inside** | Traps bones **inside** the shape instead of pushing them out. Handy for a bounding cage. |
+| **Attach to Bone → Skeleton** | The `Skeleton3D` whose bone to follow. Assign it first. Empty = the collider just follows its parent like any Node3D. |
+| **Attach to Bone → Bone Name** | Only shown once a Skeleton is assigned: a list of exactly that skeleton's bones. While set, the node's own Transform is driven by the bone, so use the offsets to move the shape. |
 | **Collision Layer** | Which physics layers this collider is on. |
 | **Debug Draw In Game** | Draws the outline while the game runs. It is always drawn in the editor. Leave it off on Quest builds. |
 
 A **Plane** is an endless flat wall. It faces the node's local **+Y** axis (the green arrow in the editor). It ignores Radius and Height.
+
+A **Box** is good for tables, counters and shelves. Godot's spring bones only have spheres, capsules and planes, so Candy Bones builds the box out of those (the physics stays native C++):
+
+- **Solid box** (Inside off): a row of overlapping capsules along the box's longest side. The top is almost flat, the edges come out slightly rounded, and nothing slips between the capsules. A box uses at most 16 pieces; a very wide, very thin box gets a little thicker to stay within that.
+- **Cage** (Inside on): six walls facing inward. This one is exact. Because each wall is an endless plane, a cage affects every chain whose mask includes its layer, **wherever that chain is**, so give cages their own layer and tick it only on the chain that should be caged.
 
 ### CandyBoneChain
 
@@ -90,8 +107,9 @@ These are *similar*, not identical. Tune by eye.
 | Immobile (world movement) | Setting → **Center From** = Node (leave the node empty to use the skeleton). Then moving the whole character does not swing the bones. |
 | Collision Radius | Setting → **Radius** (the thickness of the bones themselves) |
 | Allow Collision + Colliders list | **Collision Layer** on the collider and **Collision Mask** on the chain |
-| PhysBone Collider: Sphere / Capsule / Plane | `CandyBoneCollider` **Shape** |
-| Collider Position / Rotation | The node's own transform. Move or rotate it, or parent it to a hand. |
+| PhysBone Collider: Sphere / Capsule / Plane | `CandyBoneCollider` **Shape** (plus **Box**, which PhysBones does not have) |
+| Collider Root Transform | **Attach to Bone → Bone Name** (or just parent the node to a hand) |
+| Collider Position / Rotation | **Position Offset** / **Rotation Offset** (or the node's own transform when it does not follow a bone) |
 | Collider Radius / Height | **Radius** / **Height** |
 | Collider Bounds: Inside | **Inside** |
 | Hinge limit | Setting → **Rotation Axis** (acts like a hinge) |
@@ -106,7 +124,7 @@ A bone is pushed away when it is closer than **collider radius + the setting's R
 - **The physics is native.** Godot's own C++ `SpringBoneSimulator3D` does all the bone work. GDScript only nudges a few proxy nodes.
 - **Only moved colliders cost anything.** Every frame each chain checks its colliders and updates a proxy *only if that collider moved or changed size*.
 - **Layers are free at runtime.** Layer and mask are compared when something is added, removed or changed. Never every frame.
-- **Keep colliders few.** Each collider is tested against every joint of every chain that uses it. A palm sphere plus a few fingertip spheres per hand is plenty. Spheres are the cheapest shape.
+- **Keep colliders few.** Each collider is tested against every joint of every chain that uses it. A palm sphere plus a few fingertip spheres per hand is plenty. Spheres are the cheapest shape. A box counts as up to 16 pieces (a cage as 6), so use boxes for props that stand still (a box that never moves costs nothing per frame) and spheres or capsules for hands.
 - **Use Sleep Distance** on characters that are often far away (try 6 to 10 meters). A sleeping chain does no simulation at all. When it wakes it restarts from its current pose, so there is no pop. While asleep, the bones stay in their last pose (bones your animations drive are still updated by the animations).
 - **Keep Debug Draw In Game off** in builds you ship.
 
@@ -148,7 +166,8 @@ CandyBoneCollider ──(group: candy_bone_colliders)──┐
 - The two node types never hold references to each other. They find each other through two groups, so you can add and remove either at any time.
 - A rebuild is deferred and merged, so loading a scene with many colliders causes one rebuild, not one per collider.
 - By default Godot runs skeleton modifiers after every `_process` function has finished, so the proxies are fresh when the simulation steps.
-- A collider on a `BoneAttachment3D` may be one frame behind, because attachments update after `_process`. For the exact palm position, put the collider under the `XRController3D`.
+- A collider that follows a bone (Attach to Bone, or under a `BoneAttachment3D`) may be one frame behind, because a skeleton's final pose is only known after `_process`. At 72 to 90 fps that is hard to notice. For the exact palm position, put the collider under the `XRController3D`.
+- Following a bone costs one small calculation per skeleton update, and only for colliders that have a Bone Name. There is no extra `_process`.
 
 ---
 
@@ -158,13 +177,16 @@ CandyBoneCollider ──(group: candy_bone_colliders)──┐
 - **A setting ignores the colliders.** That setting has *Enable All Child Collisions* switched off, so it only uses its own list. The chain shows a warning for it in the editor.
 - **The new nodes are missing from Add Node.** Let the editor finish scanning the project, or restart it.
 - **The bones look far too stretchy or the ears move wildly.** Your skeleton is probably scaled. See the section above.
-- **The collider seems a frame late.** It is under a `BoneAttachment3D`. Use the `XRController3D` or the hand model's root instead.
+- **The collider seems a frame late.** It follows a bone (see How it works). Use the `XRController3D` or the hand model's root instead if that matters.
+- **I can't move a collider that follows a bone.** That is on purpose: the bone drives its Transform. Use **Position Offset** / **Rotation Offset**, or clear Bone Name.
+- **There is no Bone Name field.** Assign a `Skeleton3D` to **Attach to Bone → Skeleton** first; Bone Name appears right after.
+- **Bones move strangely toward somewhere far away.** A Plane or a cage Box on a layer the chain sees is in the scene. Planes are endless: move it to its own layer.
 
 ---
 
 ## 💡 Ideas for later
 
-Grab and pose (like PhysBones), a collider that follows a bone by name, per-setting layer masks, a small demo scene.
+Grab and pose (like PhysBones), per-setting layer masks, a small demo scene.
 
 ---
 

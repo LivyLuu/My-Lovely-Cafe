@@ -142,8 +142,27 @@ color = Color(0.8, 0.8, 1, 0)
 transform = Transform3D(0.46785665, -0.18022251, 0.093434446, 0, 0.23473349, 0.45276943, -0.20300283, -0.4153553, 0.21533653, -0.0037887692, 0.11169207, -0.048179746)
 visible = false
 
-[node name="CandyBoneCollider" type="Node3D" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="3" unique_id=88751055]
+[node name="PointCollide" type="Node3D" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="3" unique_id=88751055 node_paths=PackedStringArray("skeleton")]
+transform = Transform3D(0.96752554, 0.25232592, -0.015030168, -0.015030145, 0.116784245, 0.9930434, 0.25232583, -0.96056914, 0.11678413, -0.0066580204, 0.042791266, -0.16986834)
 script = ExtResource("10_1v7qx")
+radius = 0.017
+size = null
+position_offset = Vector3(0, -0.01, 0)
+skeleton = NodePath("..")
+bone_name = "Index_Tip_L"
+collision_layer = 131072
+metadata/_custom_type_script = "uid://boeqoblcemv5m"
+
+[node name="PalmCollide" type="Node3D" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="4" unique_id=578185086 node_paths=PackedStringArray("skeleton")]
+transform = Transform3D(1, 3.123641e-06, -3.13861e-06, -3.1237046e-06, 0.99999994, -1.9788626e-05, 3.1385441e-06, 1.9788858e-05, 0.9999999, 0.03078075, -0.04197209, -0.039950535)
+script = ExtResource("10_1v7qx")
+shape = 3
+radius = 0.017
+size = Vector3(0.045, 0.12, 0.185)
+position_offset = Vector3(-0.027, 0.04, -0.025)
+rotation_offset = Vector3(-0.1605703, 0.14486232, 0)
+skeleton = NodePath("..")
+bone_name = "Palm_L"
 collision_layer = 131072
 metadata/_custom_type_script = "uid://boeqoblcemv5m"
 
@@ -206,8 +225,26 @@ bone_idx = 9
 [node name="Poke" parent="RightHand/RightHand/Hand_Nails_low_R/Armature/Skeleton3D/BoneAttachment3D" unique_id=958544047 instance=ExtResource("6_1p0xc")]
 color = Color(0.8, 0.8, 1, 0)
 
-[node name="CandyBoneCollider" type="Node3D" parent="RightHand/RightHand/Hand_Nails_low_R/Armature/Skeleton3D" index="2" unique_id=960078501]
+[node name="PointCollide" type="Node3D" parent="RightHand/RightHand/Hand_Nails_low_R/Armature/Skeleton3D" index="2" unique_id=210852977 node_paths=PackedStringArray("skeleton")]
+transform = Transform3D(0.96752554, -0.25232592, 0.015030168, 0.015030145, 0.116784245, 0.9930434, -0.25232583, -0.96056914, 0.11678413, 0.0066580204, 0.042791266, -0.16986834)
 script = ExtResource("10_1v7qx")
+radius = 0.017
+position_offset = Vector3(0, -0.01, 0)
+skeleton = NodePath("..")
+bone_name = "Index_Tip_R"
+collision_layer = 131072
+metadata/_custom_type_script = "uid://boeqoblcemv5m"
+
+[node name="PalmCollide" type="Node3D" parent="RightHand/RightHand/Hand_Nails_low_R/Armature/Skeleton3D" index="3" unique_id=1086627587 node_paths=PackedStringArray("skeleton")]
+transform = Transform3D(1, -3.123641e-06, 3.13861e-06, 3.1237046e-06, 0.99999994, -1.9788626e-05, -3.1385441e-06, 1.9788858e-05, 0.9999999, -0.03078075, -0.04197209, -0.039950535)
+script = ExtResource("10_1v7qx")
+shape = 3
+radius = 0.017
+size = Vector3(0.045, 0.12, 0.185)
+position_offset = Vector3(0.027, 0.04, -0.025)
+rotation_offset = Vector3(-0.1605703, -0.14486232, 0)
+skeleton = NodePath("..")
+bone_name = "Palm_R"
 collision_layer = 131072
 metadata/_custom_type_script = "uid://boeqoblcemv5m"
 

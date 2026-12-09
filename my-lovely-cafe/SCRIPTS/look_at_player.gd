@@ -10,19 +10,13 @@ extends Node3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	vision_collider.body_entered.connect(_on_body_entered)
+	vision_collider.body_exited.connect(_on_body_exited)
 
+func _on_body_entered(body: Node3D) -> void:
+	if body.is_in_group("player_body"):
+		look_at_modifier_3d.target_node = get_viewport().get_camera_3d().get_path()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
-func _on_check_player_timer_timeout() -> void:
-	var player = get_tree().get_first_node_in_group("player_body")
-	var bodies = vision_collider.get_overlapping_bodies()
-	if player in bodies:
-		look_at_modifier_3d.target_node = player.get_path()
-	else:
-		look_at_modifier_3d.target_node = ""
-	pass
+func _on_body_exited(body: Node3D) -> void:
+	if body.is_in_group("player_body"):
+		look_at_modifier_3d.target_node = NodePath()
