@@ -66,7 +66,6 @@ filter_enabled = true
 filters = ["Armature/Skeleton3D:Index_Distal_R", "Armature/Skeleton3D:Index_Intermediate_R", "Armature/Skeleton3D:Index_Metacarpal_R", "Armature/Skeleton3D:Index_Proximal_R", "Armature/Skeleton:Index_Distal_R", "Armature/Skeleton:Index_Intermediate_R", "Armature/Skeleton:Index_Proximal_R"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_iwhud"]
-graph_offset = Vector2(-552.664, 107.301)
 nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_1kqum")
 nodes/ClosedHand1/position = Vector2(-600, 300)
 nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_t03pp")
@@ -114,7 +113,7 @@ transform = Transform3D(0.9928992, 0, -0.11895853, 0, 1, 0, 0.11895853, 0, 0.992
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0, 0.05)
 
 [node name="Skeleton3D" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature" index="0" unique_id=216235949]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.124)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0033817291, 0, 0.09577373)
 bones/1/rotation = Quaternion(0.323537, -2.5658142e-05, -0.027220426, 0.9458239)
 bones/2/rotation = Quaternion(-0.045950316, -0.027135659, -0.07525719, 0.9957353)
 bones/3/rotation = Quaternion(0.055640668, 0.010326135, 0.0139847435, 0.99829954)
@@ -170,7 +169,7 @@ collision_layer = 131072
 metadata/_custom_type_script = "uid://boeqoblcemv5m"
 
 [node name="MENU" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="4" unique_id=608901803 instance=ExtResource("10_l3e56")]
-transform = Transform3D(0.36469874, -0.13471311, 0.14516293, 0.015418825, 0.32258528, 0.2606261, -0.19743901, -0.22364277, 0.28849044, -0.03658372, 0.15806377, -0.10621768)
+transform = Transform3D(0.36469874, -0.13471311, 0.14516293, 0.015418825, 0.32258528, 0.2606261, -0.19743901, -0.22364277, 0.28849044, -0.04385054, 0.15806377, -0.16687146)
 visible = false
 script = ExtResource("11_l3e56")
 
@@ -179,7 +178,7 @@ root_node = NodePath("../Hand_Nails_low_L")
 tree_root = SubResource("AnimationNodeBlendTree_ms0hn")
 
 [node name="FunctionPointer" parent="LeftHand" unique_id=624210100 instance=ExtResource("6_12hxu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.05, -0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02000001, 0.049999952, -0.01142633)
 show_laser = 2
 laser_length = 1
 show_target = true
@@ -201,7 +200,7 @@ crouch_type = 1
 transform = Transform3D(0.989925, 0, 0.14159237, 0, 1, 0, -0.14159237, 0, 0.989925, 0.013295889, -0.035308123, 0.034568906)
 
 [node name="Skeleton3D" parent="RightHand/RightHand/Hand_Nails_low_R/Armature" index="0" unique_id=1830954075]
-transform = Transform3D(1.0000002, 0, 0, 0, 1, 0, 0, 0, 1.0000002, -0.017688453, 0, 0.123665854)
+transform = Transform3D(1.0000004, 0, 0, 0, 1, 0, 0, 0, 1.0000004, -0.013663292, 0, 0.09552413)
 bones/1/rotation = Quaternion(0.323537, 2.5658142e-05, 0.027220426, 0.9458239)
 bones/2/rotation = Quaternion(-0.045950316, 0.027135659, 0.07525719, 0.9957353)
 bones/3/rotation = Quaternion(0.055640668, -0.010326135, -0.0139847435, 0.99829954)
@@ -260,7 +259,7 @@ metadata/_custom_type_script = "uid://boeqoblcemv5m"
 tree_root = SubResource("AnimationNodeBlendTree_iwhud")
 
 [node name="FunctionPointer" parent="RightHand" unique_id=615144204 instance=ExtResource("6_12hxu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.05, -0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02000001, 0.049999952, -0.01142633)
 show_laser = 2
 laser_length = 1
 show_target = true
