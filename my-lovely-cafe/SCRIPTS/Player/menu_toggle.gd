@@ -32,7 +32,20 @@ signal toggled(is_visible: bool)
 ## Hide the target when the game starts.
 @export var start_hidden := true
 
+@export_group("Swap")
+## These hide while the target is shown, and come back when it hides (e.g. the hand mesh).
+## Drag in the mesh itself, not a parent of your menu, or the menu hides with it.
+@export var hide_while_shown: Array[Node3D] = []:
+	set(value):
+		hide_while_shown = value
+		update_configuration_warnings()
+
+## Also pause the nodes above while they're hidden: their scripts stop running
+## (e.g. so a hand can't grab things while the menu is open).
+@export var disable_hidden := false
+
 var _controller: XRController3D
+var _saved_process_modes := {} # node -> its process mode before we paused it
 
 
 func _enter_tree() -> void:
@@ -45,6 +58,8 @@ func _ready() -> void:
 		return # in the editor: only show the settings, don't hide anything
 	if target and start_hidden:
 		target.visible = false
+	if target and target.visible:
+		_apply_swap(true) # the menu starts open, so start with the swapped nodes hidden
 	if _controller:
 		# XRController3D tells us the name of every button that goes down or up
 		_controller.button_pressed.connect(_on_button_pressed)
@@ -70,7 +85,25 @@ func set_target_visible(show_it: bool) -> void:
 	if target == null or target.visible == show_it:
 		return
 	target.visible = show_it
+	_apply_swap(show_it)
 	toggled.emit(show_it)
+
+
+# Target shown: hide (and maybe pause) the swap nodes. Target hidden: put them back as they were.
+func _apply_swap(target_shown: bool) -> void:
+	for node in hide_while_shown:
+		if not is_instance_valid(node):
+			continue
+		node.visible = not target_shown
+		if not disable_hidden:
+			continue
+		if target_shown:
+			if not _saved_process_modes.has(node):
+				_saved_process_modes[node] = node.process_mode
+			node.process_mode = Node.PROCESS_MODE_DISABLED
+		elif _saved_process_modes.has(node):
+			node.process_mode = _saved_process_modes[node]
+			_saved_process_modes.erase(node)
 
 
 # The XRController3D this node sits under (parent, grandparent, ...), or null.
@@ -112,4 +145,11 @@ func _get_configuration_warnings() -> PackedStringArray:
 		warnings.append("Put this under LeftHand or RightHand (an XRController3D) so it can hear the buttons.")
 	if target == null:
 		warnings.append("Drag the node to show and hide (your menu) into Target.")
+	for node in hide_while_shown:
+		if node == null or not node.is_inside_tree():
+			continue
+		if target and (node == target or node.is_ancestor_of(target)):
+			warnings.append("'%s' holds your Target, so hiding it hides the menu too. Drag in the mesh itself instead (e.g. mesh_Hand_Nails_low_L)." % node.name)
+		elif node == self or node.is_ancestor_of(self):
+			warnings.append("'%s' holds this MenuToggle, so hiding or pausing it would switch the toggle off too." % node.name)
 	return warnings
