@@ -24,6 +24,7 @@ SignalBus="*uid://jy6fjmw8adnp"
 GameManager="*uid://d34iobvn6gdi2"
 Characters="*uid://bbbj7e4scag8b"
 Dialogic="*uid://ds2q0uclmolvu"
+SpectatorCamera="*res://SCRIPTS/Managers/spectator_camera.gd"
 
 [debug]
 
