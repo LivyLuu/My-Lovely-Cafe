@@ -1,15 +1,36 @@
 [gd_scene format=3 uid="uid://b7y8048afn1vj"]
 
 [ext_resource type="Script" uid="uid://d2cup2qk8ypkn" path="res://SCRIPTS/Dialogue/dialogue_sequence.gd" id="1_84erl"]
+[ext_resource type="Shader" uid="uid://c6qf1sx7lcexs" path="res://ASSETS/Shaders/anime_atmospheric_transparent.gdshader" id="2_2u252"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_84erl"]
 size = Vector2(2.75, 0.73)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r40yg"]
-transparency = 1
-disable_fog = true
-disable_specular_occlusion = true
-albedo_color = Color(1, 1, 1, 0.21176471)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n14y6"]
+render_priority = 0
+shader = ExtResource("2_2u252")
+shader_parameter/base_color = Color(0, 0, 0, 0.73333335)
+shader_parameter/shade_color = Color(0, 0, 0, 1)
+shader_parameter/shade_threshold = -1.0
+shader_parameter/shade_softness = 0.5
+shader_parameter/rim_color = Color(0, 0, 0, 1)
+shader_parameter/rim_power = 1.0
+shader_parameter/rim_strength = 0.0
+shader_parameter/highlight_strength = 0.0
+shader_parameter/highlight_size = 1.0
+shader_parameter/receive_world_shadows = false
+shader_parameter/use_emission = false
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_intensity = 1.0
+shader_parameter/unaffected_by_bloom = true
+shader_parameter/bloom_threshold = 1.0
+shader_parameter/use_matcap = false
+shader_parameter/matcap_strength = 1.0
+shader_parameter/matcap_tint = Color(1, 1, 1, 1)
+shader_parameter/use_cubemap = false
+shader_parameter/cubemap_strength = 0.4
+shader_parameter/cubemap_blur = 0.0
+shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
 
 [node name="DialogueBoxEDITABLE" type="Node3D" unique_id=749628244]
 script = ExtResource("1_84erl")
@@ -32,4 +53,4 @@ width = 600.0
 [node name="MeshInstance3D" type="MeshInstance3D" parent="DialogueDisplay" unique_id=187669679]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 mesh = SubResource("PlaneMesh_84erl")
-surface_material_override/0 = SubResource("StandardMaterial3D_r40yg")
+surface_material_override/0 = SubResource("ShaderMaterial_n14y6")

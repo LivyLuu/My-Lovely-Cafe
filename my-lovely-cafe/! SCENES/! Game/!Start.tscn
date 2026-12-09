@@ -254,7 +254,7 @@ transform = Transform3D(0.69049114, 0, 0.72334087, 0, 1, 0, -0.72334087, 0, 0.69
 [node name="Grandpa [CAT]" parent="CATS" unique_id=81972877 instance=ExtResource("32_rmk41")]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, -7.9570937, 1.0519124, -5.065441)
 
-[node name="KittyCar" parent="." unique_id=2118714891 instance=ExtResource("32_v04rj")]
+[node name="KittyCar" parent="CATS" unique_id=2118714891 instance=ExtResource("32_v04rj")]
 transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, -5.732528, 1.0370477, -7.777894)
 
 [editable path="XROrigin3D"]
