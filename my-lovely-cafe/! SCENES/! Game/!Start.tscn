@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://2eunpo7spxvw" path="res://! PREFABS/Environment/outdoors.tscn" id="4_d1w3m"]
 [ext_resource type="PackedScene" uid="uid://dblrvafjtw1lh" path="res://! SCENES/Stations/coffe_maker.tscn" id="4_mdm6u"]
 [ext_resource type="Resource" uid="uid://bsutt8u2sh6xq" path="res://RESOURCES/coffee.tres" id="5_7wqft"]
-[ext_resource type="PackedScene" uid="uid://chuyfudf5f2tc" path="res://! SCENES/SFX/glowy_dust.tscn" id="6_5ahwy"]
+[ext_resource type="PackedScene" uid="uid://dk2tj0w6kn1ta" path="res://! PREFABS/💡.tscn" id="5_dhoaa"]
 [ext_resource type="PackedScene" uid="uid://b68i3wvf247px" path="res://! SCENES/Props/GlassPickup.tscn" id="6_n71f8"]
 [ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="7_klqu3"]
 [ext_resource type="PackedScene" uid="uid://i4inpbewuy7o" path="res://UI/game_menu.tscn" id="8_joe64"]
@@ -101,19 +101,6 @@ nodes/Trigger/node = SubResource("AnimationNodeBlend2_koafw")
 nodes/Trigger/position = Vector2(-360, 40)
 node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gwwsu"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_a23a0"]
-sky_material = SubResource("ProceduralSkyMaterial_gwwsu")
-
-[sub_resource type="Environment" id="Environment_r8ipk"]
-background_mode = 2
-sky = SubResource("Sky_a23a0")
-tonemap_mode = 2
-glow_enabled = true
-
 [sub_resource type="Resource" id="Resource_rmk41"]
 script = ExtResource("19_ob17w")
 character_id = &"Grandfather Cat"
@@ -122,6 +109,9 @@ metadata/_custom_type_script = "uid://ceuedwpotbi47"
 
 [node name="!Start" type="Node3D" unique_id=1824626723]
 script = ExtResource("1_gwwsu")
+
+[node name="💡" parent="." unique_id=573877374 instance=ExtResource("5_dhoaa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.771964, 0, -6.530297)
 
 [node name="XROrigin3D" parent="." unique_id=1179157175 instance=ExtResource("3_r8ipk")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.2292347, 0, -6.6518846)
@@ -139,18 +129,6 @@ mesh = SubResource("BoxMesh_vbymj")
 tree_root = SubResource("AnimationNodeBlendTree_d5dgl")
 
 [node name="Fade" parent="." unique_id=538961830 instance=ExtResource("25_fade")]
-
-[node name="💡" type="Node" parent="." unique_id=156462932]
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="💡" unique_id=1715697911]
-transform = Transform3D(-0.74557614, -0.36207867, 0.5594776, 0.15864986, 0.7189542, 0.6767091, -0.64726055, 0.59329903, -0.47859126, -5.78261, 1.7456923, -4.2149963)
-light_color = Color(1, 0.6039216, 0.3372549, 1)
-shadow_enabled = true
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="💡" unique_id=1213882274]
-environment = SubResource("Environment_r8ipk")
-
-[node name="Glowy Dust" parent="💡" unique_id=2031279548 instance=ExtResource("6_5ahwy")]
 
 [node name="♫" type="Node" parent="." unique_id=149998679]
 

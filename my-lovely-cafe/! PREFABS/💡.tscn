@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://dk2tj0w6kn1ta"]
+
+[ext_resource type="Script" uid="uid://cirfikowh1fuv" path="res://SCRIPTS/Managers/light_settings.gd" id="1_f1nqx"]
+[ext_resource type="Shader" uid="uid://cr15ldcsf7un2" path="res://ASSETS/Shaders/rain.gdshader" id="2_c6cii"]
+[ext_resource type="PackedScene" uid="uid://chuyfudf5f2tc" path="res://! SCENES/SFX/glowy_dust.tscn" id="2_w28pu"]
+[ext_resource type="Shader" uid="uid://nhigdd1i5du6" path="res://ASSETS/Shaders/rain_splash.gdshader" id="3_gaqef"]
+[ext_resource type="Shader" uid="uid://csuwjlfwcufvm" path="res://ASSETS/Shaders/rain_droplet.gdshader" id="4_86mfl"]
+[ext_resource type="Shader" uid="uid://krbqhh4icjhm" path="res://ASSETS/Shaders/rain_droplet_shader_2.gdshader" id="5_6fd6x"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_p20f2"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_a23a0"]
+sky_material = SubResource("ProceduralSkyMaterial_p20f2")
+
+[sub_resource type="Environment" id="Environment_uqyx2"]
+background_mode = 2
+sky = SubResource("Sky_a23a0")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kghoo"]
+emission_shape = 3
+emission_box_extents = Vector3(3, 0.05, 3)
+direction = Vector3(0, -1, 0)
+spread = 2.0
+initial_velocity_min = 4.0
+initial_velocity_max = 6.0
+scale_min = 0.8
+scale_max = 1.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rain"]
+render_priority = 0
+shader = ExtResource("2_c6cii")
+shader_parameter/rain_color = Color(0.75, 0.92, 1, 0.35)
+shader_parameter/holo_tint_a = Color(0.55, 1, 1, 1)
+shader_parameter/holo_tint_b = Color(1, 0.65, 1, 1)
+shader_parameter/scroll_speed = 5.0
+shader_parameter/edge_softness = 0.35
+shader_parameter/glow_strength = 1.2
+shader_parameter/streak_length = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_g6qg4"]
+material = SubResource("ShaderMaterial_rain")
+size = Vector2(0.03, 0.4)
+
+[sub_resource type="Gradient" id="Gradient_1rucp"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_splash"]
+gradient = SubResource("Gradient_1rucp")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rxu5m"]
+emission_shape = 3
+emission_box_extents = Vector3(3, 0.01, 3)
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_max = 0.2
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.1
+color_ramp = SubResource("GradientTexture1D_splash")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_splash"]
+render_priority = 0
+shader = ExtResource("3_gaqef")
+shader_parameter/splash_color = Color(0.6, 0.95, 1, 1)
+shader_parameter/ring_thickness = 0.12
+shader_parameter/ring_radius = 0.75
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jos7f"]
+material = SubResource("ShaderMaterial_splash")
+size = Vector2(0.25, 0.25)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7tp3u"]
+emission_shape = 3
+emission_box_extents = Vector3(3, 0.01, 3)
+direction = Vector3(0, 1, 0)
+spread = 35.0
+initial_velocity_min = 0.8
+initial_velocity_max = 1.6
+scale_min = 0.7
+scale_max = 1.3
+color_ramp = SubResource("GradientTexture1D_splash")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_droplet"]
+render_priority = 0
+shader = ExtResource("4_86mfl")
+shader_parameter/droplet_color = Color(0.65, 0.95, 1, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_k68rv"]
+material = SubResource("ShaderMaterial_droplet")
+size = Vector2(0.03, 0.03)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_k3nmb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rv1dq"]
+render_priority = 0
+shader = ExtResource("5_6fd6x")
+shader_parameter/density = 1.8
+shader_parameter/ring_size = 0.5
+shader_parameter/speed = 1.0
+shader_parameter/seed = 0.0
+shader_parameter/normal_strength = 6.0
+shader_parameter/ring_width = 0.014
+shader_parameter/wet_roughness = 0.15
+shader_parameter/ring_glow = 0.01600000076
+shader_parameter/glow_color = Color(0.7, 0.85, 1, 1)
+
+[node name="💡" type="Node3D" unique_id=573877374]
+script = ExtResource("1_f1nqx")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2037539101]
+transform = Transform3D(-0.74557614, -0.36207867, 0.5594776, 0.15864986, 0.7189542, 0.6767091, -0.64726055, 0.59329903, -0.47859126, -5.78261, 1.7456923, -4.2149963)
+light_color = Color(1, 0.6039216, 0.3372549, 1)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=908725059]
+environment = SubResource("Environment_uqyx2")
+
+[node name="Weather" type="Node" parent="." unique_id=1160885519]
+
+[node name="Rain" type="Node3D" parent="Weather" unique_id=442296862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.051970005, 0, -0.0943203)
+visible = false
+
+[node name="RainFall" type="GPUParticles3D" parent="Weather/Rain" unique_id=366736165]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 5, 0)
+amount = 1892
+amount_ratio = 0.5301
+lifetime = 2.5
+speed_scale = 0.95
+randomness = 0.4
+visibility_aabb = AABB(-4, -6, -4, 8, 8, 8)
+process_material = SubResource("ParticleProcessMaterial_kghoo")
+draw_pass_1 = SubResource("QuadMesh_g6qg4")
+
+[node name="RainSplash" type="GPUParticles3D" parent="Weather/Rain" unique_id=1856453516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.059538, 0.17886281, 2.9336214)
+visible = false
+amount = 40
+lifetime = 0.4
+randomness = 1.0
+visibility_aabb = AABB(-4, -1, -4, 8, 2, 8)
+process_material = SubResource("ParticleProcessMaterial_rxu5m")
+draw_pass_1 = SubResource("PlaneMesh_jos7f")
+
+[node name="RainSplashDroplets" type="GPUParticles3D" parent="Weather/Rain" unique_id=1608104851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.059538, 0.13195273, 1.3550634)
+amount = 25
+lifetime = 0.45
+randomness = 1.0
+visibility_aabb = AABB(-4, -1, -4, 8, 2, 8)
+process_material = SubResource("ParticleProcessMaterial_7tp3u")
+draw_pass_1 = SubResource("QuadMesh_k68rv")
+
+[node name="Rain Droplets" type="MeshInstance3D" parent="Weather/Rain" unique_id=1085461106]
+transform = Transform3D(13.090668, 0, 0, 0, 1, 0, 0, 0, 8.811659, 2.507021, 0.20396125, 0.01996231)
+mesh = SubResource("PlaneMesh_k3nmb")
+surface_material_override/0 = SubResource("ShaderMaterial_rv1dq")
+
+[node name="Glowy Dust" parent="Weather" unique_id=2031279548 instance=ExtResource("2_w28pu")]
