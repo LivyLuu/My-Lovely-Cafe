@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://b3qqk1u54k5mh" path="res://SCRIPTS/Stations/coffe_maker.gd" id="2_ftowe"]
 [ext_resource type="Resource" uid="uid://bsutt8u2sh6xq" path="res://RESOURCES/coffee.tres" id="3_2hks4"]
 [ext_resource type="PackedScene" uid="uid://cme66uldrjl2i" path="res://addons/godot-xr-tools/interactables/interactable_area_button.tscn" id="4_2hks4"]
+[ext_resource type="Material" uid="uid://cqqp070785b4w" path="res://ASSETS/M/M_red.tres" id="4_b78k6"]
+[ext_resource type="Material" uid="uid://daxst8uvgm34s" path="res://ASSETS/M/M_black.tres" id="5_l0rxo"]
+[ext_resource type="Material" uid="uid://t3s8w6emrc25" path="res://ASSETS/M/M_silver.tres" id="6_eicmo"]
 [ext_resource type="Shader" uid="uid://c7tj7pybqon4n" path="res://ASSETS/Shaders/pour_effect.gdshader" id="6_uv1eb"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_00h6v"]
@@ -21,8 +24,6 @@ size = Vector3(0.1, 0.1, 0.1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ftowe"]
 size = Vector3(0.1, 0.1, 0.1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2hks4"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_ru02a"]
 
@@ -41,6 +42,11 @@ shader_parameter/splash_fade_radius = 0.5
 [node name="Coffee Maker" unique_id=787263129 instance=ExtResource("1_6mm8v")]
 script = ExtResource("2_ftowe")
 coffee_item = ExtResource("3_2hks4")
+
+[node name="Cube_005" parent="." index="0" unique_id=1853542773]
+surface_material_override/0 = ExtResource("4_b78k6")
+surface_material_override/1 = ExtResource("5_l0rxo")
+surface_material_override/2 = ExtResource("6_eicmo")
 
 [node name="SnapZone" parent="." index="1" unique_id=608416362 instance=ExtResource("2_00h6v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13206814, 0.09572746, 0)
@@ -76,7 +82,7 @@ shape = SubResource("BoxShape3D_2hks4")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D2" index="1" unique_id=804700113]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56889606, 0.41991937, -0.0060420632)
 mesh = SubResource("BoxMesh_ftowe")
-surface_material_override/0 = SubResource("StandardMaterial3D_2hks4")
+surface_material_override/0 = ExtResource("6_eicmo")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D2" index="2" unique_id=1800365733]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56844044, 0.41973957, -0.0060420632)

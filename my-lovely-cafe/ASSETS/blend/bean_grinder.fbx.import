@@ -41,18 +41,18 @@ _subresources={
 "materials": {
 "Black": {
 "use_external/enabled": true,
-"use_external/fallback_path": "",
-"use_external/path": "uid://bbxi021xkh1sh"
+"use_external/fallback_path": "res://ASSETS/M/M_black.tres",
+"use_external/path": "uid://daxst8uvgm34s"
 },
 "Glass": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://ASSETS/Materials/m_glass.tres",
-"use_external/path": "uid://bm41pa800v0up"
+"use_external/fallback_path": "res://ASSETS/M/M_glass.tres",
+"use_external/path": "uid://cv06e24tpqrvt"
 },
 "Silver": {
 "use_external/enabled": true,
-"use_external/fallback_path": "",
-"use_external/path": "uid://dso055he17jwi"
+"use_external/fallback_path": "res://ASSETS/M/M_silver.tres",
+"use_external/path": "uid://t3s8w6emrc25"
 }
 }
 }

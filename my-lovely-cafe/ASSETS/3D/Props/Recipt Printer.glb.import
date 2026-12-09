@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cf2qtmbwg1o33"
-path="res://.godot/imported/Recipt Printer.fbx-f4ebbc60872953b85bc2987c7d8c56e5.scn"
+uid="uid://ddtn6x6ryj0qc"
+path="res://.godot/imported/Recipt Printer.glb-44242fb76cb8967ff5732b8b5713d1aa.scn"
 
 [deps]
 
-source_file="res://ASSETS/blend/Recipt Printer.fbx"
-dest_files=["res://.godot/imported/Recipt Printer.fbx-f4ebbc60872953b85bc2987c7d8c56e5.scn"]
+source_file="res://ASSETS/3D/Props/Recipt Printer.glb"
+dest_files=["res://.godot/imported/Recipt Printer.glb-44242fb76cb8967ff5732b8b5713d1aa.scn"]
 
 [params]
 
@@ -30,15 +30,26 @@ meshes/force_disable_compression=false
 skins/use_named_skins=true
 animation/import=true
 animation/fps=30
-animation/trimming=true
+animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
-fbx/importer=0
-fbx/allow_geometry_helper_nodes=false
-fbx/embedded_image_handling=1
-fbx/naming_version=2
+_subresources={
+"materials": {
+"Darkness": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/M_DARKNESS.tres",
+"use_external/path": "uid://dw0oqwu5advj1"
+},
+"Silver": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/M_silver.tres",
+"use_external/path": "uid://t3s8w6emrc25"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
