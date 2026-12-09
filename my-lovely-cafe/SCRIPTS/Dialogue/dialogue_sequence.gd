@@ -6,7 +6,7 @@ class_name DialogueSequence
 @export var follow_user: bool = false
 @export var dialogue_entrance: String
 @export var events: Array[DialogueEvent] = []
-@onready var speaker_label: Label3D = $DialogueDisplay/SpeakerName
+@onready var speaker_label: Label3D = $Root/Skeleton3D/Bone/DialogueDisplay/SpeakerName
 @onready var dialogue_label: Label3D = $DialogueDisplay/DialogueText
 
 @export_group("⚙️ Settings") # color: #424242
