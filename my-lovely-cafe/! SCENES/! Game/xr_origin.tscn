@@ -16,6 +16,9 @@
 [ext_resource type="PackedScene" uid="uid://dr0kox54opcdr" path="res://! PREFABS/UI/in_level_menu.tscn" id="10_l3e56"]
 [ext_resource type="Script" uid="uid://h64hvh04fjjd" path="res://SCRIPTS/Managers/menu_toggle_button.gd" id="11_l3e56"]
 [ext_resource type="Material" uid="uid://de1v0uf27cv0e" path="res://ASSETS/M/M_skin.tres" id="13_1v7qx"]
+[ext_resource type="PackedScene" uid="uid://dg3gr6ofd8yx4" path="res://addons/godot-xr-tools/functions/movement_world_grab.tscn" id="14_fnhvv"]
+[ext_resource type="PackedScene" path="res://! PREFABS/Player/world_drag.tscn" id="15_h45m1"]
+[ext_resource type="PackedScene" uid="uid://c2q5phg8w08o" path="res://addons/godot-xr-tools/functions/movement_jump.tscn" id="18_485w4"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bocxy"]
 animation = &"Grip"
@@ -178,10 +181,17 @@ root_node = NodePath("../Hand_Nails_low_L")
 tree_root = SubResource("AnimationNodeBlendTree_ms0hn")
 
 [node name="FunctionPointer" parent="LeftHand" unique_id=624210100 instance=ExtResource("6_12hxu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02000001, 0.049999952, -0.01142633)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.05, -0.1)
 show_laser = 2
 laser_length = 1
 show_target = true
+
+[node name="MovementWorldGrab" parent="LeftHand" unique_id=918238126 instance=ExtResource("14_fnhvv")]
+
+[node name="WorldDrag" parent="LeftHand" unique_id=821215683 instance=ExtResource("15_h45m1")]
+drag_action = "ax_button"
+use_right_hand = false
+allow_rotate = false
 
 [node name="RightHand" type="XRController3D" parent="." unique_id=518469543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.5)
@@ -259,10 +269,13 @@ metadata/_custom_type_script = "uid://boeqoblcemv5m"
 tree_root = SubResource("AnimationNodeBlendTree_iwhud")
 
 [node name="FunctionPointer" parent="RightHand" unique_id=615144204 instance=ExtResource("6_12hxu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02000001, 0.049999952, -0.01142633)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.05, -0.1)
 show_laser = 2
 laser_length = 1
 show_target = true
+
+[node name="MovementJump" parent="RightHand" unique_id=300064412 instance=ExtResource("18_485w4")]
+jump_button_action = "ax_button"
 
 [editable path="LeftHand/LeftHand"]
 [editable path="LeftHand/LeftHand/Hand_Nails_low_L"]

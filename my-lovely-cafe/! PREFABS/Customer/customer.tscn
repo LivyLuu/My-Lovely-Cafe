@@ -5,6 +5,9 @@
 [ext_resource type="Material" uid="uid://b42lgwylmeoto" path="res://! PREFABS/Customer/M/M_face.tres" id="3_sknmn"]
 [ext_resource type="Material" uid="uid://cj20pasiitrqh" path="res://! PREFABS/Customer/M/M_body.tres" id="4_rnwd5"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_sknmn"]
+size = Vector3(0.0438042, 0.09425557, 0.03949356)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_h62jo"]
 size = Vector3(10.51062, 1, 7.2651978)
 
@@ -22,6 +25,15 @@ transform = Transform3D(0.010377212, 0, 0, 0, -4.5360232e-10, -0.010377212, 0, 0
 
 [node name="LookAtModifier3D" type="LookAtModifier3D" parent="Customer/Skeleton3D" index="0" unique_id=392460498]
 transform = Transform3D(1, 0, 0, 0, 1, -3.5527137e-15, 0, 3.5527137e-15, 1, 0, 0, 0)
+
+[node name="Collider" type="RigidBody3D" parent="Customer/Skeleton3D" index="1" unique_id=576920754]
+mass = 1.925
+lock_rotation = true
+freeze = true
+
+[node name="ColisionShape3D" type="CollisionShape3D" parent="Customer/Skeleton3D/Collider" index="0" unique_id=811618769]
+transform = Transform3D(-8.622072e-07, 0, 19.725, 0, 19.725, 0, -19.725, 0, -8.622072e-07, -0.061988525, 1.1522188, -0.0051897354)
+shape = SubResource("BoxShape3D_sknmn")
 
 [node name="CheckPlayerTimer" type="Timer" parent="." index="1" unique_id=57151323]
 wait_time = 0.5

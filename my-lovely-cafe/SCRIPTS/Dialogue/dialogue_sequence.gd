@@ -14,6 +14,8 @@ class_name DialogueSequence
 
 @export_group("⚙️ Settings") # color: #424242
 @export var characters_per_second: float = 30.0
+## After a BEAT, play the Dialogue Entrance animation again as the box comes back.
+@export var replay_entrance_after_beat := true
 @export var scene_change_after_dialogue: bool = false:
 	set(value):
 		scene_change_after_dialogue = value
@@ -70,6 +72,7 @@ func _play_entrance() -> void:
 	
 var _event_index: int = 0
 var _line_index: int = 0
+var _in_beat := false # true while a BEAT has the dialogue box hidden
 
 func _on_button_pressed(action_name: String) -> void:
 	if action_name == "trigger_click":
@@ -84,8 +87,37 @@ func _show_current_beat() -> void:
 		if speaker_label:
 			speaker_label.text = event.character_id
 		_type_line(event.events[_line_index])
+	elif event is BEAT:
+		_play_beat(event)
 	elif event is OptionsEvent:
 		pass
+	else:
+		# Not playable yet (e.g. an EventTrigger): skip it rather than getting stuck here.
+		push_warning("%s: skipping %s (DialogueSequence doesn't play this kind of event yet)"
+				% [name, event.get_script().get_global_name() if event.get_script() else "an event"])
+		_next_event()
+
+
+# A BEAT: hide the whole dialogue box (window and text) for beat_length seconds, then bring it
+# back and carry on with the next event. Trigger presses during the pause are ignored.
+func _play_beat(beat: BEAT) -> void:
+	_in_beat = true
+	visible = false # hiding this node hides everything under it: the window mesh and the labels
+	await get_tree().create_timer(maxf(beat.beat_length, 0.0)).timeout
+	if not is_inside_tree():
+		return # the scene changed while we were waiting
+	visible = true
+	_in_beat = false
+	if replay_entrance_after_beat:
+		_play_entrance()
+	_next_event()
+
+
+# Move on to the first line of the next event.
+func _next_event() -> void:
+	_line_index = 0
+	_event_index += 1
+	_show_current_beat()
 
 
 func _on_dialogue_finished() -> void:
@@ -109,8 +141,8 @@ func _reveal_up_to(char_count: int, full_line: String) -> void:
 
 
 func advance() -> void:
-	if _event_index >= events.size():
-		return
+	if _in_beat or _event_index >= events.size():
+		return # during a beat, presses do nothing
 	var event := events[_event_index]
 	if event is TextEvent:
 		_line_index += 1

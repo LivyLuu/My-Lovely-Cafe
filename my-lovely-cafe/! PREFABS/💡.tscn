@@ -112,8 +112,8 @@ shader_parameter/glow_color = Color(0.7, 0.85, 1, 1)
 script = ExtResource("1_f1nqx")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2037539101]
-transform = Transform3D(-0.74557614, -0.36207867, 0.5594776, 0.15864986, 0.7189542, 0.6767091, -0.64726055, 0.59329903, -0.47859126, -5.78261, 1.7456923, -4.2149963)
-light_color = Color(1, 0.6039216, 0.3372549, 1)
+transform = Transform3D(-0.7455762, -0.36207858, 0.5594776, 0.15864988, 0.71895427, 0.67670894, -0.6472606, 0.5932992, -0.4785915, -5.78261, 1.7456923, -4.2149963)
+light_color = Color(1, 0.90588236, 0.6313726, 1)
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=908725059]
@@ -138,7 +138,6 @@ draw_pass_1 = SubResource("QuadMesh_g6qg4")
 
 [node name="RainSplash" type="GPUParticles3D" parent="Weather/Rain" unique_id=1856453516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.059538, 0.17886281, 2.9336214)
-visible = false
 amount = 40
 lifetime = 0.4
 randomness = 1.0
