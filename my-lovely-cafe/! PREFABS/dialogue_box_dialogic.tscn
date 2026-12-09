@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bmksgvortlovm" path="res://ASSETS/3D/UI/dialogue_box.glb" id="1_qxs77"]
 [ext_resource type="Script" uid="uid://d2cup2qk8ypkn" path="res://SCRIPTS/Dialogue/dialogue_sequence.gd" id="2_uphdq"]
+[ext_resource type="Script" uid="uid://bwey0ka46540t" path="res://SCRIPTS/look_at_player.gd" id="3_uphdq"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_a1k42"]
 size = Vector3(20.454552, 11.914154, 10.433705)
@@ -36,7 +37,7 @@ switch_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qxs77"]
 switch_mode = 2
-advance_mode = 2
+advance_mode = 0
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_a1k42"]
 states/End/position = Vector2(718.4, 54.304005)
@@ -72,13 +73,28 @@ font_size = 27
 autowrap_mode = 3
 width = 600.0
 
-[node name="VisionArea" type="Area3D" parent="Root/Skeleton3D/Bone/DialogueDisplay" index="2" unique_id=1023441010]
+[node name="VisionArea" type="Area3D" parent="Root/Skeleton3D/Bone" parent_id_path=PackedInt32Array(1692007222) index="2" unique_id=1023441010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5166253, 0)
 collision_layer = 0
 collision_mask = 524288
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Root/Skeleton3D/Bone/DialogueDisplay/VisionArea" index="0" unique_id=821920409]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Root/Skeleton3D/Bone/VisionArea" index="0" unique_id=821920409]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6440425, -0.46240115, 5.2738123)
 shape = SubResource("BoxShape3D_a1k42")
+
+[node name="LookAtModifier3D" type="LookAtModifier3D" parent="Root/Skeleton3D" parent_id_path=PackedInt32Array(824067537) index="1" unique_id=582853098 node_paths=PackedStringArray("vision_area", "look_at_modifier")]
+transform = Transform3D(1, 0, 0, 0, -1.1920929e-07, 0.9999999, 0, -0.9999999, -1.1920929e-07, 0, 0, 0)
+bone_name = "Head"
+duration = 0.35
+use_angle_limitation = true
+symmetry_limitation = true
+primary_limit_angle = 2.6179938
+primary_damp_threshold = 1.0
+secondary_limit_angle = 0.87266463
+secondary_damp_threshold = 1.0
+script = ExtResource("3_uphdq")
+vision_area = NodePath("../Bone/VisionArea")
+look_at_modifier = NodePath(".")
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=2114496247]
 tree_root = SubResource("AnimationNodeStateMachine_a1k42")
