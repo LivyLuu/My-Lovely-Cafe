@@ -2,9 +2,9 @@
 extends Node3D
 class_name DialogueSequence
 
+@export var dialogue_entrance: StringName = &"idle"
 @export_group("Dialogue") # color: #816da7
 @export var follow_user: bool = false
-@export var dialogue_entrance: StringName = &"idle"
 @export var events: Array[DialogueEvent] = []
 # Found by name, so they work in both dialogue boxes (the labels sit at
 # DialogueDisplay/... in the old box and Root/Skeleton3D/Bone/DialogueDisplay/... in the new one)
