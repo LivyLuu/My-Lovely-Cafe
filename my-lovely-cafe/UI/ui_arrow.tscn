@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dlalda2fnrej1"]
+
+[ext_resource type="PackedScene" uid="uid://ltecg1vaom5i" path="res://UI/UI_arrow.fbx" id="1_ose6h"]
+[ext_resource type="Texture2D" uid="uid://c8miblcfap67b" path="res://ASSETS/UI/arrow_f1.png" id="2_yaags"]
+[ext_resource type="Texture2D" uid="uid://dgecdpy78avo8" path="res://ASSETS/UI/arrow_f2.png" id="3_5yqi4"]
+[ext_resource type="Texture2D" uid="uid://ckekp8jum63qy" path="res://ASSETS/UI/arrow_f3.png" id="4_qcng1"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_5oyrw"]
+frames = 4
+speed_scale = 1.5
+frame_0/texture = ExtResource("2_yaags")
+frame_0/duration = 0.3
+frame_1/texture = ExtResource("3_5yqi4")
+frame_1/duration = 0.3
+frame_2/texture = ExtResource("4_qcng1")
+frame_2/duration = 0.5
+frame_3/texture = ExtResource("3_5yqi4")
+frame_3/duration = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qsax4"]
+albedo_color = Color(1, 1, 1, 0)
+albedo_texture = SubResource("AnimatedTexture_5oyrw")
+
+[node name="UI_arrow" unique_id=1303081267 instance=ExtResource("1_ose6h")]
+
+[node name="MeshInstance3D" parent="." index="0" unique_id=814468967]
+surface_material_override/0 = SubResource("StandardMaterial3D_qsax4")
