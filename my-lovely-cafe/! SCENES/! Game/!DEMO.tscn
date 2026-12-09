@@ -44,9 +44,6 @@ metadata/_custom_type_script = "uid://ceuedwpotbi47"
 [sub_resource type="Resource" id="Resource_8xhed"]
 script = ExtResource("6_o2bab")
 trigger_object_name = "Daytime"
-triggered_event_type = null
-nodes_to_reveal = null
-nodes_to_hide = null
 events = Array[String]([""])
 metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 
@@ -58,8 +55,13 @@ metadata/_custom_type_script = "uid://ceuedwpotbi47"
 
 [sub_resource type="Resource" id="Resource_o2bab"]
 script = ExtResource("7_046o8")
-replay_entrance_after_beat = null
 metadata/_custom_type_script = "uid://bn602egthuyr5"
+
+[sub_resource type="Resource" id="Resource_y2q7l"]
+script = ExtResource("6_o2bab")
+triggered_event_type = 4
+signal_to_emit = "start_day"
+metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 
 [sub_resource type="Resource" id="Resource_h1ucd"]
 script = ExtResource("20_d16h2")
@@ -70,13 +72,12 @@ metadata/_custom_type_script = "uid://ceuedwpotbi47"
 [sub_resource type="Resource" id="Resource_ajckq"]
 script = ExtResource("6_o2bab")
 nodes_to_reveal = Array[NodePath]([NodePath("../UI/UI_arrow")])
-nodes_to_hide = null
 metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 
 [sub_resource type="Resource" id="Resource_iuylv"]
 script = ExtResource("20_d16h2")
 character_id = &"Grandfather Cat"
-events = Array[String](["why don't you go over there and "])
+events = Array[String](["why don't you go over there and make him a cup"])
 metadata/_custom_type_script = "uid://ceuedwpotbi47"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_o2bab"]
@@ -156,9 +157,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.771964, 0, -6.530297)
 [node name="DIALOGUE" parent="." unique_id=357526010 node_paths=PackedStringArray("left_controller", "right_controller") instance=ExtResource("3_046o8")]
 transform = Transform3D(0.14731058, 0, -0.48303682, 0, 0.505, 0, 0.48303682, 0, 0.14731058, -5.854694, 1.7830743, -8.00123)
 dialogue_entrance = &"fade_in_bottom"
-events = Array[ExtResource("19_i0oun")]([SubResource("Resource_wjwnr"), SubResource("Resource_8xhed"), SubResource("Resource_yq4uu"), SubResource("Resource_o2bab"), SubResource("Resource_h1ucd"), SubResource("Resource_ajckq"), SubResource("Resource_iuylv")])
+events = Array[ExtResource("19_i0oun")]([SubResource("Resource_wjwnr"), SubResource("Resource_8xhed"), SubResource("Resource_yq4uu"), SubResource("Resource_o2bab"), SubResource("Resource_y2q7l"), SubResource("Resource_h1ucd"), SubResource("Resource_ajckq"), SubResource("Resource_iuylv")])
 replay_entrance_after_beat = true
-scene_change_after_dialogue = true
 next_scene = ExtResource("1_j8ey5")
 left_controller = NodePath("../XROrigin3D/LeftHand")
 right_controller = NodePath("../XROrigin3D/RightHand")

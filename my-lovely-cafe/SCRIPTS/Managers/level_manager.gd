@@ -1,3 +1,4 @@
+@tool
 extends Node
 class_name LevelManager
 # update customer_location at the end of each task
@@ -7,6 +8,8 @@ class_name LevelManager
 
 #region ----VARIABLES----
 @export_group("🌍 World") #color: #6d97a7
+@export var start_day_on_load: bool = false  # the checkbox: start as soon as the level loads
+var day_active := false                        # hidden: is a day running right now?
 @export var Main_Menu: PackedScene
 @export var possible_orders: Array[MenuItem] = []
 
@@ -30,7 +33,6 @@ class_name LevelManager
 #region --HIDDEN VARIABLES--
 var day_timer: float
 var spawn_timer: float
-var day_active: bool = false
 var current_customer: Node3D = null
 var customer_location: int = 0
 var customers_served: int = 0
@@ -43,18 +45,24 @@ var money_earned_this_level: int = 0
 #endregion --------------
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
 	#region ------ recieve signals ------------
 	SignalBus.brewing_started.connect(coffee_brewing)
 	SignalBus.brewing_ended.connect(coffee_stopped_brewing)
 	SignalBus.customer_is_ordering.connect(display_customer_order)
 	SignalBus.coffee_ready_to_sell.connect(waiting_for_checkout)
+	SignalBus.start_day.connect(start_day) 
 	#endregion -------------------------------
-	day_timer = day_duration
-	spawn_timer = randf_range(spawn_interval_range.x, spawn_interval_range.y)
-	day_active = true
+	
+	if start_day_on_load:
+		start_day()
+	
 func _process(delta: float) -> void:
-	if not day_active:
+	if Engine.is_editor_hint() or not day_active:
 		return
+		
 	day_timer -= delta
 	if day_timer <= 0.0:
 		_end_day()
@@ -63,6 +71,12 @@ func _process(delta: float) -> void:
 		spawn_timer -= delta
 		if spawn_timer <= 0.0:
 			_spawn_customer()
+
+func start_day() -> void:
+	if day_active:
+		return # already running: don't reset the timer or spawn a second customer
+	day_active = true
+	
 func _spawn_customer() -> void:
 	var spawn_tile := get_spawn_point()
 	var customer := customer_scene.instantiate()
