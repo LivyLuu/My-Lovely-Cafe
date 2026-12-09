@@ -67,7 +67,7 @@ collision_mask = 524288
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6440425, -0.46240115, 5.2738123)
 shape = SubResource("BoxShape3D_o3gbp")
 
-[node name="LookAtModifier3D" type="LookAtModifier3D" parent="." unique_id=1452549982 node_paths=PackedStringArray("vision_area", "look_at_modifier", "rotate_node")]
+[node name="LookAtModifier3D" type="LookAtModifier3D" parent="." unique_id=1452549982 node_paths=PackedStringArray("vision_area", "look_at_modifier")]
 transform = Transform3D(1, 0, 0, 0, -1.1920929e-07, 0.9999999, 0, -0.9999999, -1.1920929e-07, 0, 0, 0)
 duration = 0.35
 use_angle_limitation = true
@@ -79,5 +79,3 @@ secondary_damp_threshold = 1.0
 script = ExtResource("2_n14y6")
 vision_area = NodePath("../DialogueDisplay/VisionArea")
 look_at_modifier = NodePath(".")
-rotate_on_root = true
-rotate_node = NodePath("../DialogueDisplay")
