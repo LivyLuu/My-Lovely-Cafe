@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="8_12hxu"]
 [ext_resource type="Script" uid="uid://boeqoblcemv5m" path="res://addons/candy_bones/candy_bone_collider.gd" id="10_1v7qx"]
 [ext_resource type="PackedScene" uid="uid://dr0kox54opcdr" path="res://! PREFABS/UI/in_level_menu.tscn" id="10_l3e56"]
+[ext_resource type="Script" uid="uid://h64hvh04fjjd" path="res://SCRIPTS/Managers/menu_toggle_button.gd" id="11_l3e56"]
 [ext_resource type="Material" uid="uid://de1v0uf27cv0e" path="res://ASSETS/M/M_skin.tres" id="13_1v7qx"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bocxy"]
@@ -100,6 +101,7 @@ tracker = &"left_hand"
 strafe = true
 
 [node name="FunctionPickup" parent="LeftHand" unique_id=927283283 instance=ExtResource("3_ay6f7")]
+toggle_menu_button = null
 
 [node name="MovementSprint" parent="LeftHand" unique_id=1819208029 instance=ExtResource("4_70ayc")]
 
@@ -167,6 +169,7 @@ metadata/_custom_type_script = "uid://boeqoblcemv5m"
 [node name="MENU" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="4" unique_id=608901803 instance=ExtResource("10_l3e56")]
 transform = Transform3D(0.36469874, -0.13471311, 0.14516293, 0.015418825, 0.32258528, 0.2606261, -0.19743901, -0.22364277, 0.28849044, -0.0043661, 0.100004196, -0.03644228)
 visible = false
+script = ExtResource("11_l3e56")
 
 [node name="AnimationTree" parent="LeftHand/LeftHand" index="1"]
 root_node = NodePath("../Hand_Nails_low_L")
@@ -187,6 +190,7 @@ turn_mode = 2
 step_turn_angle = 45.0
 
 [node name="FunctionPickup" parent="RightHand" unique_id=2126967562 instance=ExtResource("3_ay6f7")]
+toggle_menu_button = null
 
 [node name="MovementCrouch" parent="RightHand" unique_id=1572844532 instance=ExtResource("6_7vge4")]
 order = 1

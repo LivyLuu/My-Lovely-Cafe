@@ -70,6 +70,7 @@ class CopiedCollision extends RefCounted:
 ## Throw velocity averaging
 @export var velocity_samples: int = 5
 
+@export var toggle_menu_button : String = "primary_click"
 
 # Public fields
 var closest_object : Node3D = null
@@ -498,6 +499,9 @@ func _on_button_pressed(p_button) -> void:
 
 		if picked_up_object.has_method("controller_action"):
 			picked_up_object.controller_action(_controller)
+		
+	if p_button == toggle_menu_button:
+		print ("menu button toggle pressed !!")
 
 
 func _on_button_released(p_button) -> void:

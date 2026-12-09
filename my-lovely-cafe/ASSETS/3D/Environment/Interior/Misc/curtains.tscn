@@ -2,21 +2,25 @@
 
 [ext_resource type="PackedScene" uid="uid://nre4cdmhjbwh" path="res://ASSETS/3D/Environment/Interior/Misc/Curtains.glb" id="1_peyti"]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rfn7t"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_peyti"]
 animation = &"Idle"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1icdf"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rfn7t"]
 advance_mode = 2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_peyti"]
+switch_mode = 2
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_f4fvn"]
-states/Idle/node = SubResource("AnimationNodeAnimation_rfn7t")
-states/Idle/position = Vector2(365.2, 88)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_1icdf")]
+states/Idle/node = SubResource("AnimationNodeAnimation_peyti")
+states/Idle/position = Vector2(344.4, 105.6)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_rfn7t"), "Idle", "End", SubResource("AnimationNodeStateMachineTransition_peyti")]
+graph_offset = Vector2(190, 7)
 
 [node name="Curtains2" unique_id=870592930 instance=ExtResource("1_peyti")]
 
-[node name="Curtains" parent="." index="0" unique_id=1434176789]
-blend_shapes/1 = 0.66669405
+[node name="Curtains" parent="." index="0" unique_id=951971926]
+blend_shapes/1 = 0.5464855
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=1570444170]
 tree_root = SubResource("AnimationNodeStateMachine_f4fvn")

@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 @export_file("*.tscn") var new_game_scene: String = "res://! SCENES/! Game/!Start.tscn"
+@export_file("*.tscn") var main_menu_scene: String = "res://! SCENES/! Game/main_menu.tscn"
 
 func _ready() -> void:
 	$"Level Select".hide()
@@ -29,3 +30,7 @@ func _on_btn_back_to_main_menu_pressed() -> void:
 
 func _on_btn_restart_level_pressed() -> void:
 	get_tree().reload_current_scene()
+
+
+func _on_btn_quit_pressed() -> void:
+	get_tree().change_scene_to_file(main_menu_scene)

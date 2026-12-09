@@ -1,11 +1,10 @@
 extends Node3D
 
+# collect needed scene for ui and apply it depending
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+	# recieve button toggle
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _show_menu() -> void:
+	# show menu !
+	$".".show()
 	pass
