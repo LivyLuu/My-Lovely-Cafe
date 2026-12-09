@@ -89,10 +89,13 @@ func _show_current_beat() -> void:
 		_type_line(event.events[_line_index])
 	elif event is BEAT:
 		_play_beat(event)
+	elif event is EventTrigger:
+		_play_trigger(event) # not awaited: a delayed trigger waits on its own...
+		_next_event() # ...while the dialogue carries straight on
 	elif event is OptionsEvent:
 		pass
 	else:
-		# Not playable yet (e.g. an EventTrigger): skip it rather than getting stuck here.
+		# Not playable yet: skip it rather than getting stuck here.
 		push_warning("%s: skipping %s (DialogueSequence doesn't play this kind of event yet)"
 				% [name, event.get_script().get_global_name() if event.get_script() else "an event"])
 		_next_event()
@@ -111,6 +114,15 @@ func _play_beat(beat: BEAT) -> void:
 	if replay_entrance_after_beat:
 		_play_entrance()
 	_next_event()
+
+
+# An EventTrigger: fire it now, or after delay_time if Delayed Trigger is on.
+func _play_trigger(trigger: EventTrigger) -> void:
+	if trigger.delayed_trigger:
+		await get_tree().create_timer(maxf(trigger.delay_time, 0.0)).timeout
+		if not is_inside_tree():
+			return # the scene changed while we were waiting
+	trigger.play(self)
 
 
 # Move on to the first line of the next event.

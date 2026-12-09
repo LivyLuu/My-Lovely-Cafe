@@ -44,8 +44,9 @@ metadata/_custom_type_script = "uid://ceuedwpotbi47"
 [sub_resource type="Resource" id="Resource_8xhed"]
 script = ExtResource("6_o2bab")
 trigger_object_name = "Daytime"
-event_type = 3
 triggered_event_type = null
+nodes_to_reveal = null
+nodes_to_hide = null
 events = Array[String]([""])
 metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 
@@ -68,7 +69,8 @@ metadata/_custom_type_script = "uid://ceuedwpotbi47"
 
 [sub_resource type="Resource" id="Resource_ajckq"]
 script = ExtResource("6_o2bab")
-triggered_event_type = null
+nodes_to_reveal = Array[NodePath]([NodePath("../UI/UI_arrow")])
+nodes_to_hide = null
 metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 
 [sub_resource type="Resource" id="Resource_iuylv"]
@@ -237,12 +239,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8998575, 1.0492336, -7.300
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0483084, 1.0529943, -9.368899)
 
 [node name="Bean_Grinder" parent="STATIONS" unique_id=1114308332 instance=ExtResource("25_w2klj")]
-transform = Transform3D(0.85775995, 0, -0.5140504, 0, 1, 0, 0.5140504, 0, 0.85775995, -6.7878604, 1.0372661, -9.708188)
+transform = Transform3D(0.85775995, 0, -0.5140504, 0, 1, 0, 0.5140504, 0, 0.85775995, -6.7878604, 1.0372661, -9.890647)
 
 [node name="PROPS" type="Node" parent="." unique_id=390270501]
 
 [node name="GlassCup" parent="PROPS" unique_id=1911124857 instance=ExtResource("24_ucpmq")]
-transform = Transform3D(0.9999854, -0.004819765, 0.0024411702, -0.0047877426, -0.9999046, -0.012956255, 0.0025033923, 0.012944377, -0.9999131, -7.9905653, 1.1996955, -8.848898)
+transform = Transform3D(0.9999854, -0.0048197648, 0.0024411702, 0.0047877417, 0.9999046, 0.012956168, -0.0025033916, -0.012944288, 0.99991304, -6.879753, 1.0414723, -9.583355)
 
 [node name="GlassCup2" parent="PROPS" unique_id=1249351289 instance=ExtResource("24_ucpmq")]
 transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -7.9905653, 1.1996955, -8.707147)
