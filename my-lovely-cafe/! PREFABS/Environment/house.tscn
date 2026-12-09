@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bn56reoabl3gf"]
 
 [ext_resource type="PackedScene" uid="uid://d3gve6c7wpcyo" path="res://ASSETS/3D/Environment/cafe_f1_glb.tscn" id="2_3436j"]
-[ext_resource type="PackedScene" uid="uid://bl4y2vyn8p3nb" path="res://! PREFABS/Environment/invisible_floor.tscn" id="2_xgmc0"]
 [ext_resource type="PackedScene" uid="uid://c64k870db04ym" path="res://ASSETS/3D/Environment/Interior/Misc/curtains.tscn" id="3_3436j"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xgmc0"]
@@ -12,6 +11,9 @@ size = Vector3(0.61276245, 0.22790527, 0.060058594)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3436j"]
 size = Vector3(0.1540184, 0.22790527, 0.060058594)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5extc"]
+size = Vector3(156.42798, 0.30488586, 137.60156)
 
 [node name="CAFE" type="Node3D" unique_id=770336884]
 
@@ -34,7 +36,9 @@ shape = SubResource("BoxShape3D_061x7")
 transform = Transform3D(-19.725, 0, -1.7244145e-06, 0, 19.725, 0, 1.7244145e-06, 0, -19.725, -8.189473, 2.0489316, -1.3556514)
 shape = SubResource("BoxShape3D_3436j")
 
-[node name="InvisibleFloor" parent="COLLIDERS" unique_id=802506138 instance=ExtResource("2_xgmc0")]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="COLLIDERS" unique_id=1808243966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14635468, 0)
+shape = SubResource("BoxShape3D_5extc")
 
 [node name="FURNITURE" type="Node" parent="." unique_id=235941663]
 

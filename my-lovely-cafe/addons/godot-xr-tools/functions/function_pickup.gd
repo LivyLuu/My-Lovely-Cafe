@@ -70,7 +70,7 @@ class CopiedCollision extends RefCounted:
 ## Throw velocity averaging
 @export var velocity_samples: int = 5
 
-@export var toggle_menu_button : String = "primary_click"
+@export var toggle_menu_button : String = "by_button"
 
 # Public fields
 var closest_object : Node3D = null

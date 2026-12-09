@@ -1,5 +1,5 @@
+@tool
 extends CanvasLayer
-
 @export_file("*.tscn") var new_game_scene: String = "res://! SCENES/! Game/!Start.tscn"
 @export_file("*.tscn") var main_menu_scene: String = "res://! SCENES/! Game/main_menu.tscn"
 

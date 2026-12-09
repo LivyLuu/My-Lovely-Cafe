@@ -141,11 +141,17 @@ transform = Transform3D(0.115786605, 0, -0.9932741, 0, 1, 0, 0.9932741, 0, 0.115
 [node name="XRCamera3D" parent="XROrigin3D" index="0" unique_id=701675855]
 current = true
 
+[node name="FunctionPickup" parent="XROrigin3D/LeftHand" parent_id_path=PackedInt32Array(1179157175, 926970644) index="1" unique_id=927283283]
+toggle_menu_button = "primary_click"
+
 [node name="AnimationTree" parent="XROrigin3D/LeftHand/LeftHand" parent_id_path=PackedInt32Array(1179157175, 130582469) index="1"]
 tree_root = SubResource("AnimationNodeBlendTree_ajckq")
 
 [node name="Laser" parent="XROrigin3D/LeftHand/FunctionPointer" parent_id_path=PackedInt32Array(1179157175, 624210100) index="1" unique_id=57717007]
 mesh = SubResource("BoxMesh_iuylv")
+
+[node name="FunctionPickup" parent="XROrigin3D/RightHand" parent_id_path=PackedInt32Array(1179157175, 518469543) index="1" unique_id=2126967562]
+toggle_menu_button = "primary_click"
 
 [node name="AnimationTree" parent="XROrigin3D/RightHand/RightHand" parent_id_path=PackedInt32Array(1179157175, 1636239549) index="1"]
 tree_root = SubResource("AnimationNodeBlendTree_4oqna")

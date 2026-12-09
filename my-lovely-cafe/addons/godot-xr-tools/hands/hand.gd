@@ -26,6 +26,10 @@ signal hand_scale_changed(scale)
 ## Default hand pose
 @export var default_pose : XRToolsHandPoseSettings: set = set_default_pose
 
+@export var Y_action : String = "Y"
+
+@export var X_action : String = "X"
+
 ## Name of the Grip action in the OpenXR Action Map.
 @export var grip_action : String = "grip"
 
