@@ -145,6 +145,13 @@ fur_look = ExtResource("4_urw0h")
 transform = Transform3D(1, 0, 0, 0, -1.1920929e-07, 0.9999999, 0, -0.9999999, -1.1920929e-07, 0, 0, 0)
 bone_name = "Head"
 bone = 3
+duration = 0.35
+use_angle_limitation = true
+symmetry_limitation = true
+primary_limit_angle = 3.1415927
+primary_damp_threshold = 1.0
+secondary_limit_angle = 3.1415927
+secondary_damp_threshold = 1.0
 
 [node name="SpringBoneSimulator3D" type="SpringBoneSimulator3D" parent="Armature/Skeleton3D" index="2" unique_id=1321995801]
 setting_count = 11

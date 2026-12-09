@@ -125,6 +125,12 @@ script = ExtResource("1_gwwsu")
 [node name="XROrigin3D" parent="." unique_id=1179157175 instance=ExtResource("3_r8ipk")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.2292347, 0, -6.6518846)
 
+[node name="XRCamera3D" parent="XROrigin3D" index="0" unique_id=701675855]
+current = true
+
+[node name="PointCollide" parent="XROrigin3D/LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="3" unique_id=88751055]
+size = Vector3(0.2, 0.2, 0.2)
+
 [node name="AnimationTree" parent="XROrigin3D/LeftHand/LeftHand" parent_id_path=PackedInt32Array(1179157175, 130582469) index="1"]
 tree_root = SubResource("AnimationNodeBlendTree_5qg2y")
 
@@ -210,16 +216,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8998575, 1.0492336, -7.300
 [node name="PROPS" type="Node" parent="." unique_id=390270501]
 
 [node name="GlassCup" parent="PROPS" unique_id=1911124857 instance=ExtResource("6_n71f8")]
-transform = Transform3D(0.9999854, -0.004819765, 0.0024411702, -0.0047877426, -0.9999046, -0.012956255, 0.0025033923, 0.012944377, -0.9999131, -7.9905653, 1.1751981, -8.848898)
+transform = Transform3D(0.9999854, -0.004819765, 0.0024411702, -0.0047877426, -0.9999046, -0.012956255, 0.0025033923, 0.012944377, -0.9999131, -7.9905653, 1.1996955, -8.848898)
 
 [node name="GlassCup2" parent="PROPS" unique_id=1249351289 instance=ExtResource("6_n71f8")]
-transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -7.9905653, 1.1751981, -8.707147)
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -7.9905653, 1.1996955, -8.707147)
 
 [node name="GlassCup3" parent="PROPS" unique_id=1798922772 instance=ExtResource("6_n71f8")]
-transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -8.122908, 1.1751981, -8.707147)
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -8.122908, 1.1996955, -8.707147)
 
 [node name="GlassCup4" parent="PROPS" unique_id=1608591009 instance=ExtResource("6_n71f8")]
-transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -8.122908, 1.1751981, -8.850415)
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -8.122908, 1.1996955, -8.850415)
 
 [node name="Bean_Grinder" parent="PROPS" unique_id=1114308332 instance=ExtResource("22_upc1c")]
 transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, -6.0679536, 1.0372661, -9.284043)
@@ -250,10 +256,8 @@ transform = Transform3D(0.69049114, 0, 0.72334087, 0, 1, 0, -0.72334087, 0, 0.69
 
 [node name="Grandpa [CAT]" parent="CATS" unique_id=81972877 instance=ExtResource("32_rmk41")]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, -7.9570937, 1.0519124, -5.065441)
-animation_to_play = ""
-animation_to_play = ""
 
-[node name="KittyCar" parent="." unique_id=2006683771 instance=ExtResource("32_v04rj")]
+[node name="KittyCar" parent="." unique_id=2118714891 instance=ExtResource("32_v04rj")]
 transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, -5.732528, 1.0370477, -7.777894)
 
 [editable path="XROrigin3D"]
