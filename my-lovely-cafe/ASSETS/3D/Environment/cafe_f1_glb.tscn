@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d3gve6c7wpcyo"]
+
+[ext_resource type="PackedScene" uid="uid://ddtk3i1x51k3o" path="res://ASSETS/3D/Environment/CAFE_F1.glb" id="1_npkru"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fe0j0"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kqme2"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_jtv32"]
+states/Idle/node = SubResource("AnimationNodeAnimation_fe0j0")
+states/Idle/position = Vector2(405.2, 104)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_kqme2")]
+graph_offset = Vector2(-8, -5)
+
+[node name="CAFE_F1" unique_id=2038452032 instance=ExtResource("1_npkru")]
+
+[node name="Curtains" parent="." index="8" unique_id=1018134067]
+blend_shapes/1 = 0.719697
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="17" unique_id=963059305]
+tree_root = SubResource("AnimationNodeStateMachine_jtv32")
+anim_player = NodePath("../AnimationPlayer")

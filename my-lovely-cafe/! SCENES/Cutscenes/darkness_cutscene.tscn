@@ -170,10 +170,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.857302)
 [node name="IntroDialogue" parent="." unique_id=749628244 node_paths=PackedStringArray("left_controller", "right_controller") instance=ExtResource("7_un7pq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4205906, -2.5730534)
 events = Array[ExtResource("8_haawm")]([SubResource("Resource_xculm"), SubResource("Resource_wjwnr"), SubResource("Resource_t32gl"), SubResource("Resource_yfmf0"), SubResource("Resource_yo067"), SubResource("Resource_8xhed")])
-left_controller = NodePath("../Player/XROrigin3D/LeftHand")
-right_controller = NodePath("../Player/XROrigin3D/RightHand")
 scene_change_after_dialogue = true
 next_scene = ExtResource("11_sctjv")
+left_controller = NodePath("../Player/XROrigin3D/LeftHand")
+right_controller = NodePath("../Player/XROrigin3D/RightHand")
 
 [node name="HouseSpawnTrigger" type="Node" parent="." unique_id=1242477967]
 script = ExtResource("12_1svsa")
@@ -183,8 +183,6 @@ one_shot = true
 
 [node name="Grandpa [CAT]" parent="." unique_id=81972877 instance=ExtResource("13_fk1l1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.9571619)
-animation_to_play = "idle"
-animation_to_play = "idle"
 
 [connection signal="timeout" from="HouseSpawnTrigger/Timer" to="HouseSpawnTrigger" method="_on_timer_timeout"]
 
