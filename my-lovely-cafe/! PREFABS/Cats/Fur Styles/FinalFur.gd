@@ -416,8 +416,6 @@ func _rebuild() -> void:
 		# not move with them).
 		material.set_shader_parameter("layered_mesh", 1.0)
 		material.set_shader_parameter("smooth_amount", 0.0)
-		var skin_key := "%d|%s|%d|%.5f|%.3f|%.3f|%d|%s" % [mesh.get_instance_id(), str(surfaces), verts.size(),
-				length_local, smooth_amount, float(s.fluff_amount), indices.size(), str(all_skinned)]
 		var base_normals := PackedVector3Array()
 		base_normals.resize(normals.size())
 		for i in normals.size():
@@ -425,6 +423,10 @@ func _rebuild() -> void:
 			base_normals[i] = normals[i].lerp(smoothed, smooth_amount).normalized() if smooth_amount > 0.0 else normals[i]
 		var morphs := _blend_shape_data(shapes, surface_shapes, base_normals)
 		var skin_sets := bone_sets if all_skinned else []
+		# The shared mesh is cached by everything that goes INTO it (see _weld for why not by mesh resource).
+		var morph_mode: int = (mesh as ArrayMesh).blend_shape_mode if mesh is ArrayMesh else 0
+		var skin_key := "%d|%d|%d|%d|%d|%d|%d|%d|%d" % [hash(verts), hash(base_normals), hash(rest_verts), hash(uvs),
+				hash(indices), hash(welded[1]), hash(skin_sets), hash(morphs), morph_mode]
 		var near_mesh := _layered_mesh(skin_key, layer_count, verts, base_normals, rest_verts, uvs, indices,
 				welded[1], skin_sets, morphs)
 		_setup_skinned_node(NEAR_NODE, near_mesh, material, 0.0, near_end, reach, all_skinned)
@@ -672,7 +674,10 @@ static var _smooth_cache := {}
 # region carry the blend back down to normal length.
 func _weld(verts: PackedVector3Array, normals: PackedVector3Array, region_len: PackedFloat32Array,
 		body_size: float, surfaces: Array) -> Array:
-	var cache_key := "%d:%s:%d" % [mesh.get_instance_id(), str(surfaces), verts.size()]
+	# Cached by the geometry itself, NOT by which mesh resource it is: re-importing a model keeps the same
+	# resource (and often the same vertex count) while its shape changes, and reusing the old model's
+	# normals sends the fur off in all directions.
+	var cache_key := "%d:%d:%d:%d" % [hash(verts), hash(normals), hash(region_len), verts.size()]
 	if _smooth_cache.size() > 8:
 		_smooth_cache.clear()
 	if _smooth_cache.has(cache_key):

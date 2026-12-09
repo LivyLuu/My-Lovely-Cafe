@@ -169,7 +169,6 @@ transform = Transform3D(0.005, 0, 2.3283064e-10, 0, 0.005, 0, -2.3283064e-10, 0,
 screen_size = Vector2(640, 360)
 scene = ExtResource("8_joe64")
 viewport_size = Vector2(640, 360)
-transparent = 1
 scene_properties_keys = PackedStringArray("ui_manager.gd")
 
 [node name="OrderBubble" type="Sprite3D" parent="UI" unique_id=1222743781]
@@ -254,8 +253,8 @@ transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50
 animation_to_play = ""
 animation_to_play = ""
 
-[node name="KittyCar" parent="." unique_id=1709521347 instance=ExtResource("32_v04rj")]
-transform = Transform3D(0.08499999, 0, -0.14722432, 0, 0.17, 0, 0.14722432, 0, 0.08499999, -5.9313583, 1.0519123, -8.217958)
+[node name="KittyCar" parent="." unique_id=2006683771 instance=ExtResource("32_v04rj")]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, -5.732528, 1.0370477, -7.777894)
 
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/LeftHand/LeftHand"]
