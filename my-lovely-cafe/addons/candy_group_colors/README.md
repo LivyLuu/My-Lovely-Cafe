@@ -28,24 +28,29 @@ Save the script and the Inspector updates. Groups without a color comment look n
 
 ## #region colors
 
-The same comment works on `#region` lines in the script editor:
+The same comment colors `#region` blocks in the script editor. Put it on the `#endregion` line
+(or on the `#region` line; if both have one, the `#endregion` one wins):
 
 ```gdscript
-#region Lighting # color: #cead31
+#region Lighting
 @export var glow := 1.0
-#endregion
+#endregion # color: #cead31
 
 #region Weather # colour = sky blue
 var rain := false
 #endregion
 ```
 
-The `#region` and `#endregion` lines get the color and every line inside gets a faded copy. Regions can sit inside
-each other, each with its own color. Only the line backgrounds change, so Godot's normal code colors stay as they are.
-How strong the colors are is set at the top of `region_colorizer.gd` (`HEADER_ALPHA`, `CONTENT_ALPHA`).
+- The `#region` and `#endregion` lines get the color as their **text** and background; every line inside gets a
+  faded background. Code inside keeps Godot's normal syntax colors.
+- Regions can sit inside each other, each with its own color.
+- Lines Godot marks itself (errors, warnings) keep Godot's mark.
+- Strength is set at the top of `region_colorizer.gd`: `HEADER_ALPHA`, `CONTENT_ALPHA`, `TEXT_LIGHTEN`.
 
-Godot clears line backgrounds whenever it re-checks a script for errors (when you open it and after you pause
-typing), so the plugin checks one colored line each frame and paints them again when that happens.
+How it works: Godot has no per-line text color, so the plugin puts a thin highlighter in front of Godot's own
+GDScript highlighter that recolors only the colored region lines and passes every other line through unchanged.
+Godot also clears line backgrounds whenever it re-checks a script for errors, so the plugin checks one colored
+line each frame and paints again when that happens. Turning the plugin off puts Godot's highlighter back.
 
 ## Install
 
