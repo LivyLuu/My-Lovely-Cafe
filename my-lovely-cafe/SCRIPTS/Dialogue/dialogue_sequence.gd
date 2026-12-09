@@ -6,6 +6,7 @@ class_name DialogueSequence
 @export_group("Dialogue") # color: #816da7
 @export var follow_user: bool = false
 @export var events: Array[DialogueEvent] = []
+@export var replay_entrance_after_beat: bool = false
 # Found by name, so they work in both dialogue boxes (the labels sit at
 # DialogueDisplay/... in the old box and Root/Skeleton3D/Bone/DialogueDisplay/... in the new one)
 @onready var speaker_label := find_child("SpeakerName", true, false) as Label3D
@@ -15,7 +16,6 @@ class_name DialogueSequence
 @export_group("⚙️ Settings") # color: #424242
 @export var characters_per_second: float = 30.0
 ## After a BEAT, play the Dialogue Entrance animation again as the box comes back.
-@export var replay_entrance_after_beat := true
 @export var scene_change_after_dialogue: bool = false:
 	set(value):
 		scene_change_after_dialogue = value

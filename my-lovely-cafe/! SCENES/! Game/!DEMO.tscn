@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://wtpox7m5vu2b" path="res://addons/godot-xr-tools/effects/fade.tscn" id="5_h1ucd"]
 [ext_resource type="PackedScene" uid="uid://dhmc7wmref8bc" path="res://! PREFABS/World_music.tscn" id="6_ajckq"]
 [ext_resource type="Script" uid="uid://b4r7y3fbwdojp" path="res://SCRIPTS/Dialogue/event_trigger.gd" id="6_o2bab"]
+[ext_resource type="Script" uid="uid://bn602egthuyr5" path="res://SCRIPTS/Dialogue/event_beat.gd" id="7_046o8"]
 [ext_resource type="Script" uid="uid://23m2nc6ysn27" path="res://SCRIPTS/Managers/level_manager.gd" id="7_iuylv"]
 [ext_resource type="Script" uid="uid://d2uuto752ydm6" path="res://SCRIPTS/resources/menu_items.gd" id="8_y2q7l"]
 [ext_resource type="Resource" uid="uid://bsutt8u2sh6xq" path="res://RESOURCES/coffee.tres" id="9_2yvj0"]
@@ -50,6 +51,27 @@ metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 script = ExtResource("20_d16h2")
 character_id = &"Grandfather Cat"
 events = Array[String](["...", "Man you aged like milk"])
+metadata/_custom_type_script = "uid://ceuedwpotbi47"
+
+[sub_resource type="Resource" id="Resource_o2bab"]
+script = ExtResource("7_046o8")
+replay_entrance_after_beat = null
+metadata/_custom_type_script = "uid://bn602egthuyr5"
+
+[sub_resource type="Resource" id="Resource_h1ucd"]
+script = ExtResource("20_d16h2")
+character_id = &"Grandfather Cat"
+events = Array[String](["well anyways lets get started shall we ?", "see that customer over there?", "well he wants a coffee"])
+metadata/_custom_type_script = "uid://ceuedwpotbi47"
+
+[sub_resource type="Resource" id="Resource_ajckq"]
+script = ExtResource("6_o2bab")
+metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
+
+[sub_resource type="Resource" id="Resource_iuylv"]
+script = ExtResource("20_d16h2")
+character_id = &"Grandfather Cat"
+events = Array[String](["why don't you go over there and fetch him one"])
 metadata/_custom_type_script = "uid://ceuedwpotbi47"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8shl1"]
@@ -120,6 +142,8 @@ nodes/Trigger/node = SubResource("AnimationNodeBlend2_1rbtn")
 nodes/Trigger/position = Vector2(-360, 40)
 node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_046o8"]
+
 [node name="!Start" type="Node3D" unique_id=1824626723]
 script = ExtResource("1_8shl1")
 
@@ -129,7 +153,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.771964, 0, -6.530297)
 [node name="DIALOGUE" parent="." unique_id=357526010 node_paths=PackedStringArray("left_controller", "right_controller") instance=ExtResource("3_046o8")]
 transform = Transform3D(0.14731058, 0, -0.48303682, 0, 0.505, 0, 0.48303682, 0, 0.14731058, -5.854694, 1.7830743, -8.00123)
 dialogue_entrance = &"fade_in_bottom"
-events = Array[ExtResource("19_i0oun")]([SubResource("Resource_wjwnr"), SubResource("Resource_8xhed"), SubResource("Resource_yq4uu")])
+events = Array[ExtResource("19_i0oun")]([SubResource("Resource_wjwnr"), SubResource("Resource_8xhed"), SubResource("Resource_yq4uu"), SubResource("Resource_o2bab"), SubResource("Resource_h1ucd"), SubResource("Resource_ajckq"), SubResource("Resource_iuylv")])
+replay_entrance_after_beat = true
 scene_change_after_dialogue = true
 next_scene = ExtResource("1_j8ey5")
 left_controller = NodePath("../XROrigin3D/LeftHand")
@@ -252,6 +277,10 @@ transform = Transform3D(0.33262214, 0, -0.94306016, 0, 1, 0, 0.94306016, 0, 0.33
 
 [node name="Recipt Printer" parent="." unique_id=353612907 instance=ExtResource("32_ch8y4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.850575, 1.0467935, -7.6122036)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1176291146]
+transform = Transform3D(-6.5487398e-09, -0.14981772, 0.01158211, 0.15, -6.556708e-09, 0, 3.2315112e-10, 0.0073928367, 0.2347144, -6.32088, 1.2836623, -8.360887)
+mesh = SubResource("PlaneMesh_046o8")
 
 [editable path="💡"]
 [editable path="XROrigin3D"]
