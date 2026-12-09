@@ -2097,6 +2097,11 @@ _subresources={
 }
 },
 "materials": {
+"Curtain": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/M_curtains.tres",
+"use_external/path": "uid://ds85m1u7o812i"
+},
 "Light": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://ASSETS/M/M_light.tres",

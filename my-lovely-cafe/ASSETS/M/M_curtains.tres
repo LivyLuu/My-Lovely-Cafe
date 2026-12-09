@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ds85m1u7o812i"]
+
+[ext_resource type="Shader" uid="uid://cyi5fjyw25ngo" path="res://ASSETS/Shaders/iridescent_glass.gdshader" id="1_xn2ic"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_xn2ic")
+shader_parameter/base_color = Color(0.9, 0.95, 1, 0.67058825)
+shader_parameter/roughness = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/iridescence_strength = 0.31200001482
+shader_parameter/fresnel_power = 1.9800000703

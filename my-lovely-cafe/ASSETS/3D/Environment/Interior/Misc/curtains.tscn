@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c64k870db04ym"]
+
+[ext_resource type="PackedScene" uid="uid://nre4cdmhjbwh" path="res://ASSETS/3D/Environment/Interior/Misc/Curtains.glb" id="1_peyti"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rfn7t"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1icdf"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_f4fvn"]
+states/Idle/node = SubResource("AnimationNodeAnimation_rfn7t")
+states/Idle/position = Vector2(365.2, 88)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_1icdf")]
+
+[node name="Curtains2" unique_id=870592930 instance=ExtResource("1_peyti")]
+
+[node name="Curtains" parent="." index="0" unique_id=1434176789]
+blend_shapes/1 = 0.66669405
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=1570444170]
+tree_root = SubResource("AnimationNodeStateMachine_f4fvn")
+anim_player = NodePath("../AnimationPlayer")

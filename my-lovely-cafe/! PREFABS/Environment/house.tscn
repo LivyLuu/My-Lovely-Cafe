@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bn56reoabl3gf"]
 
-[ext_resource type="PackedScene" uid="uid://ddtk3i1x51k3o" path="res://ASSETS/3D/Environment/CAFE_F1.glb" id="1_hgif5"]
+[ext_resource type="PackedScene" uid="uid://d3gve6c7wpcyo" path="res://ASSETS/3D/Environment/cafe_f1_glb.tscn" id="2_3436j"]
 [ext_resource type="PackedScene" uid="uid://bl4y2vyn8p3nb" path="res://! PREFABS/Environment/invisible_floor.tscn" id="2_xgmc0"]
+[ext_resource type="PackedScene" uid="uid://c64k870db04ym" path="res://ASSETS/3D/Environment/Interior/Misc/curtains.tscn" id="3_3436j"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xgmc0"]
 size = Vector3(0.61276245, 0.22790527, 0.060058594)
@@ -14,7 +15,7 @@ size = Vector3(0.1540184, 0.22790527, 0.060058594)
 
 [node name="CAFE" type="Node3D" unique_id=770336884]
 
-[node name="CAFE_F1" parent="." unique_id=2000550782 instance=ExtResource("1_hgif5")]
+[node name="CAFE_F1" parent="." unique_id=2000550782 instance=ExtResource("2_3436j")]
 
 [node name="COLLIDERS" type="RigidBody3D" parent="." unique_id=538177755]
 mass = 1.925
@@ -34,3 +35,11 @@ transform = Transform3D(-19.725, 0, -1.7244145e-06, 0, 19.725, 0, 1.7244145e-06,
 shape = SubResource("BoxShape3D_3436j")
 
 [node name="InvisibleFloor" parent="COLLIDERS" unique_id=802506138 instance=ExtResource("2_xgmc0")]
+
+[node name="FURNITURE" type="Node" parent="." unique_id=235941663]
+
+[node name="Curtains2" parent="FURNITURE" unique_id=870592930 instance=ExtResource("3_3436j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.265055, 0, -4.241091)
+
+[node name="Curtains3" parent="FURNITURE" unique_id=714979308 instance=ExtResource("3_3436j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.265055, 0, -8.173019)
