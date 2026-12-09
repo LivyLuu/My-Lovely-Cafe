@@ -87,6 +87,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
 
 [node name="VRCommonShaderCache" parent="XRCamera3D" unique_id=2135247008 instance=ExtResource("1_1v7qx")]
 
+[node name="Marker3D" type="Marker3D" parent="XRCamera3D" unique_id=1423433265 groups=["player_face"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.56784487, 0)
+
 [node name="PlayerBody" parent="." unique_id=1733916048 instance=ExtResource("3_playerbody")]
 
 [node name="LeftHand" type="XRController3D" parent="." unique_id=926970644]
@@ -146,7 +149,6 @@ visible = false
 transform = Transform3D(0.96752554, 0.25232592, -0.015030168, -0.015030145, 0.116784245, 0.9930434, 0.25232583, -0.96056914, 0.11678413, -0.0066580204, 0.042791266, -0.16986834)
 script = ExtResource("10_1v7qx")
 radius = 0.017
-size = null
 position_offset = Vector3(0, -0.01, 0)
 skeleton = NodePath("..")
 bone_name = "Index_Tip_L"

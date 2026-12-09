@@ -128,9 +128,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.2
 [node name="XRCamera3D" parent="XROrigin3D" index="0" unique_id=701675855]
 current = true
 
-[node name="PointCollide" parent="XROrigin3D/LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="3" unique_id=88751055]
-size = Vector3(0.2, 0.2, 0.2)
-
 [node name="AnimationTree" parent="XROrigin3D/LeftHand/LeftHand" parent_id_path=PackedInt32Array(1179157175, 130582469) index="1"]
 tree_root = SubResource("AnimationNodeBlendTree_5qg2y")
 

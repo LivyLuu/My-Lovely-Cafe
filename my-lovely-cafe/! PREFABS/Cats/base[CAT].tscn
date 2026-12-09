@@ -148,12 +148,27 @@ bone = 3
 duration = 0.35
 use_angle_limitation = true
 symmetry_limitation = true
-primary_limit_angle = 3.1415927
+primary_limit_angle = 2.6179938
 primary_damp_threshold = 1.0
-secondary_limit_angle = 3.1415927
+secondary_limit_angle = 0.87266463
 secondary_damp_threshold = 1.0
 
-[node name="SpringBoneSimulator3D" type="SpringBoneSimulator3D" parent="Armature/Skeleton3D" index="2" unique_id=1321995801]
+[node name="LookAtModifier3D2" type="LookAtModifier3D" parent="Armature/Skeleton3D" index="2" unique_id=698426825 node_paths=PackedStringArray("vision_area", "look_at_modifier")]
+transform = Transform3D(1, 0, 0, 0, -1.1920929e-07, 0.9999999, 0, -0.9999999, -1.1920929e-07, 0, 0, 0)
+bone_name = "Eyes_Root"
+bone = 4
+duration = 0.35
+use_angle_limitation = true
+symmetry_limitation = true
+primary_limit_angle = 0.17453292
+primary_damp_threshold = 1.0
+secondary_limit_angle = 0.17453292
+secondary_damp_threshold = 1.0
+script = ExtResource("2_tu3q0")
+vision_area = NodePath("../../VisionArea")
+look_at_modifier = NodePath(".")
+
+[node name="SpringBoneSimulator3D" type="SpringBoneSimulator3D" parent="Armature/Skeleton3D" index="3" unique_id=1321995801]
 setting_count = 11
 settings/0/root_bone_name = "LowerEar.L"
 settings/0/root_bone = 7

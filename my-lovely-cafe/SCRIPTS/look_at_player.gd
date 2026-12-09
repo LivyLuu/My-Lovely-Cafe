@@ -15,7 +15,7 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player_body"):
-		look_at_modifier_3d.target_node = get_viewport().get_camera_3d().get_path()
+		look_at_modifier_3d.target_node = get_tree().get_first_node_in_group("player_face").get_path()
 
 func _on_body_exited(body: Node3D) -> void:
 	if body.is_in_group("player_body"):
