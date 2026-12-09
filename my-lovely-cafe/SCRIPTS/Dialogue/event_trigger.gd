@@ -8,8 +8,8 @@ class_name EventTrigger
 		notify_property_list_changed()
 
 @export var delay_time: float = 2.0
-
 @export var trigger_object_name: String
+@export_enum("reveal", "hide", "destroy") var event_type : int
 
 #THING THAT SHOWS THE SETTING ON TOGGLE TRUE
 func _validate_property(property: Dictionary) -> void:

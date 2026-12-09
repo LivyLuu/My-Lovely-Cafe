@@ -53,6 +53,7 @@ graph_offset = Vector2(138, -54)
 
 [node name="DIALOGUE" unique_id=357526010 instance=ExtResource("1_qxs77")]
 script = ExtResource("2_uphdq")
+dialogue_entrance = ""
 
 [node name="Root" parent="." index="0" unique_id=1284395170]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.51880705, 0)

@@ -37,3 +37,5 @@ script = ExtResource("1_5ss50")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=62007654]
 mesh = SubResource("PlaneMesh_my1w6")
 surface_material_override/0 = SubResource("ShaderMaterial_pc8sh")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=613033570]
