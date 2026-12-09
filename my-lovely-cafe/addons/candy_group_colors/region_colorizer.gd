@@ -54,11 +54,30 @@ func _ready() -> void:
 	_on_script_changed(null)
 
 
-# Godot re-checks a script for errors shortly after it opens and after you stop typing, and that
-# clears every line background (and it can swap the highlighter back). One cheap look per frame
-# tells us when to put ours back.
+# When this file is updated while the editor runs, Godot swaps the new code into the running node
+# (hot reload): _ready() doesn't run again, and variables the older copy didn't have can come back
+# empty (null) instead of {}. This puts them back so nothing errors.
+func _ensure_state() -> void:
+	if typeof(_hooked) != TYPE_DICTIONARY: _hooked = {}
+	if typeof(_painted) != TYPE_DICTIONARY: _painted = {}
+	if typeof(_pending) != TYPE_DICTIONARY: _pending = {}
+	if typeof(_sample) != TYPE_DICTIONARY: _sample = {}
+	if typeof(_wrappers) != TYPE_DICTIONARY: _wrappers = {}
+
+
+# Once per frame, cheaply:
+#  - hook up the script on screen if this copy of the code hasn't yet (covers hot reloads too)
+#  - put our highlighter back if Godot swapped it out
+#  - repaint if Godot cleared the line backgrounds (it does when it re-checks a script for errors,
+#    shortly after it opens and after you stop typing)
 func _process(_delta: float) -> void:
-	if not is_instance_valid(_current):
+	_ensure_state()
+	var editor := EditorInterface.get_script_editor().get_current_editor()
+	var on_screen := editor.get_base_editor() as CodeEdit if editor else null
+	if on_screen == null:
+		return
+	if on_screen != _current or not _hooked.has(on_screen.get_instance_id()):
+		_hook_current()
 		return
 	var id := _current.get_instance_id()
 	if _wrappers.has(id) and _current.syntax_highlighter != _wrappers[id]:
@@ -72,6 +91,7 @@ func _process(_delta: float) -> void:
 
 
 func _exit_tree() -> void:
+	_ensure_state()
 	# leave the editor exactly as it was: plain backgrounds, Godot's own highlighter back in place
 	for id in _painted:
 		var ce := instance_from_id(id) as CodeEdit
@@ -96,6 +116,7 @@ func _on_script_changed(_script: Script) -> void:
 
 
 func _hook_current() -> void:
+	_ensure_state()
 	var editor := EditorInterface.get_script_editor().get_current_editor()
 	var ce := editor.get_base_editor() as CodeEdit if editor else null
 	if ce == null:
@@ -120,6 +141,7 @@ func _wrap(ce: CodeEdit) -> void:
 
 
 func _on_text_changed(ce: CodeEdit) -> void:
+	_ensure_state()
 	# Lines may have moved, so Godot's own highlighter must recolor them (only visible lines are redone).
 	var w = _wrappers.get(ce.get_instance_id())
 	if w and ce.syntax_highlighter == w:
@@ -129,6 +151,7 @@ func _on_text_changed(ce: CodeEdit) -> void:
 
 # Typing fires text_changed on every key, so all changes in one frame become one repaint.
 func _queue_paint(ce: CodeEdit) -> void:
+	_ensure_state()
 	var id := ce.get_instance_id()
 	if _pending.has(id):
 		return
@@ -137,6 +160,7 @@ func _queue_paint(ce: CodeEdit) -> void:
 
 
 func _paint(ce: CodeEdit) -> void:
+	_ensure_state()
 	if not is_instance_valid(ce):
 		return
 	var id := ce.get_instance_id()

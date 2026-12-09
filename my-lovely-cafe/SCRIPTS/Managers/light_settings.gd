@@ -29,7 +29,16 @@ enum TimeOfDay { DAY, MIDDAY, NIGHT }
 signal time_of_day_changed(new_time: TimeOfDay)
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if not Engine.is_editor_hint():  # editor: only the dropdown touches the lights
+		_apply_time()
 	pass # Replace with function body.
+
+func _apply_time() -> void:
+	match time_of_day:
+		TimeOfDay.DAY: _daytime()
+		TimeOfDay.MIDDAY: _midday()
+		TimeOfDay.NIGHT: _nighttime()
+	time_of_day_changed.emit(time_of_day)
 
 func _daytime() -> void:
 	if tween:
