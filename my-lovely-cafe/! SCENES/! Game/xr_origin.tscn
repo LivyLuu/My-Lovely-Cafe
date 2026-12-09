@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="6_12hxu"]
 [ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="8_12hxu"]
 [ext_resource type="PackedScene" uid="uid://h0gvnykbmljl" path="res://! PREFABS/UI/main_menu.tscn" id="9_7yrv1"]
+[ext_resource type="Script" uid="uid://boeqoblcemv5m" path="res://addons/candy_bones/candy_bone_collider.gd" id="10_1v7qx"]
 [ext_resource type="Material" uid="uid://de1v0uf27cv0e" path="res://ASSETS/M/M_skin.tres" id="13_1v7qx"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1v7qx"]
@@ -141,6 +142,11 @@ color = Color(0.8, 0.8, 1, 0)
 transform = Transform3D(0.46785665, -0.18022251, 0.093434446, 0, 0.23473349, 0.45276943, -0.20300283, -0.4153553, 0.21533653, -0.0037887692, 0.11169207, -0.048179746)
 visible = false
 
+[node name="CandyBoneCollider" type="Node3D" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="3" unique_id=88751055]
+script = ExtResource("10_1v7qx")
+collision_layer = 131072
+metadata/_custom_type_script = "uid://boeqoblcemv5m"
+
 [node name="AnimationTree" parent="LeftHand/LeftHand" index="1"]
 root_node = NodePath("../Hand_Nails_low_L")
 tree_root = SubResource("AnimationNodeBlendTree_h45m1")
@@ -199,6 +205,11 @@ bone_idx = 9
 
 [node name="Poke" parent="RightHand/RightHand/Hand_Nails_low_R/Armature/Skeleton3D/BoneAttachment3D" unique_id=958544047 instance=ExtResource("6_1p0xc")]
 color = Color(0.8, 0.8, 1, 0)
+
+[node name="CandyBoneCollider" type="Node3D" parent="RightHand/RightHand/Hand_Nails_low_R/Armature/Skeleton3D" index="2" unique_id=960078501]
+script = ExtResource("10_1v7qx")
+collision_layer = 131072
+metadata/_custom_type_script = "uid://boeqoblcemv5m"
 
 [node name="AnimationTree" parent="RightHand/RightHand" index="1"]
 tree_root = SubResource("AnimationNodeBlendTree_x1rej")
