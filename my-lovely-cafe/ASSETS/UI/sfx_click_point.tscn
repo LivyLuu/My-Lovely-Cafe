@@ -17,7 +17,7 @@ albedo_texture = ExtResource("3_ig46j")
 billboard_mode = 1
 grow_amount = 0.025
 
-[node name="SFX_Click_Point" type="Node3D" unique_id=152309204]
+[node name="SFX_Button_Highlight" type="Node3D" unique_id=152309204]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=983043037]
 transform = Transform3D(0.065, 0, 0, 0, -2.8412401e-09, -0.065, 0, 0.065, -2.8412401e-09, 0, 0, 0)

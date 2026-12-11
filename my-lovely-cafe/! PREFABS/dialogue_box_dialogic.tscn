@@ -53,10 +53,10 @@ graph_offset = Vector2(138, -54)
 
 [node name="DIALOGUE" unique_id=357526010 instance=ExtResource("1_qxs77")]
 script = ExtResource("2_uphdq")
-dialogue_entrance = ""
+dialogue_entrance = &""
 
 [node name="Root" parent="." index="0" unique_id=1284395170]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.51880705, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5331127, 0)
 
 [node name="DialogueDisplay" type="Node3D" parent="Root/Skeleton3D/Bone" parent_id_path=PackedInt32Array(1692007222) index="1" unique_id=327708428]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5166253, 0)
@@ -85,7 +85,8 @@ shape = SubResource("BoxShape3D_a1k42")
 
 [node name="LookAtModifier3D" type="LookAtModifier3D" parent="Root/Skeleton3D" parent_id_path=PackedInt32Array(824067537) index="1" unique_id=582853098 node_paths=PackedStringArray("vision_area", "look_at_modifier")]
 transform = Transform3D(1, 0, 0, 0, -1.1920929e-07, 0.9999999, 0, -0.9999999, -1.1920929e-07, 0, 0, 0)
-bone_name = "Head"
+bone_name = "Bone"
+bone = 0
 duration = 0.35
 use_angle_limitation = true
 symmetry_limitation = true

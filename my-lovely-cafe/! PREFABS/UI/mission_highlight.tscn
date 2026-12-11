@@ -56,12 +56,12 @@ shader_parameter/streaks_thickness = 0.5
 shader_parameter/center_radius = 0.1
 shader_parameter/fade_radius = 0.4
 shader_parameter/spin = true
-shader_parameter/spin_speed = 0.049999954178399975
+shader_parameter/spin_speed = 0.04999995417839997
 shader_parameter/proximity_fade = false
 shader_parameter/proximity_fade_distance = 0.5
 shader_parameter/billboard = false
 
-[node name="Mission Highlight" unique_id=490856743 instance=ExtResource("1_08qsd")]
+[node name="SFX_Mission_Highlight" unique_id=490856743 instance=ExtResource("1_08qsd")]
 
 [node name="Circle" parent="." index="0" unique_id=289801391]
 visible = false
