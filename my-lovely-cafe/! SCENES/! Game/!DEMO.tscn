@@ -119,6 +119,12 @@ triggered_event_type = 2
 nodes_to_destroy = Array[NodePath]([NodePath("../UI/SFX_Button_Highlight")])
 metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 
+[sub_resource type="Resource" id="Resource_n6j2y"]
+script = ExtResource("20_d16h2")
+character_id = &"Grandfather Cat"
+events = Array[String](["Cool you can push a button", "Now we know you're not completely incompetent", "Let's actually try and make something now"])
+metadata/_custom_type_script = "uid://ceuedwpotbi47"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_n6j2y"]
 animation = &"Grip"
 
@@ -203,7 +209,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.771964, 0, -6.530297)
 [node name="DIALOGUE" parent="." unique_id=357526010 node_paths=PackedStringArray("left_controller", "right_controller") instance=ExtResource("3_046o8")]
 transform = Transform3D(0.14731058, 0, -0.48303682, 0, 0.505, 0, 0.48303682, 0, 0.14731058, -5.854694, 1.7830743, -8.00123)
 dialogue_entrance = &"fade_in_bottom"
-events = Array[ExtResource("19_i0oun")]([SubResource("Resource_wjwnr"), SubResource("Resource_8xhed"), SubResource("Resource_yq4uu"), SubResource("Resource_o2bab"), SubResource("Resource_y2q7l"), SubResource("Resource_h1ucd"), SubResource("Resource_ajckq"), SubResource("Resource_iuylv"), SubResource("Resource_2yvj0"), SubResource("Resource_bjn3d"), SubResource("Resource_xxbfb"), SubResource("Resource_7t36e"), SubResource("Resource_1rbtn"), SubResource("Resource_4oqna")])
+events = Array[ExtResource("19_i0oun")]([SubResource("Resource_wjwnr"), SubResource("Resource_8xhed"), SubResource("Resource_yq4uu"), SubResource("Resource_o2bab"), SubResource("Resource_y2q7l"), SubResource("Resource_h1ucd"), SubResource("Resource_ajckq"), SubResource("Resource_iuylv"), SubResource("Resource_2yvj0"), SubResource("Resource_bjn3d"), SubResource("Resource_xxbfb"), SubResource("Resource_7t36e"), SubResource("Resource_1rbtn"), SubResource("Resource_4oqna"), SubResource("Resource_n6j2y")])
 replay_entrance_after_beat = true
 next_scene = ExtResource("1_j8ey5")
 left_controller = NodePath("../XROrigin3D/LeftHand")
