@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://d4gcwohwc36o8" path="res://ASSETS/3D/UI/teleport.fbx" id="1_08qsd"]
 [ext_resource type="Shader" uid="uid://c4oagy7h2lmaa" path="res://ASSETS/Shaders/mission.gdshader" id="2_aqfm0"]
 [ext_resource type="Shader" uid="uid://c54av4ygguphi" path="res://ASSETS/Shaders/light_ray_circle.gdshader" id="3_aqfm0"]
+[ext_resource type="PackedScene" uid="uid://c3o4bolpvkxrp" path="res://ASSETS/UI/ui_concave_glow_mesh.fbx" id="4_c1vn8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0fsyd"]
 render_priority = 0
@@ -35,6 +36,27 @@ shader_parameter/streaks_fade = 0.4
 shader_parameter/streaks_thickness = 0.5
 shader_parameter/center_radius = 0.1
 shader_parameter/fade_radius = 0.4
+shader_parameter/spin = false
+shader_parameter/spin_speed = 0.1
+shader_parameter/proximity_fade = false
+shader_parameter/proximity_fade_distance = 0.5
+shader_parameter/billboard = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uos48"]
+render_priority = 0
+shader = ExtResource("3_aqfm0")
+shader_parameter/primary_color = Color(1, 1, 1, 1)
+shader_parameter/secondary_color = Color(1, 0.8, 0.4, 1)
+shader_parameter/emission = 2.0
+shader_parameter/emission_mult = 1.0
+shader_parameter/streaks1_count = 5.0
+shader_parameter/streaks2_count = 11.0
+shader_parameter/streaks_fade = 0.4
+shader_parameter/streaks_thickness = 0.5
+shader_parameter/center_radius = 0.1
+shader_parameter/fade_radius = 0.4
+shader_parameter/spin = true
+shader_parameter/spin_speed = 0.049999954178399975
 shader_parameter/proximity_fade = false
 shader_parameter/proximity_fade_distance = 0.5
 shader_parameter/billboard = false
@@ -42,9 +64,19 @@ shader_parameter/billboard = false
 [node name="Mission Highlight" unique_id=490856743 instance=ExtResource("1_08qsd")]
 
 [node name="Circle" parent="." index="0" unique_id=289801391]
+visible = false
 surface_material_override/0 = SubResource("ShaderMaterial_0fsyd")
 
 [node name="GlowGlow" type="MeshInstance3D" parent="." index="1" unique_id=1173271151]
 transform = Transform3D(1.675, 0, 0, 0, 1.675, 0, 0, 0, 1.675, 0, 0, 0)
+visible = false
 mesh = SubResource("PlaneMesh_uos48")
 surface_material_override/0 = SubResource("ShaderMaterial_6liv5")
+
+[node name="ui_concave_glow_mesh" parent="." index="2" unique_id=395340634 instance=ExtResource("4_c1vn8")]
+
+[node name="MeshInstance3D" parent="ui_concave_glow_mesh" index="0" unique_id=1385788917]
+transform = Transform3D(2, 0, 0, 0, 1.0245395, -3.8941445e-07, 0, 1.9948521e-07, 2.0000002, 0, 0.33863986, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_uos48")
+
+[editable path="ui_concave_glow_mesh"]
