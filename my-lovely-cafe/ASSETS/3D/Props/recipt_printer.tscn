@@ -5,5 +5,5 @@
 
 [node name="Reciept Printer" unique_id=353612907 instance=ExtResource("1_wt6qt")]
 
-[node name="PickableObject" parent="." index="1" unique_id=1973289027 instance=ExtResource("2_h421h")]
+[node name="Reciept" parent="." index="1" unique_id=1973289027 instance=ExtResource("2_h421h")]
 transform = Transform3D(0.60194045, -0.79854095, 0, 0.79854095, 0.60194045, 0, 0, 0, 1, 0.05829852, 0.11726457, 0)

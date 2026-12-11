@@ -123,8 +123,8 @@ func coffee_stopped_brewing() -> void:
 func display_customer_order() -> void:
 	$"../UI/OrderBubble".show()
 
-func waiting_for_checkout() -> void:
-	print("coffee ready to sell! waiting for checkout!")
+func waiting_for_checkout(item: MenuItem) -> void:
+	print(item.display_name, "is ready to sell! waiting for checkout!")
 	_sell_items()
 	
 func _sell_items() -> void:
