@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bn56reoabl3gf"]
 
 [ext_resource type="PackedScene" uid="uid://d3gve6c7wpcyo" path="res://ASSETS/3D/Environment/cafe_f1_glb.tscn" id="2_3436j"]
-[ext_resource type="PackedScene" uid="uid://dymxj6268wc0q" path="res://! PREFABS/Environment/chair.tscn" id="3_061x7"]
 [ext_resource type="PackedScene" uid="uid://c64k870db04ym" path="res://ASSETS/3D/Environment/Interior/Misc/curtains.tscn" id="3_3436j"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xgmc0"]
@@ -48,27 +47,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.265055, 0, -4.241091)
 
 [node name="Curtains3" parent="FURNITURE" unique_id=714979308 instance=ExtResource("3_3436j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.265055, 0, -8.173019)
-
-[node name="Chair" parent="." unique_id=2046093826 instance=ExtResource("3_061x7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99130034, 0, -4.056025)
-
-[node name="Chair2" parent="." unique_id=1199700034 instance=ExtResource("3_061x7")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.99130034, 0, -2.0491173)
-
-[node name="Chair7" parent="." unique_id=1545030573 instance=ExtResource("3_061x7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99130034, 0, -8.319466)
-
-[node name="Chair8" parent="." unique_id=1954350049 instance=ExtResource("3_061x7")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.99130034, 0, -6.3125587)
-
-[node name="Chair3" parent="." unique_id=1832384123 instance=ExtResource("3_061x7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9183216, 0, -3.283616)
-
-[node name="Chair4" parent="." unique_id=1008225561 instance=ExtResource("3_061x7")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.9183216, 0, -1.2767084)
-
-[node name="Chair5" parent="." unique_id=2050855471 instance=ExtResource("3_061x7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9183216, 0, -6.5423865)
-
-[node name="Chair6" parent="." unique_id=493575331 instance=ExtResource("3_061x7")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.9183216, 0, -4.535479)

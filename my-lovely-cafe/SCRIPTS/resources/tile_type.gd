@@ -5,6 +5,6 @@ class_name CafeTile
 # themselves (t.tile_type, t.global_position), so CafeTile IS the marker
 # rather than wrapping one.
 
-enum TileType { SPAWN, ORDER, SEAT, WALKWAY }
+enum TileType { SPAWN, ORDER, SEAT, OCCUPIED, WALKWAY }
 
 @export var tile_type: TileType = TileType.WALKWAY

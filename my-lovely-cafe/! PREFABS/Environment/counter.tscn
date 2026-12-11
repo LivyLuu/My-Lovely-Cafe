@@ -33,6 +33,9 @@ shader_parameter/ring_frequency = 14.0
 shader_parameter/ring_speed = 8.0
 shader_parameter/splash_fade_radius = 0.5
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_cm7gl"]
+size = Vector3(0.001, 0.001, 0.001)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_bhygc"]
 size = Vector3(0.446279, 0.18170166, 0.96274996)
 
@@ -90,23 +93,36 @@ size = Vector3(0.03778121, 0.005012512, 0.12310791)
 
 [node name="Counter" unique_id=1533794548 instance=ExtResource("1_8shar")]
 
-[node name="Counterspace" parent="." index="0" unique_id=1646276264]
-surface_material_override/2 = ExtResource("2_g122q")
-
-[node name="Pour" type="MeshInstance3D" parent="." index="3" unique_id=343707056]
-transform = Transform3D(0.02167148, 0, 0, 0, 1.1205957, 0, 0, 0, 0.024783084, -8.093073, 0.15092921, -8.111378)
+[node name="WATER POUR" type="Node3D" parent="." index="0" unique_id=1844327645]
 visible = false
+
+[node name="Pour" type="MeshInstance3D" parent="WATER POUR" index="0" unique_id=343707056]
+transform = Transform3D(0.02167148, 0, 0, 0, 0.21002387, 0, 0, 0, 0.024783084, -8.093073, 1.0651131, -8.111378)
 mesh = SubResource("CylinderMesh_bhygc")
 surface_material_override/0 = SubResource("ShaderMaterial_g122q")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="4" unique_id=1988942279]
-transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -8.068366, 0.8607507, -8.1172)
-visible = false
+[node name="Splash" type="MeshInstance3D" parent="WATER POUR" index="1" unique_id=1988942279]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -8.08872, 0.8607507, -8.111895)
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_njs5c")
 surface_material_override/0 = SubResource("ShaderMaterial_bhygc")
 
-[node name="WaterCollision" type="Area3D" parent="." index="5" unique_id=797984625]
+[node name="Counterspace" parent="." index="1" unique_id=1476063402]
+surface_material_override/2 = ExtResource("2_g122q")
+
+[node name="Lnob" parent="." index="2" unique_id=2024958578]
+layers = 0
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Lnob" index="0" unique_id=330195534]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lnob/StaticBody3D" index="0" unique_id=1352875942]
+transform = Transform3D(0.9999999, -3.5527137e-14, -7.105428e-15, 2.842171e-14, 1, 1.6011413e-21, 7.1054274e-15, 1.6873931e-15, 1, -0.00096203154, -0.008300189, -0.0051806853)
+shape = SubResource("BoxShape3D_cm7gl")
+
+[node name="RNob" parent="." index="3" unique_id=841838396]
+transform = Transform3D(0.000101822945, 713.47943, 3.2831496e-05, 0, -3.1187177e-05, 751.0971, 1348.6858, -5.38662e-05, -2.478709e-12, -2.382384, 4.877388, -6.9615374)
+
+[node name="WaterCollision" type="Area3D" parent="." index="4" unique_id=797984625]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9158993, 0.9945344, -8.120264)
 collision_layer = 4
 collision_mask = 4
@@ -115,12 +131,12 @@ collision_mask = 4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.027338982, -0.07180786, 0.012765884)
 shape = SubResource("BoxShape3D_bhygc")
 
-[node name="WaterMesh" type="MeshInstance3D" parent="." index="6" unique_id=1762191180]
+[node name="WaterMesh" type="MeshInstance3D" parent="." index="5" unique_id=1762191180]
 transform = Transform3D(0.3186808, 0, 0, 0, 1, 0, 0, 0, 0.5984316, -7.9158993, 0.9945344, -8.120264)
 mesh = SubResource("PlaneMesh_g122q")
 surface_material_override/0 = SubResource("ShaderMaterial_lpupp")
 
-[node name="COLLIDERS" type="RigidBody3D" parent="." index="7" unique_id=585563924]
+[node name="COLLIDERS" type="RigidBody3D" parent="." index="6" unique_id=585563924]
 mass = 1.925
 lock_rotation = true
 freeze = true

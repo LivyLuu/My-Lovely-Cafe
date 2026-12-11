@@ -4,12 +4,12 @@
 [ext_resource type="Material" uid="uid://3jdjv6swtvcd" path="res://ASSETS/M/House/M_chairs.tres" id="2_26osc"]
 [ext_resource type="Script" uid="uid://dme7icbeo1uda" path="res://SCRIPTS/resources/tile_type.gd" id="3_u1spt"]
 
-[node name="Chair" unique_id=2046093826 instance=ExtResource("1_wmrco")]
+[node name="SEAT" unique_id=2046093826 instance=ExtResource("1_wmrco")]
 
-[node name="Chair" parent="." index="0" unique_id=1319093000]
+[node name="Chair" parent="." index="0" unique_id=1764626977]
 surface_material_override/0 = ExtResource("2_26osc")
 
-[node name="Marker3D" type="Marker3D" parent="." index="2" unique_id=1667780241]
+[node name="Seat" type="Marker3D" parent="." index="2" unique_id=1667780241 groups=["seat"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44552422, 0)
 script = ExtResource("3_u1spt")
 tile_type = 2

@@ -90,12 +90,25 @@ func _advance() -> void:
 	_advance()
 
 func _on_customer_dismissed_recieved() -> void:
-	_advance_to_seat()
+	#verify if order is correct
 
+	#if order is correct than: 
+	_find_nearest_seat()
 
-func _advance_to_seat() -> void:
+func _find_nearest_seat() -> CafeTile:
 	print("customer is leaving to seat")
-
+	var nearest: CafeTile = null
+	var nearest_distance := INF          # INF = infinitely far, so the first seat always wins
+	for seat in get_tree().get_nodes_in_group("seat"):
+		var distance := global_position.distance_squared_to(seat.global_position)
+		if distance < nearest_distance:
+			nearest_distance = distance
+			nearest = seat
+	return nearest                       # null if there are no seats
+	# Change the group of that chair to occupied
+	# signal chair_taken(#?)
+	#seat.remove_from_group("seats")     # no longer in the list of free seats
+	#seat.add_to_group("occupied")       # now in the "taken" list
 
 func _on_check_player_timer_timeout() -> void:
 	var player = get_tree().get_first_node_in_group("player_body")
