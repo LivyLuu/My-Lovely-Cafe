@@ -23,6 +23,9 @@ var current_tile
 @export var face_marker: Node3D
 @export var move_speed: float = 2.0  # meters per second
 
+func _ready() -> void:
+	SignalBus.cash_collected.connect(_on_customer_dismissed_recieved) 
+
 func place_order(possible_orders: Array[MenuItem]) -> void:
 	desired_item = possible_orders.pick_random()
 	state = State.WAITING_TO_ORDER
@@ -85,6 +88,13 @@ func _advance() -> void:
 		return  # paused here — level manager / order system resumes it later
  
 	_advance()
+
+func _on_customer_dismissed_recieved() -> void:
+	_advance_to_seat()
+
+
+func _advance_to_seat() -> void:
+	print("customer is leaving to seat")
 
 
 func _on_check_player_timer_timeout() -> void:

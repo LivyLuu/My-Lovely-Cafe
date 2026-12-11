@@ -54,6 +54,7 @@ func _ready() -> void:
 	SignalBus.customer_is_ordering.connect(display_customer_order)
 	SignalBus.coffee_ready_to_sell.connect(waiting_for_checkout)
 	SignalBus.start_day.connect(start_day) 
+	SignalBus.cash_collected.connect(customer_dismissed) 
 	#endregion -------------------------------
 	
 	if start_day_on_load:
@@ -128,9 +129,16 @@ func waiting_for_checkout() -> void:
 	
 func _sell_items() -> void:
 	SignalBus.sell_items_checkout.emit()
+
+func customer_dismissed() -> void:
+	print("level manager sees that cash is collected and customer is dismissed !")
+	
+	pass
 	
 func end_level() -> void:
 	print("level ended!")
 	#var did_win := orders_correct >= customers_required
 	#GameManager.complete_level(money_earned_this_level, did_win)
 	#level_complete.emit(did_win)
+	
+	

@@ -15,6 +15,8 @@ signal start_day()
 signal sell_items_checkout()
 signal start_desktop_mode()
 
+signal cash_collected()
+
 func customer_starts_walking():
 	pass
 	

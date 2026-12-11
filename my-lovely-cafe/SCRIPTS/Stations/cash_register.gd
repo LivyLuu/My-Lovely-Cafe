@@ -3,6 +3,7 @@ extends StaticBody3D
 @export var outline_object: MeshInstance3D
 @export var outline_cash_droor: MeshInstance3D
 @export var cash_droor_button: XRToolsInteractableAreaButton
+@export var register_rigid: RigidBody3D
 
 signal pointer_event(event)
 const POINTABLE_LAYER := 1 << 20  # layer 21, "Pointable Objects"
@@ -10,6 +11,7 @@ const POINTABLE_LAYER := 1 << 20  # layer 21, "Pointable Objects"
 @onready var object_to_outline: MeshInstance3D = outline_object
 @onready var cash_droor: MeshInstance3D = outline_cash_droor
 @onready var cash_button: XRToolsInteractableAreaButton = cash_droor_button
+@onready var register: RigidBody3D = register_rigid
 
 func _ready() -> void:
 	self.set_collision_layer_value(21, false)
@@ -33,3 +35,13 @@ func _on_pointer_event(event: XRToolsPointerEvent) -> void:
 		cash_droor.get_surface_override_material(0).next_pass.set_shader_parameter("outline_color",  Color("#ffffff"))
 		# button made active VV
 		cash_button.set_deferred("monitoring", true)
+		register.global_position.x -= 0.2
+
+
+func _on_button_button_pressed(button: Variant) -> void:
+	print("cash button pressed !")
+	register.global_position.x -= -0.2
+	cash_droor.get_surface_override_material(0).next_pass.set_shader_parameter("outline_color",  Color("#2b1418"))
+	cash_button.set_deferred("monitoring", false)
+	SignalBus.cash_collected.emit()
+	
