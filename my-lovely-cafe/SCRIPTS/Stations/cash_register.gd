@@ -13,6 +13,7 @@ func _ready() -> void:
 	object_to_outline.get_surface_override_material(0).next_pass.set_shader_parameter("outline_enabled", false)
 
 func _ready_to_sell(_item = null) -> void:
+	print("cash register see it is time to sell!")
 	self.set_collision_layer_value(21, true)
 	object_to_outline.get_surface_override_material(0).next_pass.set_shader_parameter("outline_enabled", true)
 
