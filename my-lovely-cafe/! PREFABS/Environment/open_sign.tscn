@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://butuv7qsjfqys"]
+
+[ext_resource type="PackedScene" uid="uid://bfd53gmdxbehl" path="res://ASSETS/3D/Props/open_sign.glb" id="1_dvqgi"]
+
+[node name="open_sign" unique_id=1656319326 instance=ExtResource("1_dvqgi")]

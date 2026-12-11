@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dymxj6268wc0q"]
+
+[ext_resource type="PackedScene" uid="uid://cup2f8yxe6dtv" path="res://ASSETS/3D/Environment/Interior/Furniture/Chair.fbx" id="1_wmrco"]
+[ext_resource type="Material" uid="uid://3jdjv6swtvcd" path="res://ASSETS/M/House/M_chairs.tres" id="2_26osc"]
+[ext_resource type="Script" uid="uid://dme7icbeo1uda" path="res://SCRIPTS/resources/tile_type.gd" id="3_u1spt"]
+
+[node name="Chair" unique_id=2046093826 instance=ExtResource("1_wmrco")]
+
+[node name="Chair" parent="." index="0" unique_id=1319093000]
+surface_material_override/0 = ExtResource("2_26osc")
+
+[node name="Marker3D" type="Marker3D" parent="." index="2" unique_id=1667780241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44552422, 0)
+script = ExtResource("3_u1spt")
+tile_type = 2

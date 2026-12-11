@@ -1,7 +1,42 @@
 [gd_scene format=3 uid="uid://d3gve6c7wpcyo"]
 
 [ext_resource type="PackedScene" uid="uid://ddtk3i1x51k3o" path="res://ASSETS/3D/Environment/CAFE_F1.glb" id="1_npkru"]
-[ext_resource type="Material" uid="uid://ds85m1u7o812i" path="res://ASSETS/M/M_curtains.tres" id="4_rait7"]
+[ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://ASSETS/Shaders/new_outline.gdshader" id="2_kqme2"]
+[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://ASSETS/Shaders/anime_atmospheric.gdshader" id="3_jtv32"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_452x0"]
+render_priority = 0
+shader = ExtResource("2_kqme2")
+shader_parameter/outline_color = Color(0.17, 0.079900004, 0.0949167, 1)
+shader_parameter/outline_width = 2.985
+shader_parameter/outline_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qq5w1"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_452x0")
+shader = ExtResource("3_jtv32")
+shader_parameter/base_color = Color(0.5, 0.425, 0.4325, 1)
+shader_parameter/shade_color = Color(0.5762343, 0.3651351, 0.82597625, 1)
+shader_parameter/shade_threshold = 0.3670000649325
+shader_parameter/shade_softness = 0.18000000785148
+shader_parameter/rim_color = Color(0.99514633, 0.5059096, 0.7019968, 1)
+shader_parameter/rim_power = 8.0
+shader_parameter/rim_strength = 0.578000027455
+shader_parameter/highlight_strength = 0.0
+shader_parameter/highlight_size = 1.0
+shader_parameter/receive_world_shadows = false
+shader_parameter/use_emission = false
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_intensity = 0.0
+shader_parameter/unaffected_by_bloom = false
+shader_parameter/bloom_threshold = 1.0
+shader_parameter/use_matcap = false
+shader_parameter/matcap_strength = 1.0
+shader_parameter/matcap_tint = Color(1, 1, 1, 1)
+shader_parameter/use_cubemap = false
+shader_parameter/cubemap_strength = 0.4
+shader_parameter/cubemap_blur = 0.0
+shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fe0j0"]
 animation = &"Idle"
@@ -15,11 +50,11 @@ states/Idle/position = Vector2(432.4, 100.8)
 transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_kqme2")]
 
 [node name="CAFE_F1" unique_id=2000550782 instance=ExtResource("1_npkru")]
+metadata/_edit_lock_ = true
 
-[node name="Curtains" parent="." index="8" unique_id=1471089783]
-blend_shapes/1 = 0.4929582
-surface_material_override/0 = ExtResource("4_rait7")
+[node name="Cube_026" parent="." index="7" unique_id=1396630150]
+surface_material_override/10 = SubResource("ShaderMaterial_qq5w1")
 
-[node name="AnimationTree" type="AnimationTree" parent="." index="17" unique_id=346712086]
+[node name="AnimationTree" type="AnimationTree" parent="." index="15" unique_id=346712086]
 tree_root = SubResource("AnimationNodeStateMachine_jtv32")
 anim_player = NodePath("../AnimationPlayer")

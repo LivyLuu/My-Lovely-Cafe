@@ -73,9 +73,12 @@ func _process(delta: float) -> void:
 			_spawn_customer()
 
 func start_day() -> void:
+	print("day started !")
 	if day_active:
 		return # already running: don't reset the timer or spawn a second customer
 	day_active = true
+	day_timer = day_duration
+	_spawn_customer()
 	
 func _spawn_customer() -> void:
 	var spawn_tile := get_spawn_point()

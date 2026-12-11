@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://dvobm6vcfnqe8" path="res://addons/godot-xr-tools/hands/poses/hand_pose_settings.gd" id="5_mlhkb"]
 [ext_resource type="PackedScene" uid="uid://ctw7nbntd5pcj" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_hand_right.tscn" id="7_13b5w"]
 [ext_resource type="Animation" uid="uid://s1vqcxyqcvea" path="res://addons/godot-xr-tools/hands/animations/right/Grip 5.res" id="8_kljfu"]
-[ext_resource type="Shader" uid="uid://dkrq7khks5i5" path="res://ASSETS/Shaders/liquid_fill.gdshader" id="9_rg0fl"]
 [ext_resource type="Script" uid="uid://0b7wkxi4vymb" path="res://addons/godot-xr-tools/objects/highlight/highlight_visible.gd" id="10_ks1b6"]
 [ext_resource type="Script" uid="uid://cwd4llmd5yb4q" path="res://SCRIPTS/coffee_filled.gd" id="10_m3gr8"]
 [ext_resource type="Script" uid="uid://dn7grmvmgjiqv" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_snap.gd" id="11_gywty"]
@@ -30,19 +29,56 @@ script = ExtResource("5_mlhkb")
 closed_pose = ExtResource("8_kljfu")
 metadata/_custom_type_script = "uid://dvobm6vcfnqe8"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ks1b6"]
+[sub_resource type="Shader" id="Shader_onmrm"]
+code = "shader_type spatial;
+render_mode cull_disabled, unshaded;
+
+/** Color of the liquid */
+uniform vec3 _FillColor : source_color = vec3(1., 0., 0.);
+/** Color of the liquid surface */
+uniform vec3 _SurfaceColor : source_color = vec3(0., 0., 1.);
+uniform float _FillLevel : hint_range(-1., 1., 0.05) = 0.;
+/** Maximum vertical height */
+uniform float _MaxHeight = 2.;
+/** Angle for the Z axis */
+uniform float _AngleZ : hint_range(-1., 1., 0.05) = 0.;
+/** Angle for the X axis */
+uniform float _AngleX : hint_range(-1., 1., 0.05) = 0.;
+
+void fragment(){
+	float c_z = cos(_AngleZ);
+	float s_z = sin(_AngleZ);
+	float c_x = cos(_AngleX);
+	float s_x = sin(_AngleX);
+	mat3 rot_z = mat3(vec3(c_z, s_z, 0.), vec3(-s_z, c_z, 0.), vec3(0., 0., 1.));
+	mat3 rot_x = mat3(vec3(1., 0., 0.), vec3(0, c_x, s_x), vec3(0., -s_x, c_x));
+	vec3 ws_pos = (INV_VIEW_MATRIX * vec4(VERTEX, 1.)).xyz;
+	ws_pos = rot_x * rot_z * (ws_pos - NODE_POSITION_WORLD);
+	
+	// You can add surface liquid movement here
+	bool empty_zone = _FillLevel * _MaxHeight / 2. < ws_pos.y;// + cos((TIME - UV.x)  * TAU / 4.) ;
+	//ALBEDO = vec3(float(empty_zone));
+	
+	if (empty_zone){
+		// You can use FRONT_FACING here to fake glass maybe
+		ALPHA = 0.5;
+	}else{
+		ALBEDO = _FillColor;
+		// Fake surface liquid here (need to be unshaded)
+		if (!FRONT_FACING) ALBEDO = _SurfaceColor;
+	}
+	ALPHA_SCISSOR_THRESHOLD = 1.;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xqqwx"]
 render_priority = 0
-shader = ExtResource("9_rg0fl")
-shader_parameter/liquid_color = Color(0.32, 0.18, 0.08, 1)
-shader_parameter/foam_color = Color(0.85, 0.75, 0.6, 1)
-shader_parameter/fill_amount = 1.0
-shader_parameter/container_bottom = 0.0
-shader_parameter/container_top = 0.04
-shader_parameter/foam_thickness = 0.00950000045125
-shader_parameter/edge_smoothness = 0.0008
-shader_parameter/roughness = 0.12
-shader_parameter/slosh_strength = 0.0030000001425
-shader_parameter/slosh_speed = 1.118000053105
+shader = SubResource("Shader_onmrm")
+shader_parameter/_FillColor = Color(0.17, 0.07366667, 0, 1)
+shader_parameter/_SurfaceColor = Color(0.29, 0.116000004, 0, 1)
+shader_parameter/_FillLevel = 0.0
+shader_parameter/_MaxHeight = 2.0
+shader_parameter/_AngleZ = 0.0
+shader_parameter/_AngleX = 0.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_kljfu"]
 
@@ -73,7 +109,7 @@ hand_pose = SubResource("Resource_rg0fl")
 transform = Transform3D(0.11232921, 0, 0, 0, 0.056164414, 0, 0, 0, 0.10691884, 0.00057548285, 0.074392885, 0)
 visible = false
 layers = 4
-material_override = SubResource("ShaderMaterial_ks1b6")
+material_override = SubResource("ShaderMaterial_xqqwx")
 mesh = SubResource("CylinderMesh_kljfu")
 script = ExtResource("10_m3gr8")
 
