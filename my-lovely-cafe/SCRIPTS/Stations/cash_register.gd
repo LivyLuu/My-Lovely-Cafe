@@ -2,15 +2,24 @@ extends StaticBody3D
 
 @export var outline_object: MeshInstance3D
 @export var outline_cash_droor: MeshInstance3D
+@export var cash_droor_button: XRToolsInteractableAreaButton
+
 signal pointer_event(event)
 const POINTABLE_LAYER := 1 << 20  # layer 21, "Pointable Objects"
+
 @onready var object_to_outline: MeshInstance3D = outline_object
+@onready var cash_droor: MeshInstance3D = outline_cash_droor
+@onready var cash_button: XRToolsInteractableAreaButton = cash_droor_button
 
 func _ready() -> void:
 	self.set_collision_layer_value(21, false)
 	pointer_event.connect(_on_pointer_event)
 	SignalBus.coffee_ready_to_sell.connect(_ready_to_sell)
 	object_to_outline.get_surface_override_material(0).next_pass.set_shader_parameter("outline_color", Color("#2b1418"))
+	cash_droor.get_surface_override_material(0).next_pass.set_shader_parameter("outline_color",  Color("#2b1418"))
+	
+	cash_button.set_deferred("monitoring", false)
+	print("button is inactive")
 
 func _ready_to_sell(_item = null) -> void:
 	print("cash register see it is time to sell!")
@@ -20,4 +29,7 @@ func _ready_to_sell(_item = null) -> void:
 func _on_pointer_event(event: XRToolsPointerEvent) -> void:
 	if event.event_type == XRToolsPointerEvent.Type.PRESSED:
 		print("Cash Register Recieved a click!")
-		# verification logic goes here
+		object_to_outline.get_surface_override_material(0).next_pass.set_shader_parameter("outline_color", Color("#2b1418"))
+		cash_droor.get_surface_override_material(0).next_pass.set_shader_parameter("outline_color",  Color("#ffffff"))
+		# button made active VV
+		cash_button.set_deferred("monitoring", true)
