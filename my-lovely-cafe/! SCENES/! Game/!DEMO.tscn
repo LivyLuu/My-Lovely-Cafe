@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://bn602egthuyr5" path="res://SCRIPTS/Dialogue/event_beat.gd" id="7_046o8"]
 [ext_resource type="Script" uid="uid://23m2nc6ysn27" path="res://SCRIPTS/Managers/level_manager.gd" id="7_iuylv"]
 [ext_resource type="Script" uid="uid://d2uuto752ydm6" path="res://SCRIPTS/resources/menu_items.gd" id="8_y2q7l"]
+[ext_resource type="Script" uid="uid://dkn10pug7o525" path="res://SCRIPTS/Dialogue/wait_for_input.gd" id="8_yq4uu"]
 [ext_resource type="Resource" uid="uid://bsutt8u2sh6xq" path="res://RESOURCES/coffee.tres" id="9_2yvj0"]
 [ext_resource type="PackedScene" uid="uid://dewrxehv3x0uy" path="res://! PREFABS/Customer/customer.tscn" id="10_xxbfb"]
 [ext_resource type="Texture2D" uid="uid://db7leb75txeb2" path="res://ASSETS/2D/speech_bubble.png" id="13_4oqna"]
@@ -80,71 +81,86 @@ character_id = &"Grandfather Cat"
 events = Array[String](["why don't you go over there and make him a cup"])
 metadata/_custom_type_script = "uid://ceuedwpotbi47"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_o2bab"]
-animation = &"Grip"
+[sub_resource type="Resource" id="Resource_2yvj0"]
+script = ExtResource("8_yq4uu")
+item = NodePath("../PROPS/GlassCup")
+
+[sub_resource type="Resource" id="Resource_xxbfb"]
+script = ExtResource("6_o2bab")
+triggered_event_type = 2
+nodes_to_destroy = Array[NodePath]([NodePath("../UI/UI_arrow")])
+metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
+
+[sub_resource type="Resource" id="Resource_7t36e"]
+script = ExtResource("6_o2bab")
+trigger_object_name = "show button click n stuff"
+metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yq4uu"]
 animation = &"Grip"
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_h1ucd"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h1ucd"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_ajckq"]
 filter_enabled = true
 filters = ["Armature/Skeleton3D:Little_Distal_L", "Armature/Skeleton3D:Little_Intermediate_L", "Armature/Skeleton3D:Little_Metacarpal_L", "Armature/Skeleton3D:Little_Proximal_L", "Armature/Skeleton3D:Middle_Distal_L", "Armature/Skeleton3D:Middle_Intermediate_L", "Armature/Skeleton3D:Middle_Metacarpal_L", "Armature/Skeleton3D:Middle_Proximal_L", "Armature/Skeleton3D:Ring_Distal_L", "Armature/Skeleton3D:Ring_Intermediate_L", "Armature/Skeleton3D:Ring_Metacarpal_L", "Armature/Skeleton3D:Ring_Proximal_L", "Armature/Skeleton3D:Thumb_Distal_L", "Armature/Skeleton3D:Thumb_Metacarpal_L", "Armature/Skeleton3D:Thumb_Proximal_L", "Armature/Skeleton:Little_Distal_L", "Armature/Skeleton:Little_Intermediate_L", "Armature/Skeleton:Little_Proximal_L", "Armature/Skeleton:Middle_Distal_L", "Armature/Skeleton:Middle_Intermediate_L", "Armature/Skeleton:Middle_Proximal_L", "Armature/Skeleton:Ring_Distal_L", "Armature/Skeleton:Ring_Intermediate_L", "Armature/Skeleton:Ring_Proximal_L", "Armature/Skeleton:Thumb_Distal_L", "Armature/Skeleton:Thumb_Proximal_L"]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ajckq"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_iuylv"]
 animation = &"Default pose"
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_iuylv"]
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_y2q7l"]
 filter_enabled = true
 filters = ["Armature/Skeleton3D:Index_Distal_L", "Armature/Skeleton3D:Index_Intermediate_L", "Armature/Skeleton3D:Index_Metacarpal_L", "Armature/Skeleton3D:Index_Proximal_L", "Armature/Skeleton:Index_Distal_L", "Armature/Skeleton:Index_Intermediate_L", "Armature/Skeleton:Index_Proximal_L"]
 
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_y2q7l"]
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_2yvj0"]
 graph_offset = Vector2(-536, 11)
-nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_o2bab")
+nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_yq4uu")
 nodes/ClosedHand1/position = Vector2(-600, 300)
-nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_yq4uu")
+nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_h1ucd")
 nodes/ClosedHand2/position = Vector2(-360, 300)
-nodes/Grip/node = SubResource("AnimationNodeBlend2_h1ucd")
+nodes/Grip/node = SubResource("AnimationNodeBlend2_ajckq")
 nodes/Grip/position = Vector2(0, 20)
-nodes/OpenHand/node = SubResource("AnimationNodeAnimation_ajckq")
+nodes/OpenHand/node = SubResource("AnimationNodeAnimation_iuylv")
 nodes/OpenHand/position = Vector2(-600, 100)
-nodes/Trigger/node = SubResource("AnimationNodeBlend2_iuylv")
+nodes/Trigger/node = SubResource("AnimationNodeBlend2_y2q7l")
 nodes/Trigger/position = Vector2(-360, 20)
 node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_2yvj0"]
+[sub_resource type="BoxMesh" id="BoxMesh_xxbfb"]
 resource_local_to_scene = true
 material = ExtResource("4_yq4uu")
 size = Vector3(0.002, 0.002, 10)
 subdivide_depth = 20
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xxbfb"]
-animation = &"Grip"
-
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7t36e"]
 animation = &"Grip"
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_1rbtn"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1rbtn"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_4oqna"]
 filter_enabled = true
 filters = ["Armature/Skeleton3D:Little_Distal_R", "Armature/Skeleton3D:Little_Intermediate_R", "Armature/Skeleton3D:Little_Metacarpal_R", "Armature/Skeleton3D:Little_Proximal_R", "Armature/Skeleton3D:Middle_Distal_R", "Armature/Skeleton3D:Middle_Intermediate_R", "Armature/Skeleton3D:Middle_Metacarpal_R", "Armature/Skeleton3D:Middle_Proximal_R", "Armature/Skeleton3D:Ring_Distal_R", "Armature/Skeleton3D:Ring_Intermediate_R", "Armature/Skeleton3D:Ring_Metacarpal_R", "Armature/Skeleton3D:Ring_Proximal_R", "Armature/Skeleton3D:Thumb_Distal_R", "Armature/Skeleton3D:Thumb_Metacarpal_R", "Armature/Skeleton3D:Thumb_Proximal_R", "Armature/Skeleton:Little_Distal_R", "Armature/Skeleton:Little_Intermediate_R", "Armature/Skeleton:Little_Proximal_R", "Armature/Skeleton:Middle_Distal_R", "Armature/Skeleton:Middle_Intermediate_R", "Armature/Skeleton:Middle_Proximal_R", "Armature/Skeleton:Ring_Distal_R", "Armature/Skeleton:Ring_Intermediate_R", "Armature/Skeleton:Ring_Proximal_R", "Armature/Skeleton:Thumb_Distal_R", "Armature/Skeleton:Thumb_Proximal_R"]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4oqna"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bjn3d"]
 animation = &"Default pose"
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_bjn3d"]
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_n6j2y"]
 filter_enabled = true
 filters = ["Armature/Skeleton3D:Index_Distal_R", "Armature/Skeleton3D:Index_Intermediate_R", "Armature/Skeleton3D:Index_Metacarpal_R", "Armature/Skeleton3D:Index_Proximal_R", "Armature/Skeleton:Index_Distal_R", "Armature/Skeleton:Index_Intermediate_R", "Armature/Skeleton:Index_Proximal_R"]
 
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_n6j2y"]
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_kt41t"]
 graph_offset = Vector2(-552.664, 107.301)
-nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_xxbfb")
+nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_7t36e")
 nodes/ClosedHand1/position = Vector2(-600, 300)
-nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_7t36e")
+nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_1rbtn")
 nodes/ClosedHand2/position = Vector2(-360, 300)
-nodes/Grip/node = SubResource("AnimationNodeBlend2_1rbtn")
+nodes/Grip/node = SubResource("AnimationNodeBlend2_4oqna")
 nodes/Grip/position = Vector2(0, 40)
-nodes/OpenHand/node = SubResource("AnimationNodeAnimation_4oqna")
+nodes/OpenHand/node = SubResource("AnimationNodeAnimation_bjn3d")
 nodes/OpenHand/position = Vector2(-600, 100)
-nodes/Trigger/node = SubResource("AnimationNodeBlend2_bjn3d")
+nodes/Trigger/node = SubResource("AnimationNodeBlend2_n6j2y")
 nodes/Trigger/position = Vector2(-360, 40)
 node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
 
@@ -157,7 +173,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.771964, 0, -6.530297)
 [node name="DIALOGUE" parent="." unique_id=357526010 node_paths=PackedStringArray("left_controller", "right_controller") instance=ExtResource("3_046o8")]
 transform = Transform3D(0.14731058, 0, -0.48303682, 0, 0.505, 0, 0.48303682, 0, 0.14731058, -5.854694, 1.7830743, -8.00123)
 dialogue_entrance = &"fade_in_bottom"
-events = Array[ExtResource("19_i0oun")]([SubResource("Resource_wjwnr"), SubResource("Resource_8xhed"), SubResource("Resource_yq4uu"), SubResource("Resource_o2bab"), SubResource("Resource_y2q7l"), SubResource("Resource_h1ucd"), SubResource("Resource_ajckq"), SubResource("Resource_iuylv")])
+events = Array[ExtResource("19_i0oun")]([SubResource("Resource_wjwnr"), SubResource("Resource_8xhed"), SubResource("Resource_yq4uu"), SubResource("Resource_o2bab"), SubResource("Resource_y2q7l"), SubResource("Resource_h1ucd"), SubResource("Resource_ajckq"), SubResource("Resource_iuylv"), SubResource("Resource_2yvj0"), SubResource("Resource_xxbfb"), SubResource("Resource_7t36e")])
 replay_entrance_after_beat = true
 next_scene = ExtResource("1_j8ey5")
 left_controller = NodePath("../XROrigin3D/LeftHand")
@@ -173,16 +189,16 @@ current = true
 toggle_menu_button = "primary_click"
 
 [node name="AnimationTree" parent="XROrigin3D/LeftHand/LeftHand" parent_id_path=PackedInt32Array(1179157175, 130582469) index="1"]
-tree_root = SubResource("AnimationNodeBlendTree_y2q7l")
+tree_root = SubResource("AnimationNodeBlendTree_2yvj0")
 
 [node name="Laser" parent="XROrigin3D/LeftHand/FunctionPointer" parent_id_path=PackedInt32Array(1179157175, 624210100) index="1" unique_id=57717007]
-mesh = SubResource("BoxMesh_2yvj0")
+mesh = SubResource("BoxMesh_xxbfb")
 
 [node name="FunctionPickup" parent="XROrigin3D/RightHand" parent_id_path=PackedInt32Array(1179157175, 518469543) index="1" unique_id=2126967562]
 toggle_menu_button = "primary_click"
 
 [node name="AnimationTree" parent="XROrigin3D/RightHand/RightHand" parent_id_path=PackedInt32Array(1179157175, 1636239549) index="1"]
-tree_root = SubResource("AnimationNodeBlendTree_n6j2y")
+tree_root = SubResource("AnimationNodeBlendTree_kt41t")
 
 [node name="Fade" parent="." unique_id=538961830 instance=ExtResource("5_h1ucd")]
 

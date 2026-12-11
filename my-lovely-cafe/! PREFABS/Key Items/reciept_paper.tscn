@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c0wxketejr2km"]
+
+[ext_resource type="PackedScene" uid="uid://nyvngsheymfy" path="res://ASSETS/3D/Props/Recipt Paper.glb" id="1_fuou3"]
+[ext_resource type="Material" uid="uid://csh1cue87v48p" path="res://ASSETS/M/M_white.tres" id="2_os4n7"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_os4n7"]
+animation = &"print_reciept"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0e5wi"]
+animation = &"rest"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fuou3"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a33kn"]
+switch_mode = 1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_diymn"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_0e0gb"]
+states/print_reciept/node = SubResource("AnimationNodeAnimation_os4n7")
+states/print_reciept/position = Vector2(516.2, -14.400002)
+states/rest/node = SubResource("AnimationNodeAnimation_0e5wi")
+states/rest/position = Vector2(411.6, 81.6)
+transitions = ["Start", "rest", SubResource("AnimationNodeStateMachineTransition_fuou3"), "rest", "print_reciept", SubResource("AnimationNodeStateMachineTransition_a33kn"), "print_reciept", "rest", SubResource("AnimationNodeStateMachineTransition_diymn")]
+graph_offset = Vector2(19, -52)
+
+[node name="Reciept Paper" unique_id=1190274779 instance=ExtResource("1_fuou3")]
+
+[node name="Reciept Paper" parent="Armature/Skeleton3D/reciept_root" parent_id_path=PackedInt32Array(1740797261) index="0" unique_id=28417190]
+surface_material_override/0 = ExtResource("2_os4n7")
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=834292835]
+tree_root = SubResource("AnimationNodeStateMachine_0e0gb")
+anim_player = NodePath("../AnimationPlayer")

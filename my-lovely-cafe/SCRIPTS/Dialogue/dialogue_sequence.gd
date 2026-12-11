@@ -92,6 +92,8 @@ func _show_current_beat() -> void:
 	elif event is EventTrigger:
 		_play_trigger(event) # not awaited: a delayed trigger waits on its own...
 		_next_event() # ...while the dialogue carries straight on
+	elif event is WaitForInput:
+		_wait_for_input(event)
 	elif event is OptionsEvent:
 		pass
 	else:
@@ -123,6 +125,15 @@ func _play_trigger(trigger: EventTrigger) -> void:
 		if not is_inside_tree():
 			return # the scene changed while we were waiting
 	trigger.play(self)
+
+
+# A WaitForInput: keep the last line up until the player picks up / moves the item, then carry on.
+# Trigger presses do nothing meanwhile, because advance() only moves TextEvents along.
+func _wait_for_input(wait: WaitForInput) -> void:
+	await wait.wait_until_done(self)
+	if not is_inside_tree():
+		return # the scene changed while we were waiting
+	_next_event()
 
 
 # Move on to the first line of the next event.

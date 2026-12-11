@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bonlrqxudpgmw"]
+
+[ext_resource type="PackedScene" uid="uid://d4gcwohwc36o8" path="res://ASSETS/3D/UI/teleport.fbx" id="1_08qsd"]
+[ext_resource type="Shader" uid="uid://c4oagy7h2lmaa" path="res://ASSETS/Shaders/mission.gdshader" id="2_aqfm0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0fsyd"]
+render_priority = 0
+shader = ExtResource("2_aqfm0")
+shader_parameter/base_color = Color(1, 0.87, 0.22, 0.9)
+shader_parameter/accent_color = Color(1, 1, 1, 0)
+shader_parameter/emission_strength = 5.5
+shader_parameter/stripe_count = 18.0
+shader_parameter/stripe_speed = 0.1
+shader_parameter/stripe_softness = 0.18
+shader_parameter/ring_radius = 1.15
+shader_parameter/ring_width = 0.28
+shader_parameter/edge_softness = 0.06
+shader_parameter/pulse_speed = 1.5
+shader_parameter/pulse_amount = 0.18
+shader_parameter/vertical_fade = 1.25
+
+[node name="Mission Highlight" unique_id=490856743 instance=ExtResource("1_08qsd")]
+
+[node name="Circle" parent="." index="0" unique_id=289801391]
+surface_material_override/0 = SubResource("ShaderMaterial_0fsyd")

@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://ct5gasyu8xbcn"]
+
+[ext_resource type="Shader" uid="uid://c54av4ygguphi" path="res://ASSETS/Shaders/light_ray_circle.gdshader" id="1_hh7cm"]
+[ext_resource type="PackedScene" uid="uid://da2qgxxwwitl6" path="res://addons/godot-xr-tools/objects/highlight/highlight_ring.tscn" id="2_3i0b2"]
+[ext_resource type="Texture2D" uid="uid://b7avrj5ap1bte" path="res://ASSETS/UI/ui_dot_smal.png" id="3_ig46j"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3i0b2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ig46j"]
+render_priority = 0
+shader = ExtResource("1_hh7cm")
+shader_parameter/primary_color = Color(1, 1, 1, 1)
+shader_parameter/secondary_color = Color(1, 0.8, 0.4, 1)
+shader_parameter/emission = 2.0
+shader_parameter/emission_mult = 1.0
+shader_parameter/streaks1_count = 5.0
+shader_parameter/streaks2_count = 11.0
+shader_parameter/streaks_fade = 0.4
+shader_parameter/streaks_thickness = 0.5
+shader_parameter/center_radius = 0.1
+shader_parameter/fade_radius = 0.4
+shader_parameter/proximity_fade = false
+shader_parameter/proximity_fade_distance = 0.5
+shader_parameter/billboard = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qdo84"]
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(1, 0.788, 0.47000003, 1)
+albedo_texture = ExtResource("3_ig46j")
+billboard_mode = 1
+grow_amount = 0.025
+
+[node name="SFX_Click_Point" type="Node3D" unique_id=152309204]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=983043037]
+transform = Transform3D(0.065, 0, 0, 0, -2.8412401e-09, -0.065, 0, 0.065, -2.8412401e-09, 0, 0, 0)
+mesh = SubResource("PlaneMesh_3i0b2")
+surface_material_override/0 = SubResource("ShaderMaterial_ig46j")
+
+[node name="HighlightRing" parent="." unique_id=976136991 instance=ExtResource("2_3i0b2")]
+surface_material_override/0 = SubResource("StandardMaterial3D_qdo84")
+script = null

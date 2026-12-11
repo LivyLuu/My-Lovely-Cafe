@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://0ybfwogfdcuf"]
+
+[ext_resource type="Shader" uid="uid://cat25gf2yys1k" path="res://ASSETS/Shaders/god_rays.gdshader" id="1_6x3wk"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_52swb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_orupv"]
+render_priority = 0
+shader = ExtResource("1_6x3wk")
+shader_parameter/ray_color = Color(1, 0.86, 0.6, 1)
+shader_parameter/intensity = 1.6
+shader_parameter/ray_count = 8.0
+shader_parameter/ray_contrast = 0.9
+shader_parameter/sway_speed = 0.8
+shader_parameter/seed = 0.0
+shader_parameter/exit_width = 0.2
+shader_parameter/length_falloff = 1.2
+shader_parameter/opening_softness = 0.18
+shader_parameter/edge_softness = 0.5
+shader_parameter/flip_length = false
+shader_parameter/near_fade_start = 0.6
+shader_parameter/near_fade_end = 3.0
+
+[node name="God Rays" type="Node3D" unique_id=1758112270]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1186553150]
+mesh = SubResource("PrismMesh_52swb")
+surface_material_override/0 = SubResource("ShaderMaterial_orupv")

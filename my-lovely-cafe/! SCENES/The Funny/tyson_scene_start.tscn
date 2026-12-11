@@ -1,0 +1,198 @@
+[gd_scene format=3 uid="uid://dya7v8yu54sql"]
+
+[ext_resource type="Script" uid="uid://64vgcbakbao" path="res://SCRIPTS/cutscene.gd" id="1_41326"]
+[ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="2_hwkac"]
+[ext_resource type="PackedScene" uid="uid://uexyammaps33" path="res://! SCENES/! Game/xr_origin.tscn" id="3_g05b3"]
+[ext_resource type="Material" path="res://addons/godot-xr-tools/materials/pointer.tres" id="4_lxuup"]
+[ext_resource type="PackedScene" uid="uid://wtpox7m5vu2b" path="res://addons/godot-xr-tools/effects/fade.tscn" id="5_jl6do"]
+[ext_resource type="PackedScene" uid="uid://bl4y2vyn8p3nb" path="res://! PREFABS/Environment/invisible_floor.tscn" id="6_8cmoh"]
+[ext_resource type="PackedScene" uid="uid://b7y8048afn1vj" path="res://! PREFABS/dialogue_box_editablerety.tscn" id="7_tktcm"]
+[ext_resource type="Script" uid="uid://b0827lr2sis" path="res://SCRIPTS/Dialogue/dialogue_event.gd" id="8_2ukuu"]
+[ext_resource type="Script" uid="uid://ceuedwpotbi47" path="res://SCRIPTS/Dialogue/text_event.gd" id="9_7561l"]
+[ext_resource type="Script" uid="uid://b4r7y3fbwdojp" path="res://SCRIPTS/Dialogue/event_trigger.gd" id="10_qivn4"]
+[ext_resource type="PackedScene" uid="uid://briqqlmnhff5l" path="res://! SCENES/! Game/!Start.tscn" id="11_vr5xf"]
+[ext_resource type="Script" uid="uid://630tnbfsswmc" path="res://SCRIPTS/Dialogue/dialogue_signal_ref.gd" id="12_7bbou"]
+[ext_resource type="PackedScene" uid="uid://cuxgpxjcippuj" path="res://! PREFABS/Cats/grandpa[CAT].tscn" id="13_fdk0d"]
+[ext_resource type="PackedScene" uid="uid://42fwdc24y2a8" path="res://! PREFABS/Cats/base[CAT].tscn" id="14_xtgvg"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jrayf"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_yk7y5"]
+sky_material = SubResource("ProceduralSkyMaterial_jrayf")
+
+[sub_resource type="Environment" id="Environment_h8eww"]
+background_mode = 1
+sky = SubResource("Sky_yk7y5")
+tonemap_mode = 2
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_un0jq"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yavde"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_fgukw"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Little_Distal_L", "Armature/Skeleton3D:Little_Intermediate_L", "Armature/Skeleton3D:Little_Metacarpal_L", "Armature/Skeleton3D:Little_Proximal_L", "Armature/Skeleton3D:Middle_Distal_L", "Armature/Skeleton3D:Middle_Intermediate_L", "Armature/Skeleton3D:Middle_Metacarpal_L", "Armature/Skeleton3D:Middle_Proximal_L", "Armature/Skeleton3D:Ring_Distal_L", "Armature/Skeleton3D:Ring_Intermediate_L", "Armature/Skeleton3D:Ring_Metacarpal_L", "Armature/Skeleton3D:Ring_Proximal_L", "Armature/Skeleton3D:Thumb_Distal_L", "Armature/Skeleton3D:Thumb_Metacarpal_L", "Armature/Skeleton3D:Thumb_Proximal_L", "Armature/Skeleton:Little_Distal_L", "Armature/Skeleton:Little_Intermediate_L", "Armature/Skeleton:Little_Proximal_L", "Armature/Skeleton:Middle_Distal_L", "Armature/Skeleton:Middle_Intermediate_L", "Armature/Skeleton:Middle_Proximal_L", "Armature/Skeleton:Ring_Distal_L", "Armature/Skeleton:Ring_Intermediate_L", "Armature/Skeleton:Ring_Proximal_L", "Armature/Skeleton:Thumb_Distal_L", "Armature/Skeleton:Thumb_Proximal_L"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2p4ny"]
+animation = &"Default pose"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_wici7"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Index_Distal_L", "Armature/Skeleton3D:Index_Intermediate_L", "Armature/Skeleton3D:Index_Metacarpal_L", "Armature/Skeleton3D:Index_Proximal_L", "Armature/Skeleton:Index_Distal_L", "Armature/Skeleton:Index_Intermediate_L", "Armature/Skeleton:Index_Proximal_L"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_kh7d7"]
+graph_offset = Vector2(-536, 11)
+nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_un0jq")
+nodes/ClosedHand1/position = Vector2(-600, 300)
+nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_yavde")
+nodes/ClosedHand2/position = Vector2(-360, 300)
+nodes/Grip/node = SubResource("AnimationNodeBlend2_fgukw")
+nodes/Grip/position = Vector2(0, 20)
+nodes/OpenHand/node = SubResource("AnimationNodeAnimation_2p4ny")
+nodes/OpenHand/position = Vector2(-600, 100)
+nodes/Trigger/node = SubResource("AnimationNodeBlend2_wici7")
+nodes/Trigger/position = Vector2(-360, 20)
+node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ilc3a"]
+resource_local_to_scene = true
+material = ExtResource("4_lxuup")
+size = Vector3(0.002, 0.002, 10)
+subdivide_depth = 20
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nilgy"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6djh6"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_mpbqw"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Little_Distal_R", "Armature/Skeleton3D:Little_Intermediate_R", "Armature/Skeleton3D:Little_Metacarpal_R", "Armature/Skeleton3D:Little_Proximal_R", "Armature/Skeleton3D:Middle_Distal_R", "Armature/Skeleton3D:Middle_Intermediate_R", "Armature/Skeleton3D:Middle_Metacarpal_R", "Armature/Skeleton3D:Middle_Proximal_R", "Armature/Skeleton3D:Ring_Distal_R", "Armature/Skeleton3D:Ring_Intermediate_R", "Armature/Skeleton3D:Ring_Metacarpal_R", "Armature/Skeleton3D:Ring_Proximal_R", "Armature/Skeleton3D:Thumb_Distal_R", "Armature/Skeleton3D:Thumb_Metacarpal_R", "Armature/Skeleton3D:Thumb_Proximal_R", "Armature/Skeleton:Little_Distal_R", "Armature/Skeleton:Little_Intermediate_R", "Armature/Skeleton:Little_Proximal_R", "Armature/Skeleton:Middle_Distal_R", "Armature/Skeleton:Middle_Intermediate_R", "Armature/Skeleton:Middle_Proximal_R", "Armature/Skeleton:Ring_Distal_R", "Armature/Skeleton:Ring_Intermediate_R", "Armature/Skeleton:Ring_Proximal_R", "Armature/Skeleton:Thumb_Distal_R", "Armature/Skeleton:Thumb_Proximal_R"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kmv1c"]
+animation = &"Default pose"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_vjr3b"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Index_Distal_R", "Armature/Skeleton3D:Index_Intermediate_R", "Armature/Skeleton3D:Index_Metacarpal_R", "Armature/Skeleton3D:Index_Proximal_R", "Armature/Skeleton:Index_Distal_R", "Armature/Skeleton:Index_Intermediate_R", "Armature/Skeleton:Index_Proximal_R"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_vf3oe"]
+graph_offset = Vector2(-552.664, 107.301)
+nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_nilgy")
+nodes/ClosedHand1/position = Vector2(-600, 300)
+nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_6djh6")
+nodes/ClosedHand2/position = Vector2(-360, 300)
+nodes/Grip/node = SubResource("AnimationNodeBlend2_mpbqw")
+nodes/Grip/position = Vector2(0, 40)
+nodes/OpenHand/node = SubResource("AnimationNodeAnimation_kmv1c")
+nodes/OpenHand/position = Vector2(-600, 100)
+nodes/Trigger/node = SubResource("AnimationNodeBlend2_vjr3b")
+nodes/Trigger/position = Vector2(-360, 40)
+node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
+
+[sub_resource type="Resource" id="Resource_xculm"]
+script = ExtResource("9_7561l")
+character_id = &"Player Character"
+events = Array[String](["My grandpa died several days ago", "Ma said he left me some things, I'm not sure why though we we're never very close.", "Maybe he was lonely? ", "no point wondering.", "What's dead is dead"])
+metadata/_custom_type_script = "uid://ceuedwpotbi47"
+
+[sub_resource type="Resource" id="Resource_wjwnr"]
+script = ExtResource("9_7561l")
+character_id = &"Grandfather Cat"
+events = Array[String](["Hey", "Hey Kid"])
+metadata/_custom_type_script = "uid://ceuedwpotbi47"
+
+[sub_resource type="Resource" id="Resource_t32gl"]
+script = ExtResource("9_7561l")
+character_id = &"Player Character"
+events = Array[String](["??"])
+metadata/_custom_type_script = "uid://ceuedwpotbi47"
+
+[sub_resource type="Resource" id="Resource_yfmf0"]
+script = ExtResource("9_7561l")
+character_id = &"Grandfather Cat"
+events = Array[String](["down here"])
+metadata/_custom_type_script = "uid://ceuedwpotbi47"
+
+[sub_resource type="Resource" id="Resource_yo067"]
+script = ExtResource("9_7561l")
+character_id = &"Grandfather Cat"
+events = Array[String](["Man you aged like milk", "don't remember me do ya?", "man times done a number on you", "did you even open what he sent you?", "...", "didn't think so"])
+metadata/_custom_type_script = "uid://ceuedwpotbi47"
+
+[sub_resource type="Resource" id="Resource_8xhed"]
+script = ExtResource("10_qivn4")
+delayed_trigger = true
+trigger_object_name = "HouseSpawnTrigger"
+metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
+
+[node name="Start_Cutscene" type="Node3D" unique_id=501812798]
+script = ExtResource("1_41326")
+
+[node name="💡" type="Node" parent="." unique_id=927782802]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="💡" unique_id=521109439]
+transform = Transform3D(-0.7455762, -0.36207858, 0.5594776, 0.15864988, 0.71895427, 0.676709, -0.6472606, 0.5932992, -0.47859147, -0.42972898, 1.7456923, -1.5396137)
+light_color = Color(0.3904555, 0.70601106, 0.7404437, 1)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="💡" unique_id=1211177570]
+environment = SubResource("Environment_h8eww")
+
+[node name="Player" type="Node" parent="." unique_id=958689797]
+
+[node name="StartXR" parent="Player" unique_id=1162786620 instance=ExtResource("2_hwkac")]
+
+[node name="XROrigin3D" parent="Player" unique_id=1179157175 instance=ExtResource("3_g05b3")]
+
+[node name="AnimationTree" parent="Player/XROrigin3D/LeftHand/LeftHand" parent_id_path=PackedInt32Array(1179157175, 130582469) index="1"]
+tree_root = SubResource("AnimationNodeBlendTree_kh7d7")
+
+[node name="Laser" parent="Player/XROrigin3D/LeftHand/FunctionPointer" parent_id_path=PackedInt32Array(1179157175, 624210100) index="1" unique_id=57717007]
+mesh = SubResource("BoxMesh_ilc3a")
+
+[node name="AnimationTree" parent="Player/XROrigin3D/RightHand/RightHand" parent_id_path=PackedInt32Array(1179157175, 1636239549) index="1"]
+tree_root = SubResource("AnimationNodeBlendTree_vf3oe")
+
+[node name="starting_direction" type="Marker3D" parent="Player" unique_id=890751889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.857302)
+
+[node name="Environment" type="Node" parent="." unique_id=817110247]
+
+[node name="Fade" parent="Environment" unique_id=1077017914 instance=ExtResource("5_jl6do")]
+
+[node name="InvisibleFloor" parent="Environment" unique_id=802506138 instance=ExtResource("6_8cmoh")]
+
+[node name="IntroDialogue" parent="." unique_id=749628244 node_paths=PackedStringArray("left_controller", "right_controller") instance=ExtResource("7_tktcm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4205906, -2.5730534)
+events = Array[ExtResource("8_2ukuu")]([SubResource("Resource_xculm"), SubResource("Resource_wjwnr"), SubResource("Resource_t32gl"), SubResource("Resource_yfmf0"), SubResource("Resource_yo067"), SubResource("Resource_8xhed")])
+scene_change_after_dialogue = true
+next_scene = ExtResource("11_vr5xf")
+left_controller = NodePath("../Player/XROrigin3D/LeftHand")
+right_controller = NodePath("../Player/XROrigin3D/RightHand")
+
+[node name="HouseSpawnTrigger" type="Node" parent="." unique_id=1242477967]
+script = ExtResource("12_7bbou")
+
+[node name="Timer" type="Timer" parent="HouseSpawnTrigger" unique_id=426631576]
+one_shot = true
+
+[node name="Grandpa [CAT]" parent="." unique_id=81972877 instance=ExtResource("13_fdk0d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.9571619)
+
+[node name="KittyCar" parent="." unique_id=8081126 instance=ExtResource("14_xtgvg")]
+transform = Transform3D(0.70710677, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, 0.70710677, 0.9384413, 0, -1.5731747)
+
+[connection signal="timeout" from="HouseSpawnTrigger/Timer" to="HouseSpawnTrigger" method="_on_timer_timeout"]
+
+[editable path="Player/XROrigin3D"]
+[editable path="Player/XROrigin3D/LeftHand/LeftHand"]
+[editable path="Player/XROrigin3D/LeftHand/LeftHand/Hand_Nails_low_L"]
+[editable path="Player/XROrigin3D/LeftHand/FunctionPointer"]
+[editable path="Player/XROrigin3D/RightHand/RightHand"]
+[editable path="Player/XROrigin3D/RightHand/RightHand/Hand_Nails_low_R"]
