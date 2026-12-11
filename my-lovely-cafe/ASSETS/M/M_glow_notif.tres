@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c13kf57hf8k4a"]
+
+[ext_resource type="Shader" uid="uid://c54av4ygguphi" path="res://ASSETS/Shaders/light_ray_circle.gdshader" id="1_gcdf8"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_gcdf8")
+shader_parameter/primary_color = Color(1, 1, 1, 1)
+shader_parameter/secondary_color = Color(1, 0.8, 0.4, 1)
+shader_parameter/emission = 2.0
+shader_parameter/emission_mult = 1.0
+shader_parameter/streaks1_count = 5.0
+shader_parameter/streaks2_count = 11.0
+shader_parameter/streaks_fade = 0.4
+shader_parameter/streaks_thickness = 0.5
+shader_parameter/center_radius = 0.1
+shader_parameter/fade_radius = 0.4
+shader_parameter/spin = false
+shader_parameter/spin_speed = 0.1
+shader_parameter/proximity_fade = false
+shader_parameter/proximity_fade_distance = 0.5
+shader_parameter/billboard = false

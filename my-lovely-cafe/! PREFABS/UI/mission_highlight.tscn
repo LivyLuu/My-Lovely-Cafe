@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://d4gcwohwc36o8" path="res://ASSETS/3D/UI/teleport.fbx" id="1_08qsd"]
 [ext_resource type="Shader" uid="uid://c4oagy7h2lmaa" path="res://ASSETS/Shaders/mission.gdshader" id="2_aqfm0"]
+[ext_resource type="Shader" uid="uid://c54av4ygguphi" path="res://ASSETS/Shaders/light_ray_circle.gdshader" id="3_aqfm0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0fsyd"]
 render_priority = 0
@@ -19,7 +20,31 @@ shader_parameter/pulse_speed = 1.5
 shader_parameter/pulse_amount = 0.18
 shader_parameter/vertical_fade = 1.25
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_uos48"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6liv5"]
+render_priority = 0
+shader = ExtResource("3_aqfm0")
+shader_parameter/primary_color = Color(1, 1, 1, 1)
+shader_parameter/secondary_color = Color(1, 0.8, 0.4, 1)
+shader_parameter/emission = 2.0
+shader_parameter/emission_mult = 1.0
+shader_parameter/streaks1_count = 5.0
+shader_parameter/streaks2_count = 11.0
+shader_parameter/streaks_fade = 0.4
+shader_parameter/streaks_thickness = 0.5
+shader_parameter/center_radius = 0.1
+shader_parameter/fade_radius = 0.4
+shader_parameter/proximity_fade = false
+shader_parameter/proximity_fade_distance = 0.5
+shader_parameter/billboard = false
+
 [node name="Mission Highlight" unique_id=490856743 instance=ExtResource("1_08qsd")]
 
 [node name="Circle" parent="." index="0" unique_id=289801391]
 surface_material_override/0 = SubResource("ShaderMaterial_0fsyd")
+
+[node name="GlowGlow" type="MeshInstance3D" parent="." index="1" unique_id=1173271151]
+transform = Transform3D(1.675, 0, 0, 0, 1.675, 0, 0, 0, 1.675, 0, 0, 0)
+mesh = SubResource("PlaneMesh_uos48")
+surface_material_override/0 = SubResource("ShaderMaterial_6liv5")

@@ -15,6 +15,14 @@ uniform float streaks_thickness : hint_range(0.0, 4.0, 0.01) = 0.5;
 uniform float center_radius : hint_range(0.0, 1.0, 0.01) = 0.1;
 uniform float fade_radius : hint_range(0.0, 1.0, 0.01) = 0.4;
 
+group_uniforms Spin;
+// Turns the whole glow around its centre as one piece, like the stripes on the mission ring.
+// Off = the rays only shimmer in place, exactly as before.
+uniform bool spin = false;
+// Turns per second, the same units as the ring's stripe_speed (0.1 = one full turn every 10 seconds).
+// Negative spins the other way.
+uniform float spin_speed : hint_range(-2.0, 2.0, 0.01) = 0.1;
+
 group_uniforms Alpha;
 uniform bool proximity_fade = false;
 uniform float proximity_fade_distance : hint_range(0.0, 8.0, 0.1) = 0.5;
@@ -42,6 +50,10 @@ void vertex() {
 void fragment() {
 	vec2 centered_uv = UV - 0.5;
 	float angle = (atan(centered_uv.x, centered_uv.y));
+	if(spin){
+		// Both ray layers use this angle, so adding to it turns them together.
+		angle += TIME * spin_speed * TAU;
+	}
 	float radius = length(centered_uv) * 2.0;
 	
 	float view_offset = (NORMAL.x) * 0.5 + 0.5;
