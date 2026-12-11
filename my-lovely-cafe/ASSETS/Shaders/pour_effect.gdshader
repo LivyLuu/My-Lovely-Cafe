@@ -34,19 +34,19 @@ void vertex() {
 		float height = dot(VERTEX, local_up);
 		VERTEX -= local_up * height;
 	} else {
-		// Stream mesh: always points along world-down, regardless of
-		// the cup's rotation — the same "counter-rotate against
-		// MODEL_MATRIX" trick as the liquid fill shader, just building
-		// a full basis instead of a single height value this time.
-		// Mesh is assumed authored along +Y, rim at Y=0 down to the tip.
-		vec3 local_down = transpose(rot) * vec3(0.0, -1.0, 0.0);
-		vec3 reference = abs(local_down.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
-		vec3 right = normalize(cross(reference, local_down));
-		vec3 forward = cross(local_down, right);
-
+		// Stream mesh: always stays upright in the WORLD, regardless of
+		// the cup's rotation, and regardless of how this node is scaled.
+		// The mesh is laid out along world directions (x -> world X,
+		// y -> world up, z -> world Z) at this node's own scale, then that
+		// world-space offset is converted back into the local space the
+		// engine expects. (The old version rebuilt the direction from a
+		// scaled vector and assumed it was unit length, so squashing the
+		// node, e.g. scale.y = 0.18 to fit the spout-to-cup gap, divided
+		// by zero and the whole stream disappeared.)
+		vec3 node_scale = vec3(length(rot[0]), length(rot[1]), length(rot[2]));
 		float wobble = sin(v_uv_y * wobble_freq + TIME * flow_speed) * wobble_amount;
-		float original_y = VERTEX.y;
-		VERTEX = right * (VERTEX.x + wobble) + local_down * (-original_y) + forward * VERTEX.z;
+		vec3 world_offset = vec3(VERTEX.x + wobble, VERTEX.y, VERTEX.z) * node_scale;
+		VERTEX = inverse(rot) * world_offset;
 	}
 }
 

@@ -90,7 +90,7 @@ shape = SubResource("BoxShape3D_2hks4")
 disabled = true
 
 [node name="Pour" type="MeshInstance3D" parent="." index="4" unique_id=1916074576]
-transform = Transform3D(0.02167148, 0, 0, 0, 1.0555751, 0, 0, 0, 0.024783084, -0.12150729, -0.678316, 0)
+transform = Transform3D(0.02167148, 0, 0, 0, 0.15008251, 0, 0, 0, 0.024783084, -0.12150729, 0.17714983, -0.0010694563)
 visible = false
 mesh = SubResource("CylinderMesh_ru02a")
 surface_material_override/0 = SubResource("ShaderMaterial_2j42s")

@@ -40,3 +40,4 @@ surface_material_override/0 = SubResource("StandardMaterial3D_qsax4")
 transform = Transform3D(-2.3841858e-07, 0, 8.03, 0, 8.03, 0, -8.03, 0, -2.3841858e-07, -0.34266353, 0, 0)
 visible = false
 surface_material_override/0 = SubResource("StandardMaterial3D_umiwu")
+script = null

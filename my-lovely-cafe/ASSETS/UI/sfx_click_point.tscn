@@ -38,5 +38,6 @@ surface_material_override/0 = ExtResource("1_b1g4f")
 
 [node name="DOT" parent="." unique_id=976136991 instance=ExtResource("2_3i0b2")]
 surface_material_override/0 = SubResource("StandardMaterial3D_qdo84")
+script = null
 
 [editable path="GLOW"]

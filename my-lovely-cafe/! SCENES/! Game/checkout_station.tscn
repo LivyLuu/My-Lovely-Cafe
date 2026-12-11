@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dsu344oaf77u5" path="res://! SCENES/Stations/food_tray.tscn" id="2_jyb41"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hh6dn"]
-size = Vector3(0.64958, 0.17089844, 1.0202103)
+size = Vector3(0.5544238, 0.076049805, 0.846117)
 
 [node name="Checkout Station" type="Node3D" unique_id=2032981734]
 
@@ -14,7 +14,7 @@ collision_mask = 4
 script = ExtResource("1_qqfs8")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Checkout" unique_id=193909210]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.865964, 1.1296645, -6.507613)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8727903, 1.0822402, -6.495199)
 shape = SubResource("BoxShape3D_hh6dn")
 
 [node name="food_tray" parent="." unique_id=1961634695 instance=ExtResource("2_jyb41")]

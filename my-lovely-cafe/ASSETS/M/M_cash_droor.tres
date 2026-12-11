@@ -1,0 +1,40 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://vwwwrema26tc"]
+
+[ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://ASSETS/Shaders/new_outline.gdshader" id="1_jtve3"]
+[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://ASSETS/Shaders/anime_atmospheric.gdshader" id="2_hl6or"]
+[ext_resource type="Texture2D" uid="uid://dcsehn2m1ik36" path="res://ASSETS/2D/Matcaps/matcap_silver.png" id="3_1t6fg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_452x0"]
+render_priority = 0
+shader = ExtResource("1_jtve3")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 2.481
+shader_parameter/outline_enabled = true
+
+[resource]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_452x0")
+shader = ExtResource("2_hl6or")
+shader_parameter/base_color = Color(0.58345026, 0.58344984, 0.5834498, 1)
+shader_parameter/shade_color = Color(0.33215994, 0.2112, 0.48, 1)
+shader_parameter/shade_threshold = 0.3670000649325
+shader_parameter/shade_softness = 0.18000000785148
+shader_parameter/rim_color = Color(0.2091, 0.23923501, 0.41, 1)
+shader_parameter/rim_power = 8.0
+shader_parameter/rim_strength = 0.578000027455
+shader_parameter/highlight_strength = 0.0
+shader_parameter/highlight_size = 1.0
+shader_parameter/receive_world_shadows = false
+shader_parameter/use_emission = false
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_intensity = 1.0
+shader_parameter/unaffected_by_bloom = false
+shader_parameter/bloom_threshold = 1.0
+shader_parameter/use_matcap = true
+shader_parameter/matcap_texture = ExtResource("3_1t6fg")
+shader_parameter/matcap_strength = 0.06999999843536
+shader_parameter/matcap_tint = Color(0.58, 0.49879998, 0.53533995, 1)
+shader_parameter/use_cubemap = false
+shader_parameter/cubemap_strength = 0.4
+shader_parameter/cubemap_blur = 0.0
+shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
