@@ -15,6 +15,9 @@ class_name DialogueSequence
 
 @export_group("⚙️ Settings") # color: #424242
 @export var characters_per_second: float = 30.0
+## Pressing next while a line is still typing makes it type this many times faster.
+## The line always finishes typing before a press can move on to the next one.
+@export var speed_up_multiplier: float = 5.0
 ## After a BEAT, play the Dialogue Entrance animation again as the box comes back.
 @export var scene_change_after_dialogue: bool = false:
 	set(value):
@@ -73,6 +76,8 @@ func _play_entrance() -> void:
 var _event_index: int = 0
 var _line_index: int = 0
 var _in_beat := false # true while a BEAT has the dialogue box hidden
+var _typing: Tween # the tween typing out the current line
+var _line_typed := false # true once the current line has finished typing
 
 func _on_button_pressed(action_name: String) -> void:
 	if action_name == "trigger_click":
@@ -149,14 +154,34 @@ func _on_dialogue_finished() -> void:
 
 
 func _type_line(line: String) -> void:
+	if _typing:
+		_typing.kill() # stop the previous line's typing if it was still going
 	if dialogue_label == null:
 		push_warning("%s: no DialogueText label found" % name)
+		_line_typed = true # nothing to type, so don't block presses
 		return
 	dialogue_label.text = ""
+	_line_typed = false
 
 	var duration := line.length() / characters_per_second
-	var tween := create_tween()
-	tween.tween_method(_reveal_up_to.bind(line), 0, line.length(), duration)
+	_typing = create_tween()
+	_typing.tween_method(_reveal_up_to.bind(line), 0, line.length(), duration)
+	_typing.finished.connect(_on_line_typed) # finished = the tween reached the end
+
+
+# The current line has finished typing (on its own, or sped up). Now a press can move on.
+func _on_line_typed() -> void:
+	_line_typed = true
+	if _event_index >= events.size() or not events[_event_index] is TextEvent:
+		return
+	# If that was the event's last line and a WaitForInput comes next, start waiting right away.
+	# That way the player can do it while reading the line, without pressing next first.
+	var event := events[_event_index] as TextEvent
+	var next := _event_index + event.skip_ahead
+	if _line_index >= event.events.size() - 1 and next < events.size() and events[next] is WaitForInput:
+		_line_index = 0
+		_event_index = next
+		_show_current_beat() # the line stays on screen: a WaitForInput doesn't change the text
 
 
 func _reveal_up_to(char_count: int, full_line: String) -> void:
@@ -168,6 +193,12 @@ func advance() -> void:
 		return # during a beat, presses do nothing
 	var event := events[_event_index]
 	if event is TextEvent:
+		if not _line_typed:
+			# Still typing: the press speeds it up (pressing again changes nothing),
+			# and only a press after it has finished can move on.
+			if _typing and _typing.is_valid():
+				_typing.set_speed_scale(maxf(speed_up_multiplier, 1.0))
+			return
 		_line_index += 1
 		if _line_index >= event.events.size():
 			_line_index = 0
