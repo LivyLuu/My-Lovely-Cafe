@@ -90,7 +90,7 @@ item = NodePath("../PROPS/GlassCup")
 [sub_resource type="Resource" id="Resource_xxbfb"]
 script = ExtResource("6_o2bab")
 triggered_event_type = 2
-nodes_to_destroy = Array[NodePath]([NodePath("../UI/SFX_Mission_Highlight")])
+nodes_to_destroy = Array[NodePath]([NodePath("../UI/SFX_Mission_Highlight"), NodePath("../UI/UI_arrow")])
 metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 
 [sub_resource type="Resource" id="Resource_7t36e"]
