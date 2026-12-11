@@ -102,7 +102,14 @@ metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 [sub_resource type="Resource" id="Resource_1rbtn"]
 script = ExtResource("8_yq4uu")
 wait_for = 2
+item = NodePath("../STATIONS/Coffee Maker")
 metadata/_custom_type_script = "uid://dkn10pug7o525"
+
+[sub_resource type="Resource" id="Resource_4oqna"]
+script = ExtResource("6_o2bab")
+triggered_event_type = 2
+nodes_to_destroy = Array[NodePath]([NodePath("../UI/SFX_Button_Highlight")])
+metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ajckq"]
 animation = &"Grip"
@@ -181,7 +188,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.771964, 0, -6.530297)
 [node name="DIALOGUE" parent="." unique_id=357526010 node_paths=PackedStringArray("left_controller", "right_controller") instance=ExtResource("3_046o8")]
 transform = Transform3D(0.14731058, 0, -0.48303682, 0, 0.505, 0, 0.48303682, 0, 0.14731058, -5.854694, 1.7830743, -8.00123)
 dialogue_entrance = &"fade_in_bottom"
-events = Array[ExtResource("19_i0oun")]([SubResource("Resource_wjwnr"), SubResource("Resource_8xhed"), SubResource("Resource_yq4uu"), SubResource("Resource_o2bab"), SubResource("Resource_y2q7l"), SubResource("Resource_h1ucd"), SubResource("Resource_ajckq"), SubResource("Resource_iuylv"), SubResource("Resource_2yvj0"), SubResource("Resource_xxbfb"), SubResource("Resource_7t36e"), SubResource("Resource_1rbtn")])
+events = Array[ExtResource("19_i0oun")]([SubResource("Resource_wjwnr"), SubResource("Resource_8xhed"), SubResource("Resource_yq4uu"), SubResource("Resource_o2bab"), SubResource("Resource_y2q7l"), SubResource("Resource_h1ucd"), SubResource("Resource_ajckq"), SubResource("Resource_iuylv"), SubResource("Resource_2yvj0"), SubResource("Resource_xxbfb"), SubResource("Resource_7t36e"), SubResource("Resource_1rbtn"), SubResource("Resource_4oqna")])
 replay_entrance_after_beat = true
 next_scene = ExtResource("1_j8ey5")
 left_controller = NodePath("../XROrigin3D/LeftHand")
@@ -245,6 +252,7 @@ visible = false
 
 [node name="SFX_Button_Highlight" parent="UI" unique_id=152309204 instance=ExtResource("22_iuylv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5085826, 1.4633543, -9.475019)
+visible = false
 
 [node name="ENVIRONMENT" type="Node" parent="." unique_id=747379394]
 
