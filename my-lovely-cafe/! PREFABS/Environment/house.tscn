@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bn56reoabl3gf"]
 
+[ext_resource type="Script" uid="uid://ckdm428gnde0j" path="res://SCRIPTS/Managers/cafe_decorator.gd" id="1_061x7"]
 [ext_resource type="PackedScene" uid="uid://d3gve6c7wpcyo" path="res://ASSETS/3D/Environment/cafe_f1_glb.tscn" id="2_3436j"]
 [ext_resource type="PackedScene" uid="uid://0ybfwogfdcuf" path="res://! PREFABS/Environment/god_rays.tscn" id="3_061x7"]
 [ext_resource type="PackedScene" uid="uid://c64k870db04ym" path="res://ASSETS/3D/Environment/Interior/Misc/curtains.tscn" id="3_3436j"]
@@ -17,6 +18,7 @@ size = Vector3(0.1540184, 0.22790527, 0.060058594)
 size = Vector3(156.42798, 0.30488586, 137.60156)
 
 [node name="CAFE" type="Node3D" unique_id=770336884]
+script = ExtResource("1_061x7")
 
 [node name="CAFE_F1" parent="." unique_id=2000550782 instance=ExtResource("2_3436j")]
 
