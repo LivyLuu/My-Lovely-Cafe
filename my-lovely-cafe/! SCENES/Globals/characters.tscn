@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://k27044e6hque" path="res://SCRIPTS/Managers/characters.gd" id="1_t2ai0"]
 [ext_resource type="Script" uid="uid://0udydmoqas0c" path="res://SCRIPTS/resources/character_data.gd" id="2_4i8mg"]
 [ext_resource type="Texture2D" uid="uid://ckca2d1ga8q6q" path="res://ASSETS/2D/Characters/ico_grandpa_cat.png" id="3_fln6s"]
+[ext_resource type="AudioStream" uid="uid://ckxoumax8b0xu" path="res://ASSETS/Audio/Cat Talk/Grandpa.mp3" id="4_wwp6f"]
 
 [sub_resource type="Resource" id="Resource_fln6s"]
 script = ExtResource("2_4i8mg")
@@ -16,6 +17,7 @@ script = ExtResource("2_4i8mg")
 id_name = &"grandfather_cat"
 display_name = "Grandfather Cat"
 portrait = ExtResource("3_fln6s")
+voice = ExtResource("4_wwp6f")
 metadata/_custom_type_script = "uid://0udydmoqas0c"
 
 [node name="Characters" type="Node" unique_id=1825367966]

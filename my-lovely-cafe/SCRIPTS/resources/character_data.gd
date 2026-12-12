@@ -5,3 +5,4 @@ class_name CharacterData
 @export var id_name: StringName      # e.g. &"talula" — the lookup key
 @export var display_name: String
 @export var portrait: Texture2D
+@export var voice: AudioStreamMP3

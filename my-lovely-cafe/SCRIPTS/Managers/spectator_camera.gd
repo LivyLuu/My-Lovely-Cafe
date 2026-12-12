@@ -5,9 +5,14 @@ extends Node
 ##
 ## To turn it off: Project Settings > Globals > Autoload, remove SpectatorCamera.
 
-enum Mode { SMOOTH_FIRST_PERSON, OVER_THE_SHOULDER }
+## SMOOTH_FIRST_PERSON: right in the player's eyes.
+## OVER_THE_SHOULDER: well behind and above, looking at the player.
+## BEHIND_THE_HEAD: in between, first person pulled back a little (see pull_back / raise below).
+enum Mode { SMOOTH_FIRST_PERSON, OVER_THE_SHOULDER, BEHIND_THE_HEAD }
 
-@export var mode := Mode.OVER_THE_SHOULDER
+## This is an autoload, so there's no Inspector for these while editing: change the numbers here.
+## To try values live: run the game, Scene dock > Remote > root > SpectatorCamera, edit in the Inspector.
+@export var mode := Mode.BEHIND_THE_HEAD
 ## How fast the camera catches up with the head. Lower = smoother and floatier.
 @export var smoothing := 4.0
 @export var window_size := Vector2i(1280, 720)
@@ -15,6 +20,12 @@ enum Mode { SMOOTH_FIRST_PERSON, OVER_THE_SHOULDER }
 @export_range(0.25, 1.0, 0.05) var render_scale := 0.75
 ## Testing aid: show the window even when no headset is running.
 @export var show_without_xr := false
+
+@export_group("Behind The Head")
+## How far behind the eyes the camera sits. 0 = first person, Over The Shoulder is about 1.1.
+@export_range(0.0, 1.5, 0.05) var pull_back := 0.5
+## How far above the eyes the camera sits, so it peeks over the player's head.
+@export_range(0.0, 0.5, 0.01) var raise := 0.12
 
 var _window: Window
 var _cam: Camera3D
@@ -46,6 +57,14 @@ func _target_for(head: Camera3D) -> Transform3D:
 	var h := head.global_transform
 	if mode == Mode.SMOOTH_FIRST_PERSON:
 		return h
+	if mode == Mode.BEHIND_THE_HEAD:
+		# looks where the player looks, just from a little behind and above their eyes
+		var forward := -h.basis.z
+		var pos := h.origin - forward * pull_back + Vector3.UP * raise
+		if absf(forward.y) > 0.98:
+			return Transform3D(h.basis, pos) # looking straight up or down: there's no "level" to keep
+		# looking_at keeps the camera level (no head tilt/roll), which is easier to watch
+		return Transform3D(Basis.looking_at(forward), pos)
 	var back := h.basis.z # a camera looks down -Z, so +Z is behind the head
 	back.y = 0.0
 	back = back.normalized() if back.length_squared() > 0.0001 else Vector3.BACK
