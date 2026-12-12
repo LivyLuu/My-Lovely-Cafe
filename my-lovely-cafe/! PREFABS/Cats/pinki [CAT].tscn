@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://bih0piribhtgi"]
+
+[ext_resource type="Script" uid="uid://bdditubgdiwl6" path="res://SCRIPTS/Managers/cat_control.gd" id="1_35joq"]
+[ext_resource type="PackedScene" uid="uid://42fwdc24y2a8" path="res://! PREFABS/Cats/base[CAT].tscn" id="2_2tfuu"]
+[ext_resource type="Material" uid="uid://b4erf2x64iu61" path="res://ASSETS/M/Cats/m_eye_blue.tres" id="4_2tfuu"]
+[ext_resource type="Texture2D" uid="uid://rj5q5fqibaxu" path="res://ASSETS/2D/T/cat/fur_height_ref.png" id="5_v3jg8"]
+[ext_resource type="Script" uid="uid://ctsuggo81eup7" path="res://SCRIPTS/Shaders/fur_look.gd" id="6_efu4j"]
+
+[sub_resource type="Resource" id="Resource_vmvpd"]
+resource_name = "white long fur - hidden base"
+script = ExtResource("6_efu4j")
+fur_layers = 8
+fur_length = 0.15
+gravity = 1.0
+strand_density = 40.0
+fur_density = 1.0
+min_strand_height = 0.51
+clumping = 0.15
+clump_size = 24.0
+tip_softness = 1.0
+silhouette_softness = 0.45
+strand_detail = 0.5
+fluff_amount = 0.15
+fluff_size = 0.02
+bump_strength = 0.04
+use_surface_texture = false
+height_map = ExtResource("5_v3jg8")
+fur_tint = Color(0.98, 0.60760003, 0.8062133, 1)
+match_base = 0.0
+root_tint = Color(0.97, 0.86, 0.93, 1)
+root_shade = 0.95
+tip_shade = 1.12
+strand_variation = 0.08
+softness = 0.9
+rim_color = Color(1, 0.88, 0.94, 1)
+rim_strength = 0.4
+smooth_normals = 1.0
+solid_core = 0.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sbpan"]
+size = Vector3(2.3764496, 1, 1.7376862)
+
+[node name="Pinki [CAT]" type="Node3D" unique_id=81972877 node_paths=PackedStringArray("animation_tree")]
+script = ExtResource("1_35joq")
+animation_tree = NodePath("KittyCar/AnimationTree")
+starting_animation = "idle"
+
+[node name="KittyCar" parent="." unique_id=8081126 instance=ExtResource("2_2tfuu")]
+
+[node name="Skeleton3D" parent="KittyCar/Armature" parent_id_path=PackedInt32Array(8081126, 2063211287) index="0" unique_id=1887515163]
+bones/0/position = Vector3(0.0023657233, 0.2189784, -0.094453774)
+bones/3/rotation = Quaternion(-0.48337856, -5.715944e-08, -3.4894054e-08, 0.87541145)
+bones/7/rotation = Quaternion(0.038013007, -0.40425286, -0.3331346, 0.8509736)
+bones/9/rotation = Quaternion(0.04659841, 0.34699488, 0.34201455, 0.8720374)
+bones/11/rotation = Quaternion(0.21992336, 0.22370265, 0.067688294, 0.94710577)
+bones/15/rotation = Quaternion(0.2574827, 0.23734373, -0.09061403, 0.93228734)
+bones/18/rotation = Quaternion(0.22730248, 0.26847565, 0.052169114, 0.9346298)
+bones/22/rotation = Quaternion(0.15392168, 0.2314262, 0.19157618, 0.9413016)
+bones/25/rotation = Quaternion(-0.36427248, -0.5973513, -0.46236327, 0.5446992)
+bones/29/rotation = Quaternion(0.31740883, 0.70216286, 0.5323819, -0.35041195)
+bones/33/rotation = Quaternion(-0.36211267, 0.5966736, 0.46210003, 0.5471002)
+bones/37/rotation = Quaternion(-0.32007706, 0.70023483, 0.5365597, 0.34543547)
+bones/41/position = Vector3(0.07766224, 0.09438503, 0.008506382)
+bones/44/position = Vector3(-0.08338228, 0.094385, 0.008506374)
+bones/47/rotation = Quaternion(0.9993416, -0.00034226762, -0.014333652, 0.03333027)
+bones/48/rotation = Quaternion(0.24543573, -9.50234e-05, -0.0004968618, 0.96941274)
+bones/49/rotation = Quaternion(0.30329326, 5.578617e-08, -1.834678e-08, 0.95289725)
+bones/51/rotation = Quaternion(0.36698374, 1.0793557e-07, 7.658766e-08, 0.9302274)
+bones/52/rotation = Quaternion(0.3302751, 6.903083e-08, 1.1282247e-07, 0.94388473)
+bones/53/rotation = Quaternion(0.4976687, -2.3469221e-08, 2.1702382e-07, 0.86736727)
+bones/54/rotation = Quaternion(0.47657603, -1.3066834e-07, 1.2244064e-07, 0.87913334)
+bones/55/rotation = Quaternion(0.3873533, -1.2796453e-07, 4.012394e-09, 0.92193145)
+bones/56/position = Vector3(0.08348598, -0.035066254, -0.054245144)
+bones/59/position = Vector3(-0.09231869, -0.03495583, -0.04920925)
+
+[node name="CatBase" parent="KittyCar/Armature/Skeleton3D" index="0" unique_id=65021173]
+surface_material_override/2 = ExtResource("4_2tfuu")
+fur_look = SubResource("Resource_vmvpd")
+
+[node name="CollisionShape3D" parent="KittyCar/Armature/VisionArea" parent_id_path=PackedInt32Array(8081126, 1580930395) index="0" unique_id=407491054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06012249, 0.4872601, 0.8808701)
+shape = SubResource("BoxShape3D_sbpan")
+
+[editable path="KittyCar"]

@@ -1,0 +1,29 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d4iran3vykoo1"]
+
+[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="1_wxvl7"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wxvl7")
+shader_parameter/base_color = Color(0.95212406, 0.9024048, 0.8270164, 1)
+shader_parameter/shade_color = Color(0.5229, 0.5280184, 0.83, 1)
+shader_parameter/shade_threshold = 0.3670000649325
+shader_parameter/shade_softness = 0.00999999977648
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_power = 1.0
+shader_parameter/rim_strength = 0.578000027455
+shader_parameter/highlight_strength = 0.0
+shader_parameter/highlight_size = 1.0
+shader_parameter/receive_world_shadows = false
+shader_parameter/use_emission = false
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_intensity = 1.0
+shader_parameter/unaffected_by_bloom = false
+shader_parameter/bloom_threshold = 1.0
+shader_parameter/use_matcap = false
+shader_parameter/matcap_strength = 1.0
+shader_parameter/matcap_tint = Color(1, 1, 1, 1)
+shader_parameter/use_cubemap = false
+shader_parameter/cubemap_strength = 0.4
+shader_parameter/cubemap_blur = 0.0
+shader_parameter/cubemap_tint = Color(1, 1, 1, 1)

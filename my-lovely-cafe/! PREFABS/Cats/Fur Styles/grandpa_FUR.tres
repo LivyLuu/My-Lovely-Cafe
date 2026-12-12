@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="FurLook" format=3 uid="uid://bnhoj280gnkib"]
 
-[ext_resource type="Texture2D" uid="uid://cxraav33udjdf" path="res://! PREFABS/Cats/T/GrandpaCat_fur_height.png" id="1_m3xkh"]
+[ext_resource type="Texture2D" uid="uid://dwesfsvalq68t" path="res://ASSETS/2D/T/cat/fur_height_ref_medium.png" id="1_m3xkh"]
 [ext_resource type="Script" uid="uid://ctsuggo81eup7" path="res://SCRIPTS/Shaders/fur_look.gd" id="2_cklxk"]
 
 [resource]
