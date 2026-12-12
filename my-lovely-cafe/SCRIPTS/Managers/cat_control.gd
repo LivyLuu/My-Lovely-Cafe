@@ -18,6 +18,8 @@ const SPEED = 4.0
 	set(value):
 		animation_tree = value
 		notify_property_list_changed() # refill the Starting Animation dropdown from the new tree
+		if is_node_ready():
+			_setup_appearance() # a different tree may move different blend shapes
 ## The animation this cat plays when it loads in: the states in its AnimationTree.
 ## An Animation trigger in the dialogue can change it later.
 ## Empty = whatever the state machine's Start arrow goes to.
@@ -25,9 +27,24 @@ const SPEED = 4.0
 
 var state_machine: AnimationNodeStateMachinePlayback
 @export_group("Appearance") #color: #6d97a7
-@export var blend_shapes: String
+## The mesh whose blend shapes give this cat its look. Left empty, the first mesh with blend
+## shapes inside this cat gets used (CatBase). Its blend shapes are listed below.
+@export var appearance_mesh: MeshInstance3D:
+	set(value):
+		appearance_mesh = value
+		notify_property_list_changed() # list this mesh's blend shapes below
+		if is_node_ready():
+			_setup_appearance()
+## What you set below, saved per blend shape: {"Nose Foreward": {"value": 0.6, "override": true}}.
+## Only shapes you've changed are in here, so everything else stays exactly as the cat comes.
+@export_storage var appearance := {}
+
+var _animated_shapes := {} # blend shapes the animations move (name -> true)
+var _hooked_tree: AnimationTree # the AnimationTree we listen to, to fix values after each frame
+var _shape_mesh: MeshInstance3D # the appearance mesh, looked up once (not every frame)
 
 func _ready() -> void:
+	_setup_appearance()
 	var tree := _get_animation_tree()
 	if tree == null:
 		push_warning("%s: no AnimationTree found. Drag one into Animation Tree." % name)
@@ -97,5 +114,128 @@ func _apply_look_at() -> void:
 		return   # @tool script: don't change the modifiers while editing (it would save into the scene)
 	for modifier in find_children("*", "LookAtModifier3D", true, false):
 		modifier.active = look_at_player
-		
+
+#endregion ------------------------
+
+
+#region --------- APPEARANCE (blend shapes) ---------
+# Each blend shape on the appearance mesh shows up in the Inspector as
+#   Blend Shapes > <shape name> > Value / Override Animation
+# Override Animation ON:  this cat's value always wins, even while an animation moves that shape
+#                         (a nose you pushed forward stays forward in every animation).
+# Override Animation OFF: the animation takes over while it moves the shape. It starts from this cat's
+#                         value and goes from there, so it never stacks on top of it (squinty eyes still
+#                         close all the way when the cat blinks, without "double" closing).
+const SHAPE_PREFIX := "blend_shapes/"
+
+# The dragged-in mesh, or if that's empty, the first mesh with blend shapes inside this cat.
+func _appearance_mesh() -> MeshInstance3D:
+	if appearance_mesh:
+		return appearance_mesh
+	for mesh in find_children("*", "MeshInstance3D", true, false):
+		if mesh.mesh and mesh.get_blend_shape_count() > 0:
+			return mesh
+	return null
+
+# Two Inspector rows per blend shape. They aren't saved on their own: _set() stores them in `appearance`.
+func _get_property_list() -> Array[Dictionary]:
+	var props: Array[Dictionary] = []
+	var mesh := _appearance_mesh()
+	if mesh == null:
+		return props
+	for i in mesh.get_blend_shape_count():
+		var shape := String(mesh.mesh.get_blend_shape_name(i))
+		props.append({"name": SHAPE_PREFIX + shape + "/value", "type": TYPE_FLOAT,
+				"hint": PROPERTY_HINT_RANGE, "hint_string": "0,1,0.01,or_less,or_greater",
+				"usage": PROPERTY_USAGE_EDITOR})
+		props.append({"name": SHAPE_PREFIX + shape + "/override_animation", "type": TYPE_BOOL,
+				"usage": PROPERTY_USAGE_EDITOR})
+	return props
+
+# "blend_shapes/Nose Foreward/value" -> ["Nose Foreward", "value"]. Anything else -> [].
+func _split_shape_property(property: StringName) -> PackedStringArray:
+	var text := String(property)
+	if not text.begins_with(SHAPE_PREFIX):
+		return PackedStringArray()
+	var rest := text.trim_prefix(SHAPE_PREFIX)
+	return PackedStringArray([rest.get_base_dir(), rest.get_file()])
+
+func _get(property: StringName) -> Variant:
+	var parts := _split_shape_property(property)
+	if parts.is_empty():
+		return null # not one of ours: Godot handles it normally
+	var entry: Dictionary = appearance.get(parts[0], {})
+	if parts[1] == "value":
+		return entry.get("value", _shape_value_now(parts[0])) # not changed yet: show what the cat has
+	return entry.get("override", false)
+
+func _set(property: StringName, value: Variant) -> bool:
+	var parts := _split_shape_property(property)
+	if parts.is_empty():
+		return false
+	var shape := parts[0]
+	var entry: Dictionary = appearance.get(shape, {"value": _shape_value_now(shape), "override": false})
+	if parts[1] == "value":
+		entry["value"] = float(value)
+	else:
+		entry["override"] = bool(value)
+	appearance[shape] = entry
+	_apply_appearance(false)
+	return true
+
+func _shape_value_now(shape: String) -> float:
+	var mesh := _appearance_mesh()
+	var i := mesh.find_blend_shape_by_name(shape) if mesh else -1
+	return mesh.get_blend_shape_value(i) if i != -1 else 0.0
+
+# Listen to the AnimationTree (it says when it has written this frame's values) and note which
+# blend shapes its animations move.
+func _setup_appearance() -> void:
+	if _hooked_tree and _hooked_tree.mixer_applied.is_connected(_on_animation_applied):
+		_hooked_tree.mixer_applied.disconnect(_on_animation_applied)
+	_hooked_tree = null
+	_animated_shapes.clear()
+	var mesh := _appearance_mesh()
+	_shape_mesh = mesh
+	var tree := _get_animation_tree()
+	if mesh and tree:
+		var root := tree.get_node_or_null(tree.root_node)
+		for anim_name in tree.get_animation_list():
+			var anim := tree.get_animation(anim_name)
+			for t in anim.get_track_count():
+				if anim.track_get_type(t) != Animation.TYPE_BLEND_SHAPE:
+					continue
+				var path := anim.track_get_path(t)
+				if root and root.get_node_or_null(NodePath(path.get_concatenated_names())) == mesh:
+					_animated_shapes[path.get_concatenated_subnames()] = true
+		tree.mixer_applied.connect(_on_animation_applied)
+		_hooked_tree = tree
+	_apply_appearance(false)
+
+func _on_animation_applied() -> void:
+	_apply_appearance(true)
+
+# Puts this cat's blend shape values on the mesh. `after_animation` = the AnimationTree has just
+# written this frame's values, so for shapes it moves we can read what it wanted and adjust that.
+func _apply_appearance(after_animation: bool) -> void:
+	if not is_node_ready():
+		return # still loading: _ready() sets things up
+	var mesh := _shape_mesh
+	if not is_instance_valid(mesh):
+		return
+	for shape in appearance:
+		var i := mesh.find_blend_shape_by_name(shape)
+		if i == -1:
+			continue # renamed or removed in Blender: skip it
+		var mine: float = appearance[shape].get("value", 0.0)
+		if appearance[shape].get("override", false) or not _animated_shapes.has(shape) or not after_animation:
+			# Override on, a shape no animation moves, or the animation hasn't run yet this frame
+			# (right after loading, or while you drag a slider): just this cat's value.
+			mesh.set_blend_shape_value(i, mine)
+		else:
+			# The animation just wrote its value (0 = it isn't moving this shape right now). Start from
+			# this cat's value and let the animation carry it the rest of the way to 1, so the two never
+			# add up: 0 -> mine, 1 -> 1.
+			var from_animation := mesh.get_blend_shape_value(i)
+			mesh.set_blend_shape_value(i, lerpf(mine, 1.0, from_animation))
 #endregion ------------------------
