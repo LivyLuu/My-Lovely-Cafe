@@ -29,8 +29,10 @@ func _apply() -> void:
 		return
 	# The shader shows color x image, so send white when there's an image: then the image shows
 	# exactly as it is. No image: the plain color.
+	# With an image the alpha is 0 too. The sky orb's opaque shader never reads that alpha, so it
+	# changes nothing you can see. The RGB must stay white: black x image = a black sky.
 	if texture:
-		mat.set_shader_parameter("base_color", Color.WHITE)
+		mat.set_shader_parameter("base_color", Color(1.0, 1.0, 1.0, 0.0))
 	else:
 		mat.set_shader_parameter("base_color", color)
 	mat.set_shader_parameter("albedo_texture", texture) # empty = just the color

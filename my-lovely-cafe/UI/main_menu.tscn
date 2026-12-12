@@ -4,6 +4,10 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8ovlg"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p8ccj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tk8dj"]
+
 [node name="Main_Menu" type="CanvasLayer" unique_id=351910339]
 script = ExtResource("1_8ovlg")
 new_game_scene = "uid://dg8kcfxni5bjm"
@@ -162,6 +166,201 @@ offset_right = 40.0
 offset_bottom = 40.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_8ovlg")
 text = "🢀"
+
+[node name="Decor Main" type="CanvasLayer" parent="." unique_id=274229399]
+visible = false
+
+[node name="Control" type="Control" parent="Decor Main" unique_id=1452000714]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -125.0
+offset_right = 100.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Decor Main/Control" unique_id=1541552125]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -125.0
+offset_right = 100.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.54908705, 0.38551006, 0.28854892, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="Decor Main/Control" unique_id=61605652]
+clip_contents = true
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -44.0
+offset_top = -86.0
+offset_right = 192.0
+offset_bottom = 161.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.64, 0.64)
+theme_override_constants/margin_left = 119
+theme_override_constants/margin_top = 164
+theme_override_constants/margin_right = 106
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Decor Main/Control/MarginContainer" unique_id=38201612]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Decor Main/Control/MarginContainer/VBoxContainer" unique_id=1412408580]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "MENU"
+horizontal_alignment = 1
+
+[node name="btn_Decor" type="Button" parent="Decor Main/Control/MarginContainer/VBoxContainer" unique_id=1747204175]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Decor"
+
+[node name="btn_cats" type="Button" parent="Decor Main/Control/MarginContainer/VBoxContainer" unique_id=592587836]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Cats"
+
+[node name="btn_save_n_exit" type="Button" parent="Decor Main/Control/MarginContainer/VBoxContainer" unique_id=169554752]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Save & Exit"
+
+[node name="btn_exit_to_previous_scene" type="Button" parent="Decor Main/Control/MarginContainer/VBoxContainer" unique_id=1648056825]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Exit
+"
+
+[node name="MarginContainer2" type="MarginContainer" parent="Decor Main/Control" unique_id=666934920]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -41.0
+offset_right = -1.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+
+[node name="btn_settings" type="Button" parent="Decor Main/Control/MarginContainer2" unique_id=1550325543]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_p8ccj")
+text = "⚙️"
+
+[node name="Decor Menu" type="CanvasLayer" parent="." unique_id=578650970]
+visible = false
+
+[node name="Control" type="Control" parent="Decor Menu" unique_id=2006057372]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -125.0
+offset_right = 100.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Decor Menu/Control" unique_id=65865768]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -125.0
+offset_right = 100.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.8417351, 0.5058176, 0.5545934, 1)
+
+[node name="btn_back_to_main_menu" type="Button" parent="Decor Menu/Control" unique_id=456527323]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_tk8dj")
+text = "🢀"
+
+[node name="MarginContainer" type="MarginContainer" parent="Decor Menu/Control" unique_id=1025800889]
+clip_contents = true
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -44.0
+offset_top = -86.0
+offset_right = 192.0
+offset_bottom = 161.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.64, 0.64)
+theme_override_constants/margin_left = 119
+theme_override_constants/margin_top = 164
+theme_override_constants/margin_right = 106
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Decor Menu/Control/MarginContainer" unique_id=1642025268]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Decor Menu/Control/MarginContainer/VBoxContainer" unique_id=1807601607]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Decor"
+horizontal_alignment = 1
+
+[node name="btn_furniture" type="Button" parent="Decor Menu/Control/MarginContainer/VBoxContainer" unique_id=469434539]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Furniture"
+
+[node name="btn_wallpaper" type="Button" parent="Decor Menu/Control/MarginContainer/VBoxContainer" unique_id=1730906904]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Wallpaper"
+
+[node name="btn_lights" type="Button" parent="Decor Menu/Control/MarginContainer/VBoxContainer" unique_id=1436923367]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Lights"
+
+[node name="btn_misc" type="Button" parent="Decor Menu/Control/MarginContainer/VBoxContainer" unique_id=1059769313]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Misc
+"
 
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/btn_start" to="." method="_on_btn_start_pressed"]
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/btn_level_select" to="." method="_on_btn_level_select_pressed"]

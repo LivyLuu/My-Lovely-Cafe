@@ -5,12 +5,13 @@ class_name FinalFur
 ##
 ## This node's own mesh and materials are never touched. The script builds hidden child
 ## MultiMeshInstance3D nodes that draw a copy of just the fur surface once per layer using
-## ASSETS/Shaders/fur_quest.gdshader, so a whole coat is ONE draw call. Those children are
+## SCRIPTS/Shaders/fur_quest.gdshader, so a whole coat is ONE draw call. Those children are
 ## internal and have no owner, so they are never saved into your scenes. Up close you get all
 ## the layers; farther away a cheaper copy with half the layers takes over (see Quest / Performance).
 
-const FUR_SHADER := preload("res://ASSETS/Shaders/fur_quest.gdshader")
-const BASE_HIDER_SHADER := preload("res://ASSETS/Shaders/fur_base_hider.gdshader")
+# Loaded by ID, not by folder, so moving these shaders to another folder can't break the fur again.
+const FUR_SHADER := preload("uid://dpyigoh52ka3a") # SCRIPTS/Shaders/fur_quest.gdshader
+const BASE_HIDER_SHADER := preload("uid://4sf5kwf4u8jp") # SCRIPTS/Shaders/fur_base_hider.gdshader
 const MAX_LAYERS := 24
 # Wrap-lighting amount at which the fur's brightness matches a default StandardMaterial3D
 # (measured against the cat's body material from several angles; within a few percent).
