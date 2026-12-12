@@ -310,6 +310,32 @@ metadata/_edit_lock_ = true
 [node name="Counter" parent="ENVIRONMENT" unique_id=1533794548 instance=ExtResource("17_fad2j")]
 metadata/_edit_lock_ = true
 
+[node name="SEATS" type="Node" parent="ENVIRONMENT" unique_id=613863572]
+
+[node name="Chair" parent="ENVIRONMENT/SEATS" unique_id=2046093826 instance=ExtResource("39_y2q7l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99130034, 0, -4.056025)
+
+[node name="Chair2" parent="ENVIRONMENT/SEATS" unique_id=1179477867 instance=ExtResource("39_y2q7l")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.99130034, 0, -2.0491173)
+
+[node name="Chair7" parent="ENVIRONMENT/SEATS" unique_id=1081871075 instance=ExtResource("39_y2q7l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99130034, 0, -8.319466)
+
+[node name="Chair8" parent="ENVIRONMENT/SEATS" unique_id=707091688 instance=ExtResource("39_y2q7l")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.99130034, 0, -6.3125587)
+
+[node name="Chair3" parent="ENVIRONMENT/SEATS" unique_id=465242637 instance=ExtResource("39_y2q7l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9183216, 0, -3.283616)
+
+[node name="Chair4" parent="ENVIRONMENT/SEATS" unique_id=472353497 instance=ExtResource("39_y2q7l")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.9183216, 0, -1.2767084)
+
+[node name="Chair5" parent="ENVIRONMENT/SEATS" unique_id=1648566212 instance=ExtResource("39_y2q7l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9183216, 0, -6.5423865)
+
+[node name="Chair6" parent="ENVIRONMENT/SEATS" unique_id=1493362974 instance=ExtResource("39_y2q7l")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.9183216, 0, -4.535479)
+
 [node name="STATIONS" type="Node" parent="." unique_id=486600263]
 
 [node name="Coffee Maker" parent="STATIONS" unique_id=787263129 instance=ExtResource("21_8o4tc")]
@@ -372,32 +398,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.850575, 1.0467935, -7.6122
 
 [node name="open_sign" parent="." unique_id=1656319326 instance=ExtResource("38_iuylv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40237546, 0.8728614, 2.9828763)
-
-[node name="SEATS" type="Node" parent="." unique_id=613863572]
-
-[node name="Chair" parent="SEATS" unique_id=2046093826 instance=ExtResource("39_y2q7l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99130034, 0, -4.056025)
-
-[node name="Chair2" parent="SEATS" unique_id=1179477867 instance=ExtResource("39_y2q7l")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.99130034, 0, -2.0491173)
-
-[node name="Chair7" parent="SEATS" unique_id=1081871075 instance=ExtResource("39_y2q7l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99130034, 0, -8.319466)
-
-[node name="Chair8" parent="SEATS" unique_id=707091688 instance=ExtResource("39_y2q7l")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.99130034, 0, -6.3125587)
-
-[node name="Chair3" parent="SEATS" unique_id=465242637 instance=ExtResource("39_y2q7l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9183216, 0, -3.283616)
-
-[node name="Chair4" parent="SEATS" unique_id=472353497 instance=ExtResource("39_y2q7l")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.9183216, 0, -1.2767084)
-
-[node name="Chair5" parent="SEATS" unique_id=1648566212 instance=ExtResource("39_y2q7l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9183216, 0, -6.5423865)
-
-[node name="Chair6" parent="SEATS" unique_id=1493362974 instance=ExtResource("39_y2q7l")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.9183216, 0, -4.535479)
 
 [node name="GlassCup" parent="." unique_id=512982795 groups=["water"] instance=ExtResource("41_xxbfb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.940358, 1.047766, -7.375271)

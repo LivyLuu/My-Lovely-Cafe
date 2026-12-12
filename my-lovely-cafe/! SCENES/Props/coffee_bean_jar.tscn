@@ -3,18 +3,18 @@
 [ext_resource type="PackedScene" uid="uid://dromc2sombgqw" path="res://ASSETS/3D/Props/Coffee Bean JAR.fbx" id="1_gybhn"]
 [ext_resource type="PackedScene" uid="uid://ggf47shdsuo7" path="res://ASSETS/3D/Props/Bean Scooper.fbx" id="2_fuee5"]
 [ext_resource type="PackedScene" uid="uid://buvu1x6g3u0is" path="res://ASSETS/3D/Props/Coffee Bean.fbx" id="3_hs476"]
-[ext_resource type="PackedScene" uid="uid://dfrsrdtq276dw" path="res://ASSETS/3D/Props/Coffee Bean LID.fbx" id="4_v7yds"]
+[ext_resource type="PackedScene" uid="uid://bbhptvuwlhplu" path="res://! PREFABS/Props/Lid.tscn" id="4_v7yds"]
 
 [node name="Coffee Bean JAR" unique_id=1193514878 instance=ExtResource("1_gybhn")]
 
 [node name="Jar" parent="." index="0" unique_id=1304326077]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.010826506, 0, 0.0005586301)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.0031870082, 0, 0.0005586301)
 
 [node name="Bean Scooper" parent="." index="1" unique_id=1677022536 instance=ExtResource("2_fuee5")]
-transform = Transform3D(-0.21190767, -0.6066388, 0.7662144, -0.88570094, 0.45059448, 0.111797884, -0.4130729, -0.6549459, -0.6327849, 0.010909356, 0.03766261, -0.00055862917)
+transform = Transform3D(-0.21190767, -0.6066388, 0.7662144, -0.88570094, 0.45059448, 0.111797884, -0.4130729, -0.6549459, -0.6327849, 0.0032698587, 0.03766261, -0.00055862917)
 
 [node name="Coffee Bean" parent="." index="2" unique_id=1147449726 instance=ExtResource("3_hs476")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.010909356, 0.05466184, -0.023768174)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.018548854, 0.05466184, -0.023768174)
 
-[node name="Coffee Bean LID" parent="." index="3" unique_id=1577115705 instance=ExtResource("4_v7yds")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.010826506, 0.43730682, 0.0005586301)
+[node name="Lid" parent="." index="3" unique_id=1973289027 instance=ExtResource("4_v7yds")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43879056, 0)

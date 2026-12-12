@@ -46,6 +46,7 @@ closed_pose = ExtResource("7_3lyhv")
 metadata/_custom_type_script = "uid://dvobm6vcfnqe8"
 
 [node name="Receipt Paper" unique_id=1973289027 instance=ExtResource("1_usq1u")]
+freeze = true
 
 [node name="CollisionShape3D" parent="." index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015380859, 0.05486182, -0.0037231445)
