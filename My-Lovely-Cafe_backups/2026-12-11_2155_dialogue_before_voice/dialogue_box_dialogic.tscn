@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://b57tpb5uwmsr7"]
+
+[ext_resource type="PackedScene" uid="uid://bmksgvortlovm" path="res://ASSETS/3D/UI/dialogue_box.glb" id="1_qxs77"]
+[ext_resource type="Script" uid="uid://d2cup2qk8ypkn" path="res://SCRIPTS/Dialogue/dialogue_sequence.gd" id="2_uphdq"]
+[ext_resource type="Script" uid="uid://bwey0ka46540t" path="res://SCRIPTS/look_at_player.gd" id="3_uphdq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a1k42"]
+size = Vector3(20.454552, 11.914154, 10.433705)
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a1k42"]
+animation = &"bounce_in_bottom"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qxs77"]
+animation = &"fade_in_bottom"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uphdq"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a1k42"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tftea"]
+xfade_time = 0.3
+switch_mode = 1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5un5o"]
+xfade_time = 0.3
+switch_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_flr4h"]
+xfade_time = 0.3
+switch_mode = 1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lnwh1"]
+xfade_time = 0.3
+switch_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qxs77"]
+switch_mode = 2
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_a1k42"]
+states/End/position = Vector2(718.4, 54.304005)
+states/Start/position = Vector2(244, 54.88)
+states/bounce_in_bottom/node = SubResource("AnimationNodeAnimation_a1k42")
+states/bounce_in_bottom/position = Vector2(387.4, 171.6)
+states/fade_in_bottom/node = SubResource("AnimationNodeAnimation_qxs77")
+states/fade_in_bottom/position = Vector2(416.2, -41.2)
+states/idle/node = SubResource("AnimationNodeAnimation_uphdq")
+states/idle/position = Vector2(405.80002, 55.600002)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_a1k42"), "idle", "fade_in_bottom", SubResource("AnimationNodeStateMachineTransition_tftea"), "fade_in_bottom", "idle", SubResource("AnimationNodeStateMachineTransition_5un5o"), "idle", "bounce_in_bottom", SubResource("AnimationNodeStateMachineTransition_flr4h"), "bounce_in_bottom", "idle", SubResource("AnimationNodeStateMachineTransition_lnwh1"), "idle", "End", SubResource("AnimationNodeStateMachineTransition_qxs77")]
+graph_offset = Vector2(138, -54)
+
+[node name="DIALOGUE" unique_id=357526010 instance=ExtResource("1_qxs77")]
+script = ExtResource("2_uphdq")
+dialogue_entrance = &""
+
+[node name="Root" parent="." index="0" unique_id=1284395170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5331127, 0)
+
+[node name="DialogueDisplay" type="Node3D" parent="Root/Skeleton3D/Bone" parent_id_path=PackedInt32Array(1692007222) index="1" unique_id=327708428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5166253, 0)
+
+[node name="SpeakerName" type="Label3D" parent="Root/Skeleton3D/Bone/DialogueDisplay" index="0" unique_id=1089730295]
+transform = Transform3D(0.82, 0, 0, 0, 0.82, 0, 0, 0, 0.82, -0.016214192, 0.2616918, 0.06399655)
+modulate = Color(0.40875384, 0.3469108, 0.53484225, 1)
+text = "--- Speaker Name ---"
+
+[node name="DialogueText" type="Label3D" parent="Root/Skeleton3D/Bone/DialogueDisplay" index="1" unique_id=1618825878]
+transform = Transform3D(0.82, 0, 0, 0, 0.82, 0, 0, 0, 0.82, -0.016214192, -0.041847616, 0.06399655)
+text = "BlaBlaBla
+YadaYadaYada"
+font_size = 27
+autowrap_mode = 3
+width = 600.0
+
+[node name="VisionArea" type="Area3D" parent="Root/Skeleton3D/Bone" parent_id_path=PackedInt32Array(1692007222) index="2" unique_id=1023441010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5166253, 0)
+collision_layer = 0
+collision_mask = 524288
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Root/Skeleton3D/Bone/VisionArea" index="0" unique_id=821920409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6440425, -0.46240115, 5.2738123)
+shape = SubResource("BoxShape3D_a1k42")
+
+[node name="LookAtModifier3D" type="LookAtModifier3D" parent="Root/Skeleton3D" parent_id_path=PackedInt32Array(824067537) index="1" unique_id=582853098 node_paths=PackedStringArray("vision_area", "look_at_modifier")]
+transform = Transform3D(1, 0, 0, 0, -1.1920929e-07, 0.9999999, 0, -0.9999999, -1.1920929e-07, 0, 0, 0)
+bone_name = "Bone"
+bone = 0
+duration = 0.35
+use_angle_limitation = true
+symmetry_limitation = true
+primary_limit_angle = 2.6179938
+primary_damp_threshold = 1.0
+secondary_limit_angle = 0.87266463
+secondary_damp_threshold = 1.0
+script = ExtResource("3_uphdq")
+vision_area = NodePath("../Bone/VisionArea")
+look_at_modifier = NodePath(".")
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=2114496247]
+tree_root = SubResource("AnimationNodeStateMachine_a1k42")
+anim_player = NodePath("../AnimationPlayer")

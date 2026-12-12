@@ -12,7 +12,7 @@ class_name EventTrigger
 
 # New types go on the END: scenes save the picked type as a number (Reveal = 0, Hide = 1, ...),
 # so putting one in the middle would change what your existing triggers do.
-enum TriggeredEventType { REVEAL, HIDE, DESTROY, LIGHTING, EMIT_SIGNAL, ANIMATION }
+enum TriggeredEventType { REVEAL, HIDE, DESTROY, LIGHTING, EMIT_SIGNAL, ANIMATION, MOVE_TO_MARK }
 @export var triggered_event_type: TriggeredEventType = TriggeredEventType.REVEAL:
 	set(value):
 		triggered_event_type = value
@@ -43,6 +43,25 @@ enum TriggeredEventType { REVEAL, HIDE, DESTROY, LIGHTING, EMIT_SIGNAL, ANIMATIO
 ## Off: play it once, then go back to the animation that was playing before.
 @export var loop_animation: bool = false
 
+## The character to walk along the markers (like a whole cat). Its AnimationTree is found inside it.
+@export var character_to_move: NodePath:
+	set(value):
+		character_to_move = value
+		notify_property_list_changed() # fill the walk / end dropdowns from this character's tree
+## Where to walk, in order. Add Element, then drag a Marker3D (or any Node3D) onto it.
+## The character's origin (its feet, usually) ends up exactly on each marker.
+@export var path_markers: Array[NodePath] = []
+## Walking speed in meters per second.
+@export var walk_speed: float = 1.0
+## The animation to play while walking: the states in the character's AnimationTree.
+@export var walk_animation: String = ""
+## The animation to play once it reaches the last marker. Empty = keep the walk animation.
+@export var end_animation: String = ""
+## The character turns to face where it's walking. Turn this on if it walks backwards.
+@export var flip_facing: bool = false
+
+const TURN_SPEED := 8.0 # radians per second the walking character turns at (about 1.3 turns a second)
+
 signal event_type_changed(new_type: TriggeredEventType)
 
 #THING THAT SHOWS THE SETTING ON TOGGLE TRUE
@@ -69,14 +88,27 @@ func _validate_property(property: Dictionary) -> void:
 		if triggered_event_type != TriggeredEventType.ANIMATION or animation_tree.is_empty():
 			property.usage &= ~PROPERTY_USAGE_EDITOR # nothing dragged in yet
 		elif property.name == "animation_to_play" and Engine.is_editor_hint():
-			var choices := _animation_choices()
-			if choices.is_empty():
-				# gray text in the empty box, so it's clear why there's no dropdown
-				property.hint = PROPERTY_HINT_PLACEHOLDER_TEXT
-				property.hint_string = "no AnimationTree states found"
-			else:
-				property.hint = PROPERTY_HINT_ENUM
-				property.hint_string = ",".join(choices)
+			_fill_animation_dropdown(property, animation_tree)
+	elif property.name in ["character_to_move", "path_markers", "walk_speed", "flip_facing"]:
+		if triggered_event_type != TriggeredEventType.MOVE_TO_MARK:
+			property.usage &= ~PROPERTY_USAGE_EDITOR
+	elif property.name in ["walk_animation", "end_animation"]:
+		if triggered_event_type != TriggeredEventType.MOVE_TO_MARK or character_to_move.is_empty():
+			property.usage &= ~PROPERTY_USAGE_EDITOR # no character dragged in yet
+		elif Engine.is_editor_hint():
+			_fill_animation_dropdown(property, character_to_move)
+
+
+# Turns a text property into a dropdown of the states in the AnimationTree at (or inside) `path`.
+func _fill_animation_dropdown(property: Dictionary, path: NodePath) -> void:
+	var choices := _animation_choices(path)
+	if choices.is_empty():
+		# gray text in the empty box, so it's clear why there's no dropdown
+		property.hint = PROPERTY_HINT_PLACEHOLDER_TEXT
+		property.hint_string = "no AnimationTree states found"
+	else:
+		property.hint = PROPERTY_HINT_ENUM
+		property.hint_string = ",".join(choices)
 
 
 # Runs this trigger. Called by the DialogueSequence when the dialogue reaches it.
@@ -89,6 +121,7 @@ func play(from: Node) -> void:
 		TriggeredEventType.LIGHTING: _lighting_event()
 		TriggeredEventType.EMIT_SIGNAL: _emit_signal_event(from)
 		TriggeredEventType.ANIMATION: _animation_event(from) # not awaited: the dialogue carries on
+		TriggeredEventType.MOVE_TO_MARK: _move_event(from) # not awaited: the dialogue carries on while they walk
 
 func _reveal_event(from: Node) -> void:
 	for node in _get_nodes(from, nodes_to_reveal):
@@ -169,7 +202,7 @@ func _animation_event(from: Node) -> void:
 	var arrived := false # travel can take a moment, e.g. if an arrow waits for "At End"
 	var last_position := 0.0
 	while is_instance_valid(tree) and tree.is_inside_tree() \
-			and tree.get_meta(&"trigger_in_charge", null) == self:
+			and _read_note(tree, &"trigger_in_charge") == self:
 		if playback.get_current_node() == animation_to_play:
 			var position := playback.get_current_play_position()
 			var wrapped := arrived and position < last_position # a looping animation started over
@@ -190,13 +223,16 @@ func _animation_event(from: Node) -> void:
 		await scene.process_frame
 
 	# done: clear our notes, unless a newer trigger has already written its own
-	if is_instance_valid(tree) and tree.get_meta(&"trigger_in_charge", null) == self:
+	if is_instance_valid(tree) and _read_note(tree, &"trigger_in_charge") == self:
 		tree.set_meta(&"trigger_in_charge", null)
 		tree.set_meta(&"trigger_go_back_to", null)
 
 # The AnimationTree that was dragged in, or the first one inside whatever was dragged in.
 func _find_animation_tree(from: Node) -> AnimationTree:
-	var node := _find_node(from, animation_tree)
+	return _tree_inside(_find_node(from, animation_tree))
+
+# The node itself if it's an AnimationTree with a state machine, or else the first one inside it.
+func _tree_inside(node: Node) -> AnimationTree:
 	if node == null:
 		return null
 	var trees: Array[Node] = [node]
@@ -206,11 +242,13 @@ func _find_animation_tree(from: Node) -> AnimationTree:
 			return tree
 	return null
 
-# Editor only: the states in the dragged-in AnimationTree, for the Inspector's dropdown.
-func _animation_choices() -> PackedStringArray:
+# Editor only: the states in the AnimationTree at (or inside) `path`, for the Inspector's dropdowns.
+func _animation_choices(path: NodePath) -> PackedStringArray:
 	var names := PackedStringArray()
 	var dialogue := _find_my_dialogue()
-	var tree := _find_animation_tree(dialogue) if dialogue else null
+	if dialogue == null or path.is_empty():
+		return names
+	var tree := _tree_inside(_find_node(dialogue, path))
 	if tree:
 		for state in (tree.tree_root as AnimationNodeStateMachine).get_node_list():
 			if state != &"Start" and state != &"End":
@@ -232,6 +270,99 @@ func _find_my_dialogue() -> Node:
 			return box
 	return null
 #endregion ------------------------
+
+
+#region --------- MOVE TO MARK ---------
+# Walks the character from marker to marker with the walk animation, then plays the end animation.
+func _move_event(from: Node) -> void:
+	var mover := _find_node(from, character_to_move) as Node3D
+	if mover == null:
+		push_warning("EventTrigger: can't find a 3D character to move at '%s'" % character_to_move)
+		return
+	var marks: Array[Node3D] = []
+	for node in _get_nodes(from, path_markers):
+		if node is Node3D:
+			marks.append(node)
+	if marks.is_empty():
+		push_warning("EventTrigger: Move To Mark has no markers to walk to")
+		return
+
+	# A note on the character: if another Move To Mark starts on it, that one takes over and this one stops.
+	mover.set_meta(&"trigger_moving", self)
+	var tree := _tree_inside(mover)
+	if tree:
+		tree.set_meta(&"trigger_in_charge", self) # this walk is in charge of the animation now
+		tree.set_meta(&"trigger_go_back_to", null)
+	_play_state(tree, walk_animation)
+
+	var scene := mover.get_tree()
+	var speed := maxf(walk_speed, 0.01) # 0 would never get there
+	for mark in marks:
+		while true:
+			if not is_instance_valid(mover) or not mover.is_inside_tree() \
+					or _read_note(mover, &"trigger_moving") != self:
+				return # the scene changed, or another Move To Mark took over
+			if not is_instance_valid(mark):
+				break # that marker was deleted: go on to the next one
+			var delta := mover.get_process_delta_time()
+			var to_mark := mark.global_position - mover.global_position
+			var step := speed * delta
+			if to_mark.length() <= step:
+				mover.global_position = mark.global_position # arrived: on to the next marker
+				break
+			mover.global_position += to_mark.normalized() * step
+			_turn_toward(mover, to_mark, delta)
+			await scene.process_frame
+
+	# reached the last marker
+	mover.set_meta(&"trigger_moving", null)
+	if not is_instance_valid(tree):
+		return
+	# Play the end animation, unless something else changed the animation on the way and kept it:
+	# another trigger that's still busy with it, or one that finished and left a different animation on.
+	var in_charge = _read_note(tree, &"trigger_in_charge")
+	var playback := tree.get("parameters/playback") as AnimationNodeStateMachinePlayback
+	if in_charge == self or (in_charge == null and String(playback.get_current_node()) == walk_animation):
+		_play_state(tree, end_animation)
+	if _read_note(tree, &"trigger_in_charge") == self:
+		tree.set_meta(&"trigger_in_charge", null) # done: let go of the animation
+
+# Plays a state in the AnimationTree, and takes charge of the tree, so an older Animation trigger
+# stops managing it. An empty name does nothing.
+func _play_state(tree: AnimationTree, state: String) -> void:
+	if tree == null or state.is_empty():
+		return
+	if not (tree.tree_root as AnimationNodeStateMachine).has_node(state):
+		push_warning("EventTrigger: %s has no animation called '%s'" % [tree.name, state])
+		return
+	tree.active = true
+	tree.set_meta(&"trigger_in_charge", self)
+	tree.set_meta(&"trigger_go_back_to", null)
+	var playback := tree.get("parameters/playback") as AnimationNodeStateMachinePlayback
+	if playback.is_playing():
+		playback.travel(state) # blends along your state machine's arrows
+	else:
+		playback.start(state)
+
+# Turns the character left/right toward where it's walking, a bit each frame so it looks smooth.
+# +Z counts as the front, which is how imported .glb/.fbx characters face. flip_facing is for ones
+# that face the other way.
+func _turn_toward(mover: Node3D, direction: Vector3, delta: float) -> void:
+	var flat := Vector3(direction.x, 0.0, direction.z)
+	if flat.length_squared() < 0.000001:
+		return # going straight up or down: there's no way to face
+	if flip_facing:
+		flat = -flat
+	var turned := mover.global_rotation
+	turned.y = rotate_toward(turned.y, atan2(flat.x, flat.z), TURN_SPEED * delta)
+	mover.global_rotation = turned
+#endregion ------------------------
+
+
+# A note left on a node with set_meta, or null if there isn't one. Not get_meta(name, null):
+# Godot treats a null default as "no default" and prints an error when the note is missing.
+func _read_note(node: Object, note: StringName) -> Variant:
+	return node.get_meta(note) if node.has_meta(note) else null
 
 
 # Turns the dragged-in paths into the real nodes.

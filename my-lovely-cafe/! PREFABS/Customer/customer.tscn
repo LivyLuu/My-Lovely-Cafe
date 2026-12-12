@@ -15,6 +15,7 @@ size = Vector3(10.51062, 1, 7.2651978)
 [node name="Customer" unique_id=14940842 node_paths=PackedStringArray("face_marker") instance=ExtResource("1_rnwd5")]
 script = ExtResource("2_8scrk")
 face_marker = NodePath("Face")
+move_speed = null
 
 [node name="Customer" parent="." index="0" unique_id=2072183136]
 transform = Transform3D(96.365, 0, 0, 0, -4.212248e-06, 96.365, 0, -96.365, -4.212248e-06, 0, 0, 0)

@@ -101,3 +101,5 @@ look_at_modifier = NodePath(".")
 [node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=2114496247]
 tree_root = SubResource("AnimationNodeStateMachine_a1k42")
 anim_player = NodePath("../AnimationPlayer")
+
+[node name="Voice" type="AudioStreamPlayer3D" parent="." index="3" unique_id=1460283917]

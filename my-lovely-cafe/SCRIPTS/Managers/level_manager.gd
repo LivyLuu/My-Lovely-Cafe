@@ -26,6 +26,9 @@ var day_active := false                        # hidden: is a day running right 
 @export var customer_scene: PackedScene
 @export var coffee_maker: CoffeeMaker
 
+@export_group("Updates") #color: #6d97a7
+@export var money_earned_this_level: int = 0
+
 #endregion --------------
 #region ----RECIEVER----
 
@@ -37,11 +40,10 @@ var current_customer: Node3D = null
 var customer_location: int = 0
 var customers_served: int = 0
 var orders_correct: int = 0
-var money_earned_this_level: int = 0
+
 #endregion --------------
 #region -----SIGNALS-----
 #signal level_complete(won: bool)
-#signal signal_customer_movement(customer_path: Array[Node3D] = []) 
 #endregion --------------
 
 func _ready() -> void:
@@ -54,6 +56,7 @@ func _ready() -> void:
 	SignalBus.customer_is_ordering.connect(display_customer_order)
 	SignalBus.coffee_ready_to_sell.connect(waiting_for_checkout)
 	SignalBus.start_day.connect(start_day) 
+	SignalBus.item_profit_being_totalled.connect(_on_item_profit)
 	SignalBus.cash_collected.connect(customer_dismissed) 
 	#endregion -------------------------------
 	
@@ -134,6 +137,9 @@ func customer_dismissed() -> void:
 	print("level manager sees that cash is collected and customer is dismissed !")
 	
 	pass
+
+func _on_item_profit(item_profit: int) -> void:
+	money_earned_this_level += item_profit
 	
 func end_level() -> void:
 	print("level ended!")

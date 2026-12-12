@@ -33,6 +33,7 @@ func _on_pointer_event(event: XRToolsPointerEvent) -> void:
 		print("Cash Register Recieved a click!")
 		object_to_outline.get_surface_override_material(0).next_pass.set_shader_parameter("outline_color", Color("#2b1418"))
 		cash_droor.get_surface_override_material(0).next_pass.set_shader_parameter("outline_color",  Color("#ffffff"))
+		SignalBus.sell_items_checkout.emit()
 		# button made active VV
 		cash_button.set_deferred("monitoring", true)
 		register.global_position.x -= 0.2

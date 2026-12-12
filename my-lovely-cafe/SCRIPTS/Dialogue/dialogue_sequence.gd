@@ -12,6 +12,7 @@ class_name DialogueSequence
 @onready var speaker_label := find_child("SpeakerName", true, false) as Label3D
 @onready var dialogue_label := find_child("DialogueText", true, false) as Label3D
 @onready var animator := get_node_or_null("AnimationTree") as AnimationTree # the old box has none
+@onready var voice_player := find_child("Voice", true, false) as AudioStreamPlayer3D # the speaker's voice comes out of this
 
 @export_group("⚙️ Settings") # color: #424242
 @export var characters_per_second: float = 30.0
@@ -26,6 +27,14 @@ class_name DialogueSequence
 @export var next_scene: PackedScene
 @export var left_controller: XRController3D
 @export var right_controller: XRController3D
+@export_subgroup("Voice")
+## The shortest time (seconds) between voice sounds while a line types. Lower = chattier.
+@export var voice_gap: float = 0.1
+## How much of the speaker's voice clip plays each time, in seconds. Grandpa's clip is three
+## "mrrp"s of about 0.15 s each, so 0.15 plays just the first one.
+@export var voice_blip_length: float = 0.15
+## Random pitch change on each sound so it doesn't sound robotic. 0.1 = up to 10% higher or lower.
+@export_range(0.0, 0.5, 0.01) var voice_pitch_variation: float = 0.1
 
 func _validate_property(property: Dictionary) -> void:
 	if property.name == "next_scene":
@@ -56,6 +65,10 @@ func _ready() -> void:
 		left_controller.button_pressed.connect(_on_button_pressed)
 	if right_controller:
 		right_controller.button_pressed.connect(_on_button_pressed)
+	if voice_player == null: # a dialogue box with no Voice node (like the old box): make one
+		voice_player = AudioStreamPlayer3D.new()
+		voice_player.name = "Voice"
+		add_child(voice_player)
 	_show_current_beat()
 
 
@@ -78,6 +91,8 @@ var _line_index: int = 0
 var _in_beat := false # true while a BEAT has the dialogue box hidden
 var _typing: Tween # the tween typing out the current line
 var _line_typed := false # true once the current line has finished typing
+var _line_number := 0 # goes up every time a line starts, so an old disappear timer can tell it's out of date
+var _hidden_by_disappear := false # true while a Text event's "disappear at text end" has the box hidden
 
 func _on_button_pressed(action_name: String) -> void:
 	if action_name == "trigger_click":
@@ -91,6 +106,7 @@ func _show_current_beat() -> void:
 	if event is TextEvent:
 		if speaker_label:
 			speaker_label.text = event.character_id
+		_use_voice_of(event.character_id)
 		_type_line(event.events[_line_index])
 	elif event is BEAT:
 		_play_beat(event)
@@ -156,6 +172,10 @@ func _on_dialogue_finished() -> void:
 func _type_line(line: String) -> void:
 	if _typing:
 		_typing.kill() # stop the previous line's typing if it was still going
+	_line_number += 1
+	if _hidden_by_disappear: # "disappear at text end" hid the box: a new line brings it back
+		_hidden_by_disappear = false
+		visible = true
 	if dialogue_label == null:
 		push_warning("%s: no DialogueText label found" % name)
 		_line_typed = true # nothing to type, so don't block presses
@@ -177,15 +197,75 @@ func _on_line_typed() -> void:
 	# If that was the event's last line and a WaitForInput comes next, start waiting right away.
 	# That way the player can do it while reading the line, without pressing next first.
 	var event := events[_event_index] as TextEvent
+	var last_line := _line_index >= event.events.size() - 1
+	if last_line and event.disappear_at_text_end:
+		_disappear_after(event.disappear_after_seconds) # not awaited: presses still work meanwhile
 	var next := _event_index + event.skip_ahead
-	if _line_index >= event.events.size() - 1 and next < events.size() and events[next] is WaitForInput:
+	if last_line and next < events.size() and events[next] is WaitForInput:
 		_line_index = 0
 		_event_index = next
 		_show_current_beat() # the line stays on screen: a WaitForInput doesn't change the text
 
 
+# A Text event with "disappear at text end": hide the box `seconds` after its last line finished
+# typing. The dialogue doesn't move on by itself: the box stays hidden until the next line shows
+# (after a press, or after a WaitForInput is done), and that line brings it back.
+func _disappear_after(seconds: float) -> void:
+	var line_at_start := _line_number
+	await get_tree().create_timer(maxf(seconds, 0.0)).timeout
+	if not is_inside_tree() or line_at_start != _line_number or _in_beat:
+		return # the player already moved on to a new line (or a BEAT is running): leave the box alone
+	_hidden_by_disappear = true
+	visible = false
+
+
 func _reveal_up_to(char_count: int, full_line: String) -> void:
+	var shown_before := dialogue_label.text.length()
 	dialogue_label.text = full_line.substr(0, char_count)
+	if char_count > shown_before:
+		_voice_for_letters(full_line.substr(shown_before, char_count - shown_before)) # the letters that just appeared
+
+
+#region --------- VOICE ---------
+const QUIET_CHARACTERS := " \t\n.,!?;:-'\"()…~*" # typing these makes no sound
+
+var _next_voice_msec := 0 # the earliest time (Time.get_ticks_msec) the next voice sound may play
+var _voice_id := 0 # counts sounds, so an older sound's stop timer can't cut off a newer one
+
+# Puts the speaker's voice (from their CharacterData in the Characters autoload) into the Voice player.
+func _use_voice_of(speaker: String) -> void:
+	if voice_player == null:
+		return
+	voice_player.stream = null # stays quiet if this speaker has no voice
+	for character in Characters.characters:
+		if character and character.display_name == speaker:
+			voice_player.stream = character.voice
+			return
+
+# Gets the letters that just appeared. Plays one short voice sound if there's a real letter
+# among them and at least voice_gap seconds have passed since the last sound.
+func _voice_for_letters(new_letters: String) -> void:
+	if voice_player == null or voice_player.stream == null:
+		return
+	if Time.get_ticks_msec() < _next_voice_msec:
+		return # too soon: even sped-up text only makes one sound per voice_gap
+	var has_letter := false
+	for letter in new_letters:
+		if not QUIET_CHARACTERS.contains(letter):
+			has_letter = true
+			break
+	if not has_letter:
+		return
+	_next_voice_msec = Time.get_ticks_msec() + int(voice_gap * 1000.0)
+	voice_player.pitch_scale = 1.0 + randf_range(-voice_pitch_variation, voice_pitch_variation)
+	voice_player.play()
+	# Only play the start of the clip: stop it after voice_blip_length, unless a newer sound took over.
+	_voice_id += 1
+	var my_id := _voice_id
+	await get_tree().create_timer(voice_blip_length).timeout
+	if my_id == _voice_id and is_instance_valid(voice_player):
+		voice_player.stop()
+#endregion ------------------------
 
 
 func advance() -> void:

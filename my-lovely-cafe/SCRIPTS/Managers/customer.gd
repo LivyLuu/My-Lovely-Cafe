@@ -12,13 +12,15 @@ signal customer_starts_walking
 signal customer_stops_walking
 signal waypoint_reached(marker: Node3D)
 signal path_completed
-
+var served_item: MenuItem = null   # WHAT is on the counter
 # on ready/spawn get the "path" from the level manager in scene and walk it
 var state: State = State.ENTERING
 var desired_item: MenuItem
 var customer_plans_to_walk: Array[Node3D] = []
 var current_index: int = 0
 var current_tile
+var waiting_for_sale: bool = false
+var item_profit: int = 0
 
 @export var face_marker: Node3D
 @export var move_speed: float = 2.0  # meters per second
@@ -26,6 +28,8 @@ var current_tile
 func _ready() -> void:
 	SignalBus.coffee_ready_to_sell.connect(_on_item_ready_to_sell)   
 	SignalBus.cash_collected.connect(_on_item_sold) 
+	SignalBus.sell_items_checkout.connect(_on_register_clicked)
+
 
 func place_order(possible_orders: Array[MenuItem]) -> void:
 	desired_item = possible_orders.pick_random()
@@ -90,9 +94,21 @@ func _advance() -> void:
  
 	_advance()
 
-func _on_item_ready_to_sell(item: MenuItem) -> void:   # the data shows up here
+func _on_item_ready_to_sell(item: MenuItem) -> void:
 	print("customer sees ", item.display_name, " on the counter")
+	served_item = item
+	waiting_for_sale = true
 
+func _on_register_clicked() -> void:
+	if not waiting_for_sale:
+		return   # register clicked, but there's nothing on the counter for me
+	waiting_for_sale = false   # used it up: the next click needs a new cup
+	if served_item.name_in_code == desired_item.name_in_code:
+		state = State.LEAVING_HAPPY
+		_leave_happy()
+	else:
+		print("that's not what I ordered!")
+	
 func _on_item_sold(item: MenuItem) -> void:   # the data shows up here
 	print("customer sees ", item.display_name, " on the counter")
 
@@ -119,4 +135,12 @@ func _on_check_player_timer_timeout() -> void:
 		look_at_modifier_3d.active = true
 	else:
 		look_at_modifier_3d.active = false
+
+func _leave_happy():
+	print ("customer is leaving happy")
+	#update GameManager total_money to desired_item.
+	#add points + 1 to customers served
+	SignalBus.item_profit_being_totalled.emit(desired_item.price)
+	queue_free()
+	pass
 #endregion --------------------------------------

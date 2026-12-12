@@ -11,6 +11,7 @@ signal brewing_ended()
 signal customer_is_ordering()
 signal cup_filled()
 signal start_day()
+signal item_profit_being_totalled(item_profit: int) 
 
 signal sell_items_checkout()
 signal start_desktop_mode()

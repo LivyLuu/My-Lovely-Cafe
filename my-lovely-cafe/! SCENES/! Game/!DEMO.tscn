@@ -42,119 +42,6 @@
 [ext_resource type="PackedScene" uid="uid://dymxj6268wc0q" path="res://! PREFABS/Environment/chair.tscn" id="39_y2q7l"]
 [ext_resource type="PackedScene" uid="uid://dmmq2dlb365xk" path="res://! SCENES/Props/temp_water_cup.tscn" id="41_xxbfb"]
 
-[sub_resource type="Resource" id="Resource_wjwnr"]
-script = ExtResource("20_d16h2")
-character_id = &"Grandfather Cat"
-events = Array[String](["Hey kid how you doin", "...", "don't remember me do ya ?", "well I'm sure there's a logical explanation for that", "But this is just  a demo so", "let's get right into it"])
-metadata/_custom_type_script = "uid://ceuedwpotbi47"
-
-[sub_resource type="Resource" id="Resource_8xhed"]
-script = ExtResource("6_o2bab")
-trigger_object_name = "Daytime"
-events = Array[String]([""])
-metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
-
-[sub_resource type="Resource" id="Resource_yq4uu"]
-script = ExtResource("20_d16h2")
-character_id = &"Grandfather Cat"
-events = Array[String](["...", "Man you aged like milk"])
-metadata/_custom_type_script = "uid://ceuedwpotbi47"
-
-[sub_resource type="Resource" id="Resource_o2bab"]
-script = ExtResource("7_046o8")
-metadata/_custom_type_script = "uid://bn602egthuyr5"
-
-[sub_resource type="Resource" id="Resource_y2q7l"]
-script = ExtResource("6_o2bab")
-triggered_event_type = 4
-signal_to_emit = "start_day"
-metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
-
-[sub_resource type="Resource" id="Resource_h1ucd"]
-script = ExtResource("20_d16h2")
-character_id = &"Grandfather Cat"
-events = Array[String](["well anyways lets get started shall we ?", "see that customer over there?", "looks like he wants a coffee"])
-metadata/_custom_type_script = "uid://ceuedwpotbi47"
-
-[sub_resource type="Resource" id="Resource_ajckq"]
-script = ExtResource("6_o2bab")
-nodes_to_reveal = Array[NodePath]([NodePath("../UI/UI_arrow"), NodePath("../UI/SFX_Mission_Highlight")])
-metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
-
-[sub_resource type="Resource" id="Resource_iuylv"]
-script = ExtResource("20_d16h2")
-character_id = &"Grandfather Cat"
-events = Array[String](["why don't you go over there and make him a cup"])
-metadata/_custom_type_script = "uid://ceuedwpotbi47"
-
-[sub_resource type="Resource" id="Resource_2yvj0"]
-script = ExtResource("8_yq4uu")
-item = NodePath("../PROPS/GlassCup")
-
-[sub_resource type="Resource" id="Resource_xxbfb"]
-script = ExtResource("6_o2bab")
-triggered_event_type = 2
-nodes_to_destroy = Array[NodePath]([NodePath("../UI/SFX_Mission_Highlight"), NodePath("../UI/UI_arrow")])
-metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
-
-[sub_resource type="Resource" id="Resource_7t36e"]
-script = ExtResource("6_o2bab")
-trigger_object_name = "show button click n stuff"
-nodes_to_reveal = Array[NodePath]([NodePath("../UI/SFX_Button_Highlight")])
-metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
-
-[sub_resource type="Resource" id="Resource_1rbtn"]
-script = ExtResource("8_yq4uu")
-wait_for = 2
-item = NodePath("../STATIONS/Coffee Maker")
-metadata/_custom_type_script = "uid://dkn10pug7o525"
-
-[sub_resource type="Resource" id="Resource_4oqna"]
-script = ExtResource("6_o2bab")
-triggered_event_type = 2
-nodes_to_destroy = Array[NodePath]([NodePath("../UI/SFX_Button_Highlight")])
-metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
-
-[sub_resource type="Resource" id="Resource_d16h2"]
-script = ExtResource("6_o2bab")
-triggered_event_type = 5
-animation_tree = NodePath("../CATS/Grandpa [CAT]")
-animation_to_play = "Sit"
-loop_animation = true
-metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
-
-[sub_resource type="Resource" id="Resource_n6j2y"]
-script = ExtResource("20_d16h2")
-character_id = &"Grandfather Cat"
-events = Array[String](["Cool you can push a button", "Now we know you're not completely incompetent"])
-metadata/_custom_type_script = "uid://ceuedwpotbi47"
-
-[sub_resource type="Resource" id="Resource_bjn3d"]
-script = ExtResource("8_yq4uu")
-wait_for = 2
-item = NodePath("../STATIONS/Cash Register")
-metadata/_custom_type_script = "uid://dkn10pug7o525"
-
-[sub_resource type="Resource" id="Resource_kt41t"]
-script = ExtResource("20_d16h2")
-character_id = &"Grandfather Cat"
-events = Array[String](["Let's actually try and make something now"])
-metadata/_custom_type_script = "uid://ceuedwpotbi47"
-
-[sub_resource type="Resource" id="Resource_0jlf8"]
-script = ExtResource("20_d16h2")
-character_id = &""
-events = Array[String](["yada yada heres how to do the next thing", "if you need any help or dont know how to make anything i'll be over here", "ask me any time"])
-metadata/_custom_type_script = "uid://ceuedwpotbi47"
-
-[sub_resource type="Resource" id="Resource_i0oun"]
-script = ExtResource("6_o2bab")
-triggered_event_type = 5
-animation_tree = NodePath("../CATS/Grandpa [CAT]")
-animation_to_play = "Sleep"
-loop_animation = true
-metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
-
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xxbfb"]
 animation = &"Grip"
 
@@ -223,6 +110,201 @@ nodes/Trigger/node = SubResource("AnimationNodeBlend2_8o4tc")
 nodes/Trigger/position = Vector2(-360, 40)
 node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
 
+[sub_resource type="Resource" id="Resource_wjwnr"]
+script = ExtResource("20_d16h2")
+disappear_at_text_end = null
+disappear_after_seconds = null
+character_id = &"Grandfather Cat"
+events = Array[String](["Hey kid how you doin", "...", "don't remember me do ya ?", "well I'm sure there's a logical explanation for that", "But this is just  a demo so", "let's get right into it"])
+metadata/_custom_type_script = "uid://ceuedwpotbi47"
+
+[sub_resource type="Resource" id="Resource_8xhed"]
+script = ExtResource("6_o2bab")
+trigger_object_name = "Daytime"
+character_to_move = null
+path_markers = null
+walk_speed = null
+walk_animation = null
+end_animation = null
+flip_facing = null
+events = Array[String]([""])
+metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
+
+[sub_resource type="Resource" id="Resource_yq4uu"]
+script = ExtResource("20_d16h2")
+disappear_at_text_end = null
+disappear_after_seconds = null
+character_id = &"Grandfather Cat"
+events = Array[String](["...", "Man you aged like milk"])
+metadata/_custom_type_script = "uid://ceuedwpotbi47"
+
+[sub_resource type="Resource" id="Resource_o2bab"]
+script = ExtResource("7_046o8")
+metadata/_custom_type_script = "uid://bn602egthuyr5"
+
+[sub_resource type="Resource" id="Resource_y2q7l"]
+script = ExtResource("6_o2bab")
+triggered_event_type = 4
+signal_to_emit = "start_day"
+character_to_move = null
+path_markers = null
+walk_speed = null
+walk_animation = null
+end_animation = null
+flip_facing = null
+metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
+
+[sub_resource type="Resource" id="Resource_h1ucd"]
+script = ExtResource("20_d16h2")
+disappear_at_text_end = null
+disappear_after_seconds = null
+character_id = &"Grandfather Cat"
+events = Array[String](["well anyways lets get started shall we ?", "see that customer over there?", "looks like he wants a coffee"])
+metadata/_custom_type_script = "uid://ceuedwpotbi47"
+
+[sub_resource type="Resource" id="Resource_ajckq"]
+script = ExtResource("6_o2bab")
+nodes_to_reveal = Array[NodePath]([NodePath("../../../UI/UI_arrow"), NodePath("../../../UI/SFX_Mission_Highlight")])
+character_to_move = null
+path_markers = null
+walk_speed = null
+walk_animation = null
+end_animation = null
+flip_facing = null
+metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
+
+[sub_resource type="Resource" id="Resource_iuylv"]
+script = ExtResource("20_d16h2")
+disappear_at_text_end = null
+disappear_after_seconds = null
+character_id = &"Grandfather Cat"
+events = Array[String](["why don't you go over there and make him a cup"])
+metadata/_custom_type_script = "uid://ceuedwpotbi47"
+
+[sub_resource type="Resource" id="Resource_2yvj0"]
+script = ExtResource("8_yq4uu")
+item = NodePath("../../../PROPS/GlassCup")
+
+[sub_resource type="Resource" id="Resource_xxbfb"]
+script = ExtResource("6_o2bab")
+triggered_event_type = 2
+nodes_to_destroy = Array[NodePath]([NodePath("../../../UI/SFX_Mission_Highlight"), NodePath("../../../UI/UI_arrow")])
+character_to_move = null
+path_markers = null
+walk_speed = null
+walk_animation = null
+end_animation = null
+flip_facing = null
+metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
+
+[sub_resource type="Resource" id="Resource_7t36e"]
+script = ExtResource("6_o2bab")
+trigger_object_name = "show button click n stuff"
+nodes_to_reveal = Array[NodePath]([NodePath("../../../UI/SFX_Button_Highlight")])
+character_to_move = null
+path_markers = null
+walk_speed = null
+walk_animation = null
+end_animation = null
+flip_facing = null
+metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
+
+[sub_resource type="Resource" id="Resource_1rbtn"]
+script = ExtResource("8_yq4uu")
+wait_for = 2
+item = NodePath("../../../STATIONS/Coffee Maker")
+metadata/_custom_type_script = "uid://dkn10pug7o525"
+
+[sub_resource type="Resource" id="Resource_4oqna"]
+script = ExtResource("6_o2bab")
+triggered_event_type = 2
+nodes_to_destroy = Array[NodePath]([NodePath("../../../UI/SFX_Button_Highlight")])
+character_to_move = null
+path_markers = null
+walk_speed = null
+walk_animation = null
+end_animation = null
+flip_facing = null
+metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
+
+[sub_resource type="Resource" id="Resource_d16h2"]
+script = ExtResource("6_o2bab")
+triggered_event_type = 5
+animation_tree = NodePath("..")
+animation_to_play = "Sit"
+loop_animation = true
+character_to_move = null
+path_markers = null
+walk_speed = null
+walk_animation = null
+end_animation = null
+flip_facing = null
+metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
+
+[sub_resource type="Resource" id="Resource_n6j2y"]
+script = ExtResource("20_d16h2")
+disappear_at_text_end = null
+disappear_after_seconds = null
+character_id = &"Grandfather Cat"
+events = Array[String](["Cool you can push a button", "Now we know you're not completely incompetent"])
+metadata/_custom_type_script = "uid://ceuedwpotbi47"
+
+[sub_resource type="Resource" id="Resource_bjn3d"]
+script = ExtResource("8_yq4uu")
+wait_for = 2
+item = NodePath("../../../STATIONS/Cash Register")
+metadata/_custom_type_script = "uid://dkn10pug7o525"
+
+[sub_resource type="Resource" id="Resource_kt41t"]
+script = ExtResource("20_d16h2")
+disappear_at_text_end = null
+disappear_after_seconds = null
+character_id = &"Grandfather Cat"
+events = Array[String](["Let's actually try and make something now"])
+metadata/_custom_type_script = "uid://ceuedwpotbi47"
+
+[sub_resource type="Resource" id="Resource_0jlf8"]
+script = ExtResource("20_d16h2")
+disappear_at_text_end = null
+disappear_after_seconds = null
+character_id = &""
+events = Array[String](["yada yada heres how to do the next thing"])
+metadata/_custom_type_script = "uid://ceuedwpotbi47"
+
+[sub_resource type="Resource" id="Resource_fad2j"]
+script = ExtResource("6_o2bab")
+triggered_event_type = 6
+character_to_move = NodePath("..")
+path_markers = Array[NodePath]([NodePath("../../../Grandpa_path/Marker3D")])
+walk_animation = "idle"
+end_animation = "Sit"
+flip_facing = true
+metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
+
+[sub_resource type="Resource" id="Resource_i0oun"]
+script = ExtResource("20_d16h2")
+disappear_at_text_end = null
+disappear_after_seconds = null
+character_id = &"Grandfather Cat"
+events = Array[String](["if you need any help or dont know how to make anything i'll be over here"])
+metadata/_custom_type_script = "uid://ceuedwpotbi47"
+
+[sub_resource type="Resource" id="Resource_8o4tc"]
+script = ExtResource("20_d16h2")
+disappear_at_text_end = null
+disappear_after_seconds = null
+character_id = &"Grandfather Cat"
+events = Array[String](["ask me any time"])
+metadata/_custom_type_script = "uid://ceuedwpotbi47"
+
+[sub_resource type="Resource" id="Resource_e7q08"]
+script = ExtResource("6_o2bab")
+triggered_event_type = 5
+animation_tree = NodePath("..")
+animation_to_play = "Sleep"
+loop_animation = true
+metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
+
 [node name="!Start" type="Node3D" unique_id=1824626723]
 script = ExtResource("1_8shl1")
 
@@ -235,15 +317,6 @@ coffee_maker = NodePath("../STATIONS/Coffee Maker")
 
 [node name="💡" parent="." unique_id=573877374 instance=ExtResource("2_046o8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.771964, 0, -6.530297)
-
-[node name="DIALOGUE" parent="." unique_id=357526010 node_paths=PackedStringArray("left_controller", "right_controller") instance=ExtResource("3_046o8")]
-transform = Transform3D(0.14731058, 0, -0.48303682, 0, 0.505, 0, 0.48303682, 0, 0.14731058, -5.854694, 1.7830743, -8.00123)
-dialogue_entrance = &"fade_in_bottom"
-events = Array[ExtResource("19_i0oun")]([SubResource("Resource_wjwnr"), SubResource("Resource_8xhed"), SubResource("Resource_yq4uu"), SubResource("Resource_o2bab"), SubResource("Resource_y2q7l"), SubResource("Resource_h1ucd"), SubResource("Resource_ajckq"), SubResource("Resource_iuylv"), SubResource("Resource_2yvj0"), SubResource("Resource_xxbfb"), SubResource("Resource_7t36e"), SubResource("Resource_1rbtn"), SubResource("Resource_4oqna"), SubResource("Resource_d16h2"), SubResource("Resource_n6j2y"), SubResource("Resource_bjn3d"), SubResource("Resource_kt41t"), SubResource("Resource_0jlf8"), SubResource("Resource_i0oun")])
-replay_entrance_after_beat = true
-next_scene = ExtResource("1_j8ey5")
-left_controller = NodePath("../XROrigin3D/LeftHand")
-right_controller = NodePath("../XROrigin3D/RightHand")
 
 [node name="XROrigin3D" parent="." unique_id=1179157175 instance=ExtResource("3_o2bab")]
 transform = Transform3D(0.115786605, 0, -0.9932741, 0, 1, 0, 0.9932741, 0, 0.115786605, -7.2292347, 0, -7.458265)
@@ -393,6 +466,15 @@ transform = Transform3D(0.69049114, 0, 0.72334087, 0, 1, 0, -0.72334087, 0, 0.69
 [node name="Grandpa [CAT]" parent="CATS" unique_id=81972877 instance=ExtResource("30_e35sm")]
 transform = Transform3D(0.33262214, 0, -0.94306016, 0, 1, 0, 0.94306016, 0, 0.33262214, -5.9245987, 1.0519124, -8.0002165)
 
+[node name="DIALOGUE" parent="CATS/Grandpa [CAT]" unique_id=357526010 node_paths=PackedStringArray("left_controller", "right_controller") instance=ExtResource("3_046o8")]
+transform = Transform3D(0.5045316, 0, -0.021745995, 0, 0.505, 0, 0.021745995, 0, 0.5045316, 0.022294998, 0.73116183, -0.06626129)
+dialogue_entrance = &"fade_in_bottom"
+events = Array[ExtResource("19_i0oun")]([SubResource("Resource_wjwnr"), SubResource("Resource_8xhed"), SubResource("Resource_yq4uu"), SubResource("Resource_o2bab"), SubResource("Resource_y2q7l"), SubResource("Resource_h1ucd"), SubResource("Resource_ajckq"), SubResource("Resource_iuylv"), SubResource("Resource_2yvj0"), SubResource("Resource_xxbfb"), SubResource("Resource_7t36e"), SubResource("Resource_1rbtn"), SubResource("Resource_4oqna"), SubResource("Resource_d16h2"), SubResource("Resource_n6j2y"), SubResource("Resource_bjn3d"), SubResource("Resource_kt41t"), SubResource("Resource_0jlf8"), SubResource("Resource_fad2j"), SubResource("Resource_i0oun"), SubResource("Resource_8o4tc"), SubResource("Resource_e7q08")])
+replay_entrance_after_beat = true
+next_scene = ExtResource("1_j8ey5")
+left_controller = NodePath("../../../XROrigin3D/LeftHand")
+right_controller = NodePath("../../../XROrigin3D/RightHand")
+
 [node name="Recipt Printer" parent="." unique_id=353612907 instance=ExtResource("32_ch8y4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.850575, 1.0467935, -7.6122036)
 
@@ -401,6 +483,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40237546, 0.8728614, 2.9828
 
 [node name="GlassCup" parent="." unique_id=512982795 groups=["water"] instance=ExtResource("41_xxbfb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.940358, 1.047766, -7.375271)
+
+[node name="Grandpa_path" type="Node" parent="." unique_id=1133569432]
+
+[node name="Marker3D" type="Marker3D" parent="Grandpa_path" unique_id=1040929399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.938331, 1.0408729, -9.653604)
 
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/LeftHand/LeftHand"]
