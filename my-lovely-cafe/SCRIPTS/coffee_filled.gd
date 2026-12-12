@@ -1,12 +1,17 @@
-extends Node
-@onready var root_glass = $".."
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	$".".hide()
-	# No SignalBus.cup_filled here: every glass would hear it and they'd ALL fill.
-	# The coffee maker calls fill_coffee() on just the one glass it filled.
+extends MeshInstance3D
+## The liquid inside a glass. The glass's Contents node calls fill_with() whenever its drink
+## changes, so this shows that drink's colors (set on the MenuItem: Fill Color / Surface Color).
 
-func fill_coffee():
-	$".".show()
-	root_glass.add_to_group("coffee")
-	print("Glass is now consideredpart of coffee group!")
+func _ready() -> void:
+	hide() # empty until something fills it
+	# Every copy of the glass scene shares ONE liquid material. Give this glass its own copy,
+	# or turning one cup blue would turn every cup blue.
+	if material_override:
+		material_override = material_override.duplicate()
+
+func fill_with(item: MenuItem) -> void:
+	var mat := material_override as ShaderMaterial
+	if mat:
+		mat.set_shader_parameter("_FillColor", item.fill_color)
+		mat.set_shader_parameter("_SurfaceColor", item.surface_color)
+	show()

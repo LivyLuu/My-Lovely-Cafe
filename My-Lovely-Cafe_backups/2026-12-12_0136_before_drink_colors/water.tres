@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MenuItem" format=3 uid="uid://ne7xb7k4v2tl"]
+
+[ext_resource type="Texture2D" uid="uid://calk54kjm87qk" path="res://ASSETS/2D/ico_water.png" id="1_s0ovg"]
+[ext_resource type="Script" uid="uid://d2uuto752ydm6" path="res://SCRIPTS/resources/menu_items.gd" id="2_5bht1"]
+
+[resource]
+script = ExtResource("2_5bht1")
+name_in_code = &"water"
+display_name = "Water"
+price = 3
+icon = ExtResource("1_s0ovg")
+prep_time = 1.0
+metadata/_custom_type_script = "uid://d2uuto752ydm6"

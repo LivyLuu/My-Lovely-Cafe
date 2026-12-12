@@ -10,4 +10,6 @@ display_name = "Water"
 price = 3
 icon = ExtResource("1_s0ovg")
 prep_time = 1.0
+fill_color = Color(0.4862745, 0.75686276, 0.80784315, 1)
+surface_color = Color(0.73333335, 0.85490197, 0.8235294, 1)
 metadata/_custom_type_script = "uid://d2uuto752ydm6"

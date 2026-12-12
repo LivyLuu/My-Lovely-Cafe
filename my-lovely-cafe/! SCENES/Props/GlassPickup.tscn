@@ -105,7 +105,7 @@ hand_pose = SubResource("Resource_4btnc")
 transform = Transform3D(0.9256348, 0.3780993, -0.015526767, -0.37804615, 0.92576504, 0.006341415, 0.016771821, 0, 0.99985933, 0.06271586, 0.08582634, -0.05162435)
 hand_pose = SubResource("Resource_rg0fl")
 
-[node name="Coffee" type="MeshInstance3D" parent="." index="5" unique_id=879686374]
+[node name="Fill" type="MeshInstance3D" parent="." index="5" unique_id=879686374]
 transform = Transform3D(0.11232921, 0, 0, 0, 0.056164414, 0, 0, 0, 0.10691884, 0.00057548285, 0.074392885, 0)
 visible = false
 layers = 4

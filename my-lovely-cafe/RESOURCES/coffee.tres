@@ -9,4 +9,6 @@ name_in_code = &"coffee"
 display_name = "Coffee"
 price = 7
 icon = ExtResource("1_n7u3l")
+fill_color = Color(0.17, 0.07366667, 0, 1)
+surface_color = Color(0.29, 0.116000004, 0, 1)
 metadata/_custom_type_script = "uid://d2uuto752ydm6"
