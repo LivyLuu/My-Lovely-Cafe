@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://crnpig0w2w8e4"]
+
+[ext_resource type="Script" uid="uid://dcxft0v3k11mi" path="res://SCRIPTS/Stations/hand_hold_button.gd" id="1_hhb"]
+[ext_resource type="Shader" uid="uid://c6okm2ay0fkjf" path="res://addons/godot-xr-tools/misc/hold_button_visualshader.tres" id="2_hhb"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_hhb"]
+resource_local_to_scene = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hhb"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_hhb")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/value = 0.2
+shader_parameter/fade = 0.05
+shader_parameter/radius = 0.8
+shader_parameter/width = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hhb"]
+resource_local_to_scene = true
+size = Vector3(1, 1, 0.2)
+
+[node name="HandHoldButton" type="Node3D" unique_id=1748203165]
+script = ExtResource("1_hhb")
+enabled = true
+activate_action = "grip_click"
+
+[node name="Visualise" type="MeshInstance3D" parent="." unique_id=1854247195]
+mesh = SubResource("QuadMesh_hhb")
+surface_material_override/0 = SubResource("ShaderMaterial_hhb")
+
+[node name="HandZone" type="Area3D" parent="." unique_id=902611473]
+collision_layer = 0
+collision_mask = 131072
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HandZone" unique_id=1302958841]
+shape = SubResource("BoxShape3D_hhb")

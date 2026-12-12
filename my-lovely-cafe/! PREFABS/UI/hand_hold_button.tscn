@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://crnpig0w2w8e4"]
 
 [ext_resource type="Script" uid="uid://dcxft0v3k11mi" path="res://SCRIPTS/Stations/hand_hold_button.gd" id="1_hhb"]
-[ext_resource type="Shader" uid="uid://c6okm2ay0fkjf" path="res://addons/godot-xr-tools/misc/hold_button_visualshader.tres" id="2_hhb"]
+[ext_resource type="Shader" path="res://ASSETS/Shaders/hold_ring.gdshader" id="2_hhb"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_hhb"]
 resource_local_to_scene = true

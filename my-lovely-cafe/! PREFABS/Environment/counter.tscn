@@ -7,7 +7,7 @@
 [ext_resource type="Shader" uid="uid://degyrnpylgcx5" path="res://ASSETS/Shaders/water_surface.gdshader" id="3_bhygc"]
 [ext_resource type="PackedScene" uid="uid://8u57p2xihq1h" path="res://ASSETS/3D/Environment/Stations/Nob.fbx" id="5_lpupp"]
 [ext_resource type="PackedScene" uid="uid://crnpig0w2w8e4" path="res://! PREFABS/UI/hand_hold_button.tscn" id="6_5q8wl"]
-[ext_resource type="Shader" uid="uid://c6okm2ay0fkjf" path="res://addons/godot-xr-tools/misc/hold_button_visualshader.tres" id="7_d3ylj"]
+[ext_resource type="Shader" path="res://ASSETS/Shaders/hold_ring.gdshader" id="7_d3ylj"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_bhygc"]
 
