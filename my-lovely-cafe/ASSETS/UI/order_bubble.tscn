@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bsalowogsgpsd"]
+
+[ext_resource type="Texture2D" uid="uid://db7leb75txeb2" path="res://ASSETS/2D/speech_bubble.png" id="1_n347n"]
+[ext_resource type="Texture2D" uid="uid://dtli0hxctnp15" path="res://ASSETS/2D/coffee_ico.png" id="2_1c171"]
+
+[node name="Order Bubble" type="Node3D" unique_id=218764014]
+
+[node name="OrderBubble" type="Sprite3D" parent="." unique_id=443233232]
+transform = Transform3D(-2.6226832e-09, 0, 0.06, 0, 0.06, 0, -0.06, 0, -2.6226832e-09, -5.39115, 1.882041, -7.923764)
+visible = false
+texture = ExtResource("1_n347n")
+
+[node name="OrderIco" type="Sprite3D" parent="OrderBubble" unique_id=2092073568]
+transform = Transform3D(0.40000004, 0, 2.9081573e-08, 0, 0.40000004, 0, -2.9081573e-08, 0, 0.40000004, 0.06863403, 0.8729038, -0.94449997)
+texture = ExtResource("2_1c171")
