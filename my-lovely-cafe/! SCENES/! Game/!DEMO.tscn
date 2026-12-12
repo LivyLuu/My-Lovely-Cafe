@@ -260,7 +260,7 @@ tree_root = SubResource("AnimationNodeBlendTree_n6j2y")
 [node name="Laser" parent="XROrigin3D/LeftHand/FunctionPointer" parent_id_path=PackedInt32Array(1179157175, 624210100) index="1" unique_id=57717007]
 mesh = SubResource("BoxMesh_kt41t")
 
-[node name="FunctionPickup" parent="XROrigin3D/RightHand" parent_id_path=PackedInt32Array(1179157175, 518469543) index="1" unique_id=2126967562]
+[node name="FunctionPickup" parent="XROrigin3D/RightHand" parent_id_path=PackedInt32Array(1179157175, 518469543) index="2" unique_id=2126967562]
 toggle_menu_button = "primary_click"
 
 [node name="AnimationTree" parent="XROrigin3D/RightHand/RightHand" parent_id_path=PackedInt32Array(1179157175, 1636239549) index="1"]

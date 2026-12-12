@@ -14,6 +14,7 @@ signal money_changed(new_total: int)
 var total_money: int = 0
 var current_level: int = 1
 var highest_level_unlocked: int = 1
+
 func _ready() -> void:
 	print("Game manager running")
 	#region ------ recieve signals ------------

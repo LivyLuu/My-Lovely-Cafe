@@ -2,7 +2,7 @@ extends Node3D
 class_name Customer
 
 enum State { ENTERING, WAITING_TO_ORDER, ORDERING, WAITING_FOR_ORDER, VERIFYING, LEAVING_HAPPY, LEAVING_UPSET }
-
+var order: MenuItem
 
 @onready var vision_area: Area3D = $VisionArea
 @onready var look_at_modifier_3d: LookAtModifier3D = $Customer/Skeleton3D/LookAtModifier3D
@@ -24,7 +24,8 @@ var current_tile
 @export var move_speed: float = 2.0  # meters per second
 
 func _ready() -> void:
-	SignalBus.cash_collected.connect(_on_customer_dismissed_recieved) 
+	SignalBus.coffee_ready_to_sell.connect(_on_item_ready_to_sell)   
+	SignalBus.cash_collected.connect(_on_item_sold) 
 
 func place_order(possible_orders: Array[MenuItem]) -> void:
 	desired_item = possible_orders.pick_random()
@@ -89,11 +90,11 @@ func _advance() -> void:
  
 	_advance()
 
-func _on_customer_dismissed_recieved() -> void:
-	#verify if order is correct
+func _on_item_ready_to_sell(item: MenuItem) -> void:   # the data shows up here
+	print("customer sees ", item.display_name, " on the counter")
 
-	#if order is correct than: 
-	_find_nearest_seat()
+func _on_item_sold(item: MenuItem) -> void:   # the data shows up here
+	print("customer sees ", item.display_name, " on the counter")
 
 func _find_nearest_seat() -> CafeTile:
 	print("customer is leaving to seat")

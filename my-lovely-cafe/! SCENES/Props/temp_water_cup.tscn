@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://0b7wkxi4vymb" path="res://addons/godot-xr-tools/objects/highlight/highlight_visible.gd" id="10_fwvvj"]
 [ext_resource type="Script" uid="uid://dn7grmvmgjiqv" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_snap.gd" id="11_7mjra"]
 [ext_resource type="Script" uid="uid://lb3cdvlvg2tg" path="res://SCRIPTS/Stations/item_container.gd" id="12_xt1br"]
+[ext_resource type="Resource" uid="uid://ne7xb7k4v2tl" path="res://RESOURCES/water.tres" id="13_hyd1i"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fgtcp"]
 size = Vector3(0.1, 0.13590088, 0.1)
@@ -125,3 +126,4 @@ metadata/_custom_type_script = "uid://dn7grmvmgjiqv"
 
 [node name="Contents" type="Node" parent="." index="8" unique_id=262647925]
 script = ExtResource("12_xt1br")
+current_item = ExtResource("13_hyd1i")

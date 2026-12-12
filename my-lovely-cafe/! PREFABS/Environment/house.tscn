@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bn56reoabl3gf"]
 
 [ext_resource type="PackedScene" uid="uid://d3gve6c7wpcyo" path="res://ASSETS/3D/Environment/cafe_f1_glb.tscn" id="2_3436j"]
+[ext_resource type="PackedScene" uid="uid://0ybfwogfdcuf" path="res://! PREFABS/Environment/god_rays.tscn" id="3_061x7"]
 [ext_resource type="PackedScene" uid="uid://c64k870db04ym" path="res://ASSETS/3D/Environment/Interior/Misc/curtains.tscn" id="3_3436j"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xgmc0"]
@@ -47,3 +48,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.265055, 0, -4.241091)
 
 [node name="Curtains3" parent="FURNITURE" unique_id=714979308 instance=ExtResource("3_3436j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.265055, 0, -8.173019)
+
+[node name="God Rays" parent="." unique_id=1758112270 instance=ExtResource("3_061x7")]
+transform = Transform3D(-0.80881906, 0, -0.43370628, 0, 1.3250309, 0, -0.3893105, 0, 0.9010543, -7.619454, 1.3764306, -4.0849457)
