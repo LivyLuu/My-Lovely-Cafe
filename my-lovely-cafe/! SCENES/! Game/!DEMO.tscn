@@ -43,78 +43,76 @@
 [ext_resource type="PackedScene" uid="uid://dymxj6268wc0q" path="res://! PREFABS/Environment/chair.tscn" id="39_y2q7l"]
 [ext_resource type="PackedScene" uid="uid://dmmq2dlb365xk" path="res://! SCENES/Props/temp_water_cup.tscn" id="41_xxbfb"]
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7t36e"]
+animation = &"Grip"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1rbtn"]
 animation = &"Grip"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4oqna"]
-animation = &"Grip"
-
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_bjn3d"]
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_4oqna"]
 filter_enabled = true
 filters = ["Armature/Skeleton3D:Little_Distal_L", "Armature/Skeleton3D:Little_Intermediate_L", "Armature/Skeleton3D:Little_Metacarpal_L", "Armature/Skeleton3D:Little_Proximal_L", "Armature/Skeleton3D:Middle_Distal_L", "Armature/Skeleton3D:Middle_Intermediate_L", "Armature/Skeleton3D:Middle_Metacarpal_L", "Armature/Skeleton3D:Middle_Proximal_L", "Armature/Skeleton3D:Ring_Distal_L", "Armature/Skeleton3D:Ring_Intermediate_L", "Armature/Skeleton3D:Ring_Metacarpal_L", "Armature/Skeleton3D:Ring_Proximal_L", "Armature/Skeleton3D:Thumb_Distal_L", "Armature/Skeleton3D:Thumb_Metacarpal_L", "Armature/Skeleton3D:Thumb_Proximal_L", "Armature/Skeleton:Little_Distal_L", "Armature/Skeleton:Little_Intermediate_L", "Armature/Skeleton:Little_Proximal_L", "Armature/Skeleton:Middle_Distal_L", "Armature/Skeleton:Middle_Intermediate_L", "Armature/Skeleton:Middle_Proximal_L", "Armature/Skeleton:Ring_Distal_L", "Armature/Skeleton:Ring_Intermediate_L", "Armature/Skeleton:Ring_Proximal_L", "Armature/Skeleton:Thumb_Distal_L", "Armature/Skeleton:Thumb_Proximal_L"]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_n6j2y"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bjn3d"]
 animation = &"Default pose"
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_kt41t"]
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_n6j2y"]
 filter_enabled = true
 filters = ["Armature/Skeleton3D:Index_Distal_L", "Armature/Skeleton3D:Index_Intermediate_L", "Armature/Skeleton3D:Index_Metacarpal_L", "Armature/Skeleton3D:Index_Proximal_L", "Armature/Skeleton:Index_Distal_L", "Armature/Skeleton:Index_Intermediate_L", "Armature/Skeleton:Index_Proximal_L"]
 
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_fad2j"]
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_kt41t"]
 graph_offset = Vector2(-536, 11)
-nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_1rbtn")
+nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_7t36e")
 nodes/ClosedHand1/position = Vector2(-600, 300)
-nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_4oqna")
+nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_1rbtn")
 nodes/ClosedHand2/position = Vector2(-360, 300)
-nodes/Grip/node = SubResource("AnimationNodeBlend2_bjn3d")
+nodes/Grip/node = SubResource("AnimationNodeBlend2_4oqna")
 nodes/Grip/position = Vector2(0, 20)
-nodes/OpenHand/node = SubResource("AnimationNodeAnimation_n6j2y")
+nodes/OpenHand/node = SubResource("AnimationNodeAnimation_bjn3d")
 nodes/OpenHand/position = Vector2(-600, 100)
-nodes/Trigger/node = SubResource("AnimationNodeBlend2_kt41t")
+nodes/Trigger/node = SubResource("AnimationNodeBlend2_n6j2y")
 nodes/Trigger/position = Vector2(-360, 20)
 node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_0jlf8"]
+[sub_resource type="BoxMesh" id="BoxMesh_fad2j"]
 resource_local_to_scene = true
 material = ExtResource("4_yq4uu")
 size = Vector3(0.002, 0.002, 10)
 subdivide_depth = 20
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0jlf8"]
+animation = &"Grip"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i0oun"]
 animation = &"Grip"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_d16h2"]
-animation = &"Grip"
-
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_8o4tc"]
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_d16h2"]
 filter_enabled = true
 filters = ["Armature/Skeleton3D:Little_Distal_R", "Armature/Skeleton3D:Little_Intermediate_R", "Armature/Skeleton3D:Little_Metacarpal_R", "Armature/Skeleton3D:Little_Proximal_R", "Armature/Skeleton3D:Middle_Distal_R", "Armature/Skeleton3D:Middle_Intermediate_R", "Armature/Skeleton3D:Middle_Metacarpal_R", "Armature/Skeleton3D:Middle_Proximal_R", "Armature/Skeleton3D:Ring_Distal_R", "Armature/Skeleton3D:Ring_Intermediate_R", "Armature/Skeleton3D:Ring_Metacarpal_R", "Armature/Skeleton3D:Ring_Proximal_R", "Armature/Skeleton3D:Thumb_Distal_R", "Armature/Skeleton3D:Thumb_Metacarpal_R", "Armature/Skeleton3D:Thumb_Proximal_R", "Armature/Skeleton:Little_Distal_R", "Armature/Skeleton:Little_Intermediate_R", "Armature/Skeleton:Little_Proximal_R", "Armature/Skeleton:Middle_Distal_R", "Armature/Skeleton:Middle_Intermediate_R", "Armature/Skeleton:Middle_Proximal_R", "Armature/Skeleton:Ring_Distal_R", "Armature/Skeleton:Ring_Intermediate_R", "Armature/Skeleton:Ring_Proximal_R", "Armature/Skeleton:Thumb_Distal_R", "Armature/Skeleton:Thumb_Proximal_R"]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e7q08"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8o4tc"]
 animation = &"Default pose"
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_2u1hu"]
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_e7q08"]
 filter_enabled = true
 filters = ["Armature/Skeleton3D:Index_Distal_R", "Armature/Skeleton3D:Index_Intermediate_R", "Armature/Skeleton3D:Index_Metacarpal_R", "Armature/Skeleton3D:Index_Proximal_R", "Armature/Skeleton:Index_Distal_R", "Armature/Skeleton:Index_Intermediate_R", "Armature/Skeleton:Index_Proximal_R"]
 
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ucpmq"]
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_2u1hu"]
 graph_offset = Vector2(-552.664, 107.301)
-nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_i0oun")
+nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_0jlf8")
 nodes/ClosedHand1/position = Vector2(-600, 300)
-nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_d16h2")
+nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_i0oun")
 nodes/ClosedHand2/position = Vector2(-360, 300)
-nodes/Grip/node = SubResource("AnimationNodeBlend2_8o4tc")
+nodes/Grip/node = SubResource("AnimationNodeBlend2_d16h2")
 nodes/Grip/position = Vector2(0, 40)
-nodes/OpenHand/node = SubResource("AnimationNodeAnimation_e7q08")
+nodes/OpenHand/node = SubResource("AnimationNodeAnimation_8o4tc")
 nodes/OpenHand/position = Vector2(-600, 100)
-nodes/Trigger/node = SubResource("AnimationNodeBlend2_2u1hu")
+nodes/Trigger/node = SubResource("AnimationNodeBlend2_e7q08")
 nodes/Trigger/position = Vector2(-360, 40)
 node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
 
 [sub_resource type="Resource" id="Resource_wjwnr"]
 script = ExtResource("20_d16h2")
-disappear_at_text_end = null
-disappear_after_seconds = null
 character_id = &"Grandfather Cat"
 events = Array[String](["Hey kid how you doin", "...", "don't remember me do ya ?", "well I'm sure there's a logical explanation for that", "But this is just  a demo so", "let's get right into it"])
 metadata/_custom_type_script = "uid://ceuedwpotbi47"
@@ -122,19 +120,11 @@ metadata/_custom_type_script = "uid://ceuedwpotbi47"
 [sub_resource type="Resource" id="Resource_8xhed"]
 script = ExtResource("6_o2bab")
 trigger_object_name = "Daytime"
-character_to_move = null
-path_markers = null
-walk_speed = null
-walk_animation = null
-end_animation = null
-flip_facing = null
 events = Array[String]([""])
 metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 
 [sub_resource type="Resource" id="Resource_yq4uu"]
 script = ExtResource("20_d16h2")
-disappear_at_text_end = null
-disappear_after_seconds = null
 character_id = &"Grandfather Cat"
 events = Array[String](["...", "Man you aged like milk"])
 metadata/_custom_type_script = "uid://ceuedwpotbi47"
@@ -147,18 +137,10 @@ metadata/_custom_type_script = "uid://bn602egthuyr5"
 script = ExtResource("6_o2bab")
 triggered_event_type = 4
 signal_to_emit = "start_day"
-character_to_move = null
-path_markers = null
-walk_speed = null
-walk_animation = null
-end_animation = null
-flip_facing = null
 metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 
 [sub_resource type="Resource" id="Resource_h1ucd"]
 script = ExtResource("20_d16h2")
-disappear_at_text_end = null
-disappear_after_seconds = null
 character_id = &"Grandfather Cat"
 events = Array[String](["well anyways lets get started shall we ?", "see that customer over there?", "looks like he wants a coffee"])
 metadata/_custom_type_script = "uid://ceuedwpotbi47"
@@ -166,18 +148,10 @@ metadata/_custom_type_script = "uid://ceuedwpotbi47"
 [sub_resource type="Resource" id="Resource_ajckq"]
 script = ExtResource("6_o2bab")
 nodes_to_reveal = Array[NodePath]([NodePath("../../../UI/UI_arrow"), NodePath("../../../UI/SFX_Mission_Highlight")])
-character_to_move = null
-path_markers = null
-walk_speed = null
-walk_animation = null
-end_animation = null
-flip_facing = null
 metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 
 [sub_resource type="Resource" id="Resource_iuylv"]
 script = ExtResource("20_d16h2")
-disappear_at_text_end = null
-disappear_after_seconds = null
 character_id = &"Grandfather Cat"
 events = Array[String](["why don't you go over there and make him a cup"])
 metadata/_custom_type_script = "uid://ceuedwpotbi47"
@@ -190,24 +164,12 @@ item = NodePath("../../../PROPS/GlassCup")
 script = ExtResource("6_o2bab")
 triggered_event_type = 2
 nodes_to_destroy = Array[NodePath]([NodePath("../../../UI/SFX_Mission_Highlight"), NodePath("../../../UI/UI_arrow")])
-character_to_move = null
-path_markers = null
-walk_speed = null
-walk_animation = null
-end_animation = null
-flip_facing = null
 metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 
 [sub_resource type="Resource" id="Resource_7t36e"]
 script = ExtResource("6_o2bab")
 trigger_object_name = "show button click n stuff"
 nodes_to_reveal = Array[NodePath]([NodePath("../../../UI/SFX_Button_Highlight")])
-character_to_move = null
-path_markers = null
-walk_speed = null
-walk_animation = null
-end_animation = null
-flip_facing = null
 metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 
 [sub_resource type="Resource" id="Resource_1rbtn"]
@@ -220,12 +182,6 @@ metadata/_custom_type_script = "uid://dkn10pug7o525"
 script = ExtResource("6_o2bab")
 triggered_event_type = 2
 nodes_to_destroy = Array[NodePath]([NodePath("../../../UI/SFX_Button_Highlight")])
-character_to_move = null
-path_markers = null
-walk_speed = null
-walk_animation = null
-end_animation = null
-flip_facing = null
 metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 
 [sub_resource type="Resource" id="Resource_d16h2"]
@@ -234,18 +190,10 @@ triggered_event_type = 5
 animation_tree = NodePath("..")
 animation_to_play = "Sit"
 loop_animation = true
-character_to_move = null
-path_markers = null
-walk_speed = null
-walk_animation = null
-end_animation = null
-flip_facing = null
 metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 
 [sub_resource type="Resource" id="Resource_n6j2y"]
 script = ExtResource("20_d16h2")
-disappear_at_text_end = null
-disappear_after_seconds = null
 character_id = &"Grandfather Cat"
 events = Array[String](["Cool you can push a button", "Now we know you're not completely incompetent"])
 metadata/_custom_type_script = "uid://ceuedwpotbi47"
@@ -258,16 +206,12 @@ metadata/_custom_type_script = "uid://dkn10pug7o525"
 
 [sub_resource type="Resource" id="Resource_kt41t"]
 script = ExtResource("20_d16h2")
-disappear_at_text_end = null
-disappear_after_seconds = null
 character_id = &"Grandfather Cat"
 events = Array[String](["Let's actually try and make something now"])
 metadata/_custom_type_script = "uid://ceuedwpotbi47"
 
 [sub_resource type="Resource" id="Resource_0jlf8"]
 script = ExtResource("20_d16h2")
-disappear_at_text_end = null
-disappear_after_seconds = null
 character_id = &""
 events = Array[String](["yada yada heres how to do the next thing"])
 metadata/_custom_type_script = "uid://ceuedwpotbi47"
@@ -284,16 +228,12 @@ metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 
 [sub_resource type="Resource" id="Resource_i0oun"]
 script = ExtResource("20_d16h2")
-disappear_at_text_end = null
-disappear_after_seconds = null
 character_id = &"Grandfather Cat"
 events = Array[String](["if you need any help or dont know how to make anything i'll be over here"])
 metadata/_custom_type_script = "uid://ceuedwpotbi47"
 
 [sub_resource type="Resource" id="Resource_8o4tc"]
 script = ExtResource("20_d16h2")
-disappear_at_text_end = null
-disappear_after_seconds = null
 character_id = &"Grandfather Cat"
 events = Array[String](["ask me any time"])
 metadata/_custom_type_script = "uid://ceuedwpotbi47"
@@ -329,16 +269,16 @@ current = true
 toggle_menu_button = "primary_click"
 
 [node name="AnimationTree" parent="XROrigin3D/LeftHand/LeftHand" parent_id_path=PackedInt32Array(1179157175, 130582469) index="1"]
-tree_root = SubResource("AnimationNodeBlendTree_fad2j")
+tree_root = SubResource("AnimationNodeBlendTree_kt41t")
 
 [node name="Laser" parent="XROrigin3D/LeftHand/FunctionPointer" parent_id_path=PackedInt32Array(1179157175, 624210100) index="1" unique_id=57717007]
-mesh = SubResource("BoxMesh_0jlf8")
+mesh = SubResource("BoxMesh_fad2j")
 
 [node name="FunctionPickup" parent="XROrigin3D/RightHand" parent_id_path=PackedInt32Array(1179157175, 518469543) index="2" unique_id=2126967562]
 toggle_menu_button = "primary_click"
 
 [node name="AnimationTree" parent="XROrigin3D/RightHand/RightHand" parent_id_path=PackedInt32Array(1179157175, 1636239549) index="1"]
-tree_root = SubResource("AnimationNodeBlendTree_ucpmq")
+tree_root = SubResource("AnimationNodeBlendTree_2u1hu")
 
 [node name="Fade" parent="." unique_id=538961830 instance=ExtResource("5_h1ucd")]
 
