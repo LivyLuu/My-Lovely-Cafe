@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://b26rhktfsbap0"]
 
-[ext_resource type="Shader" uid="uid://c6qf1sx7lcexs" path="res://ASSETS/Shaders/anime_atmospheric_transparent.gdshader" id="1_67d1w"]
+[ext_resource type="Shader" uid="uid://c6qf1sx7lcexs" path="res://SCRIPTS/Shaders/anime_atmospheric_transparent.gdshader" id="1_67d1w"]
 [ext_resource type="Texture2D" uid="uid://dpcvbqyfflib0" path="res://! PREFABS/Cats/T/Fur Tufts/T_Fur_Tufts_Black.png" id="2_f20fl"]
 
 [resource]

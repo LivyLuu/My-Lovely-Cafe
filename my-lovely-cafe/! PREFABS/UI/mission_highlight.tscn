@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bonlrqxudpgmw"]
 
 [ext_resource type="PackedScene" uid="uid://d4gcwohwc36o8" path="res://ASSETS/3D/UI/teleport.fbx" id="1_08qsd"]
-[ext_resource type="Shader" uid="uid://c4oagy7h2lmaa" path="res://ASSETS/Shaders/mission.gdshader" id="2_aqfm0"]
-[ext_resource type="Shader" uid="uid://c54av4ygguphi" path="res://ASSETS/Shaders/light_ray_circle.gdshader" id="3_aqfm0"]
+[ext_resource type="Shader" uid="uid://c4oagy7h2lmaa" path="res://SCRIPTS/Shaders/mission.gdshader" id="2_aqfm0"]
+[ext_resource type="Shader" uid="uid://c54av4ygguphi" path="res://SCRIPTS/Shaders/light_ray_circle.gdshader" id="3_aqfm0"]
 [ext_resource type="PackedScene" uid="uid://c3o4bolpvkxrp" path="res://ASSETS/UI/ui_concave_glow_mesh.fbx" id="4_c1vn8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0fsyd"]

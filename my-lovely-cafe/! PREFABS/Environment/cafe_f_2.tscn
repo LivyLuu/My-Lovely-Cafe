@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://b8kb1ty13ulpe"]
+
+[ext_resource type="PackedScene" uid="uid://belmcpao35kfv" path="res://ASSETS/3D/Environment/CAFE_F2.glb" id="1_hqs2p"]
+
+[node name="CAFE_F2" unique_id=1607355397 instance=ExtResource("1_hqs2p")]

@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://icr1ev8wc3ql"]
 
-[ext_resource type="Shader" uid="uid://c2es1mt72lmws" path="res://ASSETS/Shaders/anime_atmospheric_double_sided.gdshader" id="1_5c3p7"]
+[ext_resource type="Shader" uid="uid://c2es1mt72lmws" path="res://SCRIPTS/Shaders/anime_atmospheric_double_sided.gdshader" id="1_5c3p7"]
 
 [resource]
 render_priority = 0

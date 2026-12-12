@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c6w2gprg28abo"]
 
-[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://ASSETS/Shaders/anime_atmospheric.gdshader" id="1_byj60"]
+[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="1_byj60"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_aphxk"]
 size = Vector3(0.1, 0.1, 0.1)

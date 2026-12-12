@@ -1,22 +1,38 @@
 [gd_scene format=3 uid="uid://dli75j2fadyfd"]
 
 [ext_resource type="PackedScene" uid="uid://dok785v77631k" path="res://ASSETS/3D/Environment/sky_orb.fbx" id="1_fh55f"]
-[ext_resource type="Shader" uid="uid://bbxi021xkh1sh" path="res://ASSETS/3D/Cats/Materials/m_black.tres" id="2_q75rd"]
+[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="2_fh55f"]
+[ext_resource type="Script" uid="uid://blhg0a4wrps2o" path="res://SCRIPTS/helpers/sky_orb.gd" id="2_q75rd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bkaso"]
 render_priority = 0
-shader = ExtResource("2_q75rd")
+shader = ExtResource("2_fh55f")
 shader_parameter/base_color = Color(0, 0, 0, 1)
-shader_parameter/shade_color = Color(0.55, 0.5, 0.68, 1)
-shader_parameter/shade_threshold = 0.0
+shader_parameter/shade_color = Color(0, 0, 0, 1)
+shader_parameter/shade_threshold = -1.0
 shader_parameter/shade_softness = 0.00999999977648
-shader_parameter/rim_color = Color(1, 0.85, 0.65, 1)
-shader_parameter/rim_power = 8.0
-shader_parameter/rim_strength = 0.0
+shader_parameter/rim_color = Color(0, 0, 0, 1)
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_strength = 0.5
 shader_parameter/highlight_strength = 0.0
-shader_parameter/highlight_size = 1.0
+shader_parameter/highlight_size = 48.0
+shader_parameter/receive_world_shadows = false
+shader_parameter/use_emission = false
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_intensity = 1.0
+shader_parameter/unaffected_by_bloom = false
+shader_parameter/bloom_threshold = 1.0
+shader_parameter/use_matcap = false
+shader_parameter/matcap_strength = 1.0
+shader_parameter/matcap_tint = Color(1, 1, 1, 1)
+shader_parameter/use_cubemap = false
+shader_parameter/cubemap_strength = 0.4
+shader_parameter/cubemap_blur = 0.0
+shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
 
-[node name="sky_orb" unique_id=110645099 instance=ExtResource("1_fh55f")]
+[node name="sky_orb" unique_id=110645099 node_paths=PackedStringArray("sky_dome_object") instance=ExtResource("1_fh55f")]
+script = ExtResource("2_q75rd")
+sky_dome_object = NodePath("Sphere_001")
 
-[node name="Sphere_001" parent="." index="0" unique_id=620048458]
+[node name="Sphere_001" parent="." index="0" unique_id=1796921010]
 surface_material_override/0 = SubResource("ShaderMaterial_bkaso")

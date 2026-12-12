@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dk2tj0w6kn1ta"]
 
 [ext_resource type="Script" uid="uid://cirfikowh1fuv" path="res://SCRIPTS/Managers/light_settings.gd" id="1_f1nqx"]
-[ext_resource type="Shader" uid="uid://cr15ldcsf7un2" path="res://ASSETS/Shaders/rain.gdshader" id="2_c6cii"]
+[ext_resource type="Shader" uid="uid://cr15ldcsf7un2" path="res://SCRIPTS/Shaders/rain.gdshader" id="2_c6cii"]
 [ext_resource type="PackedScene" uid="uid://chuyfudf5f2tc" path="res://! SCENES/SFX/glowy_dust.tscn" id="2_w28pu"]
-[ext_resource type="Shader" uid="uid://nhigdd1i5du6" path="res://ASSETS/Shaders/rain_splash.gdshader" id="3_gaqef"]
-[ext_resource type="Shader" uid="uid://csuwjlfwcufvm" path="res://ASSETS/Shaders/rain_droplet.gdshader" id="4_86mfl"]
-[ext_resource type="Shader" uid="uid://krbqhh4icjhm" path="res://ASSETS/Shaders/rain_droplet_shader_2.gdshader" id="5_6fd6x"]
+[ext_resource type="Shader" uid="uid://nhigdd1i5du6" path="res://SCRIPTS/Shaders/rain_splash.gdshader" id="3_gaqef"]
+[ext_resource type="Shader" uid="uid://csuwjlfwcufvm" path="res://SCRIPTS/Shaders/rain_droplet.gdshader" id="4_86mfl"]
+[ext_resource type="Shader" uid="uid://krbqhh4icjhm" path="res://SCRIPTS/Shaders/rain_droplet_shader_2.gdshader" id="5_6fd6x"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_p20f2"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)

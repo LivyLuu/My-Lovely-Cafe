@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bhel0vjs4vr4"]
 
 [ext_resource type="PackedScene" uid="uid://d4gcwohwc36o8" path="res://ASSETS/3D/UI/teleport.fbx" id="1_wrlxk"]
-[ext_resource type="Shader" uid="uid://c4oagy7h2lmaa" path="res://ASSETS/Shaders/mission.gdshader" id="2_pcrjb"]
+[ext_resource type="Shader" uid="uid://c4oagy7h2lmaa" path="res://SCRIPTS/Shaders/mission.gdshader" id="2_pcrjb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0fsyd"]
 render_priority = 0

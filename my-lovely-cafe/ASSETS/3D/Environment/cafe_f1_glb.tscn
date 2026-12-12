@@ -40,7 +40,6 @@ metadata/_edit_lock_ = true
 [node name="Cube_026" parent="." index="7" unique_id=607228259]
 surface_material_override/0 = ExtResource("2_fe0j0")
 surface_material_override/10 = ExtResource("2_fe0j0")
-metadata/_edit_lock_ = true
 
 [node name="Plant" parent="." index="8" unique_id=49643229]
 metadata/_edit_lock_ = true
@@ -50,6 +49,8 @@ metadata/_edit_lock_ = true
 
 [node name="Simple Sprout_001" parent="." index="10" unique_id=169734477]
 metadata/_edit_lock_ = true
+
+[node name="Sky Light" parent="." index="11" unique_id=828092386 groups=["ceiling_decor"]]
 
 [node name="Sphere_005" parent="." index="12" unique_id=68468631]
 metadata/_edit_lock_ = true

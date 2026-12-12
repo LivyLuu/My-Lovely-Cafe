@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cvyfk5p87is0f"]
 
-[ext_resource type="PackedScene" uid="uid://dgbjdets4x1el" path="res://ASSETS/3D/Cats/Cat Base.fbx" id="1_f3r1m"]
-[ext_resource type="Shader" uid="uid://dppp6quig3sum" path="res://ASSETS/Shaders/anime_outline.gdshader" id="2_3jyes"]
-[ext_resource type="Material" uid="uid://b8rhlnttcbmcl" path="res://ASSETS/3D/Cats/Materials/M_Eye[BLACK].tres" id="2_7ve0h"]
-[ext_resource type="Material" uid="uid://c8o0t53o1svd1" path="res://ASSETS/3D/Cats/Materials/M_EyeWhites.tres" id="2_u8bds"]
-[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://ASSETS/Shaders/anime_atmospheric.gdshader" id="3_y28f5"]
+[ext_resource type="PackedScene" path="res://ASSETS/3D/Cats/Cat Base.fbx" id="1_f3r1m"]
+[ext_resource type="Shader" path="res://ASSETS/Shaders/anime_outline.gdshader" id="2_3jyes"]
+[ext_resource type="Material" path="res://ASSETS/3D/Cats/Materials/M_Eye[BLACK].tres" id="2_7ve0h"]
+[ext_resource type="Material" path="res://ASSETS/3D/Cats/Materials/M_EyeWhites.tres" id="2_u8bds"]
+[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="3_y28f5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1gdgw"]
 render_priority = 0

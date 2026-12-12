@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bdditubgdiwl6" path="res://SCRIPTS/Managers/cat_control.gd" id="1_d7em2"]
 [ext_resource type="PackedScene" uid="uid://42fwdc24y2a8" path="res://! PREFABS/Cats/base[CAT].tscn" id="2_7gde2"]
-[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://ASSETS/Shaders/anime_atmospheric.gdshader" id="3_7gde2"]
+[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="3_7gde2"]
 [ext_resource type="Texture2D" uid="uid://cxraav33udjdf" path="res://! PREFABS/Cats/T/GrandpaCat_fur_height.png" id="4_1s8wu"]
-[ext_resource type="Script" uid="uid://ctsuggo81eup7" path="res://ASSETS/Shaders/fur_look.gd" id="5_oelrn"]
+[ext_resource type="Script" uid="uid://ctsuggo81eup7" path="res://SCRIPTS/Shaders/fur_look.gd" id="5_oelrn"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4yc1d"]
 albedo_color = Color(0, 0, 0, 1)

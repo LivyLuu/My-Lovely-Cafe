@@ -1,7 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://csh1cue87v48p"]
 
-[ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://ASSETS/Shaders/new_outline.gdshader" id="1_wi1hi"]
-[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://ASSETS/Shaders/anime_atmospheric.gdshader" id="2_53gqi"]
+[ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://SCRIPTS/Shaders/new_outline.gdshader" id="1_wi1hi"]
+[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="2_53gqi"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_452x0"]
 render_priority = 0

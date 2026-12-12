@@ -3,12 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://c0twrskviakt8" path="res://ASSETS/3D/Environment/Counter.fbx" id="1_8shar"]
 [ext_resource type="Script" uid="uid://dvpyhsll3bsvi" path="res://SCRIPTS/Managers/sink.gd" id="2_5wox2"]
 [ext_resource type="Material" uid="uid://cv06e24tpqrvt" path="res://ASSETS/M/M_glass.tres" id="2_g122q"]
-[ext_resource type="Shader" uid="uid://c7tj7pybqon4n" path="res://ASSETS/Shaders/pour_effect.gdshader" id="2_njs5c"]
-[ext_resource type="Shader" uid="uid://degyrnpylgcx5" path="res://ASSETS/Shaders/water_surface.gdshader" id="3_bhygc"]
+[ext_resource type="Shader" uid="uid://c7tj7pybqon4n" path="res://SCRIPTS/Shaders/pour_effect.gdshader" id="2_njs5c"]
+[ext_resource type="Shader" uid="uid://degyrnpylgcx5" path="res://SCRIPTS/Shaders/water_surface.gdshader" id="3_bhygc"]
 [ext_resource type="Resource" uid="uid://ne7xb7k4v2tl" path="res://RESOURCES/water.tres" id="3_iohhx"]
 [ext_resource type="PackedScene" uid="uid://8u57p2xihq1h" path="res://ASSETS/3D/Environment/Stations/Nob.fbx" id="5_lpupp"]
 [ext_resource type="PackedScene" uid="uid://crnpig0w2w8e4" path="res://! PREFABS/UI/hand_hold_button.tscn" id="6_5q8wl"]
-[ext_resource type="Shader" uid="uid://bsa8v2301j4wa" path="res://ASSETS/Shaders/hold_ring.gdshader" id="7_d3ylj"]
+[ext_resource type="Shader" uid="uid://bsa8v2301j4wa" path="res://SCRIPTS/Shaders/hold_ring.gdshader" id="7_d3ylj"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_bhygc"]
 

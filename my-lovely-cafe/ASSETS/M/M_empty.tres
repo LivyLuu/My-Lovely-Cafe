@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://0qdqf3isegd6"]
 
-[ext_resource type="Shader" uid="uid://bycdlaid8e008" path="res://ASSETS/Shaders/anime_atmospheric_cutout.gdshader" id="1_kspfg"]
+[ext_resource type="Shader" uid="uid://bycdlaid8e008" path="res://SCRIPTS/Shaders/anime_atmospheric_cutout.gdshader" id="1_kspfg"]
 
 [resource]
 render_priority = 0

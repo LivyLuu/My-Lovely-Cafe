@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://d1246yd1q0288"]
 
-[ext_resource type="Shader" uid="uid://c6qf1sx7lcexs" path="res://ASSETS/Shaders/anime_atmospheric_transparent.gdshader" id="1_u0mv8"]
+[ext_resource type="Shader" uid="uid://c6qf1sx7lcexs" path="res://SCRIPTS/Shaders/anime_atmospheric_transparent.gdshader" id="1_u0mv8"]
 
 [resource]
 render_priority = 0

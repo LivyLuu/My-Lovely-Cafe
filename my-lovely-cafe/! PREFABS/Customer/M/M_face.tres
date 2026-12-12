@@ -1,7 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://b42lgwylmeoto"]
 
-[ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://ASSETS/Shaders/new_outline.gdshader" id="1_hgq4i"]
-[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://ASSETS/Shaders/anime_atmospheric.gdshader" id="2_0rim6"]
+[ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://SCRIPTS/Shaders/new_outline.gdshader" id="1_hgq4i"]
+[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="2_0rim6"]
 [ext_resource type="Texture2D" uid="uid://ctc54uquadm13" path="res://! PREFABS/Customer/T/guy face.png" id="3_vgtx6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pr6eu"]

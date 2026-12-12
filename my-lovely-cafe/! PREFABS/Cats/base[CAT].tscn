@@ -6,7 +6,7 @@
 [ext_resource type="Material" uid="uid://dqbmokyg8ti8k" path="res://! PREFABS/Cats/M/M_Eye[BLACK].tres" id="4_a6brh"]
 [ext_resource type="Resource" uid="uid://cyoxnkk2tcm1o" path="res://! PREFABS/Cats/Fur Styles/Kyo[SHOR].tres" id="4_urw0h"]
 [ext_resource type="Material" uid="uid://b6u2emmwyfyt5" path="res://! PREFABS/Cats/M/M_eye_whites.tres" id="5_urw0h"]
-[ext_resource type="Shader" uid="uid://c6qf1sx7lcexs" path="res://ASSETS/Shaders/anime_atmospheric_transparent.gdshader" id="6_dpaiy"]
+[ext_resource type="Shader" uid="uid://c6qf1sx7lcexs" path="res://SCRIPTS/Shaders/anime_atmospheric_transparent.gdshader" id="6_dpaiy"]
 [ext_resource type="Material" uid="uid://dwin6eqlfhy8v" path="res://! PREFABS/Cats/M/M_kyo_fur.tres" id="6_kyofur"]
 [ext_resource type="Texture2D" uid="uid://c0fnvxe47aska" path="res://! PREFABS/Cats/T/Fur Tufts/Hair [WHITE].png" id="7_j2ioh"]
 [ext_resource type="Script" uid="uid://claem47k0qitq" path="res://addons/candy_bones/candy_bone_chain.gd" id="10_j2ioh"]

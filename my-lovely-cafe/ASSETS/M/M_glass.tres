@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://cv06e24tpqrvt"]
 
-[ext_resource type="Shader" uid="uid://cyi5fjyw25ngo" path="res://ASSETS/Shaders/iridescent_glass.gdshader" id="1_yuif6"]
+[ext_resource type="Shader" uid="uid://cyi5fjyw25ngo" path="res://SCRIPTS/Shaders/iridescent_glass.gdshader" id="1_yuif6"]
 
 [resource]
 render_priority = 0

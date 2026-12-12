@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://rdglqnwh6qxx" path="res://ASSETS/3D/Environment/Exterior/Park.fbx" id="1_wntlb"]
 [ext_resource type="Material" uid="uid://icr1ev8wc3ql" path="res://ASSETS/M/M_Grass.tres" id="2_1epb8"]
-[ext_resource type="Script" uid="uid://bsd1egonjhrx6" path="res://ASSETS/Shaders/grass_patch.gd" id="3_kevxb"]
-[ext_resource type="Shader" uid="uid://erngo4ck7sbj" path="res://ASSETS/Shaders/grass_quest.gdshader" id="4_tidye"]
+[ext_resource type="Script" uid="uid://bsd1egonjhrx6" path="res://SCRIPTS/Shaders/grass_patch.gd" id="3_kevxb"]
+[ext_resource type="Shader" uid="uid://erngo4ck7sbj" path="res://SCRIPTS/Shaders/grass_quest.gdshader" id="4_tidye"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1epb8"]
 render_priority = 0

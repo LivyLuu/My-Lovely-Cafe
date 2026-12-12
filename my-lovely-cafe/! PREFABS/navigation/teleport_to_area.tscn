@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://sgnr8jf720p0"]
 
 [ext_resource type="Script" uid="uid://b08roeyoo7h1" path="res://SCRIPTS/Navigation/teleport_to_area.gd" id="1_5ss50"]
-[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://ASSETS/Shaders/anime_atmospheric.gdshader" id="2_evjdd"]
+[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="2_evjdd"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_my1w6"]
 

@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://nd5xwm3y2ug7"]
 
-[ext_resource type="Shader" uid="uid://ddfdhi1cep4o0" path="res://ASSETS/Shaders/anime_atmospheric_cutout_double_sided.gdshader" id="1_f8uld"]
+[ext_resource type="Shader" uid="uid://ddfdhi1cep4o0" path="res://SCRIPTS/Shaders/anime_atmospheric_cutout_double_sided.gdshader" id="1_f8uld"]
 [ext_resource type="Texture2D" uid="uid://bn6xy34crhhin" path="res://ASSETS/2D/Gate.png" id="2_gxnhy"]
 
 [resource]

@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://c13kf57hf8k4a"]
 
-[ext_resource type="Shader" uid="uid://c54av4ygguphi" path="res://ASSETS/Shaders/light_ray_circle.gdshader" id="1_gcdf8"]
+[ext_resource type="Shader" uid="uid://c54av4ygguphi" path="res://SCRIPTS/Shaders/light_ray_circle.gdshader" id="1_gcdf8"]
 
 [resource]
 render_priority = 0

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://0ybfwogfdcuf"]
 
-[ext_resource type="Shader" uid="uid://cat25gf2yys1k" path="res://ASSETS/Shaders/god_rays.gdshader" id="1_6x3wk"]
+[ext_resource type="Shader" uid="uid://cat25gf2yys1k" path="res://SCRIPTS/Shaders/god_rays.gdshader" id="1_6x3wk"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_6x3wk"]
 

@@ -8,7 +8,7 @@
 [ext_resource type="Material" uid="uid://cqqp070785b4w" path="res://ASSETS/M/M_red.tres" id="4_b78k6"]
 [ext_resource type="Material" uid="uid://daxst8uvgm34s" path="res://ASSETS/M/M_black.tres" id="5_l0rxo"]
 [ext_resource type="Material" uid="uid://t3s8w6emrc25" path="res://ASSETS/M/M_silver.tres" id="6_eicmo"]
-[ext_resource type="Shader" uid="uid://c7tj7pybqon4n" path="res://ASSETS/Shaders/pour_effect.gdshader" id="6_uv1eb"]
+[ext_resource type="Shader" uid="uid://c7tj7pybqon4n" path="res://SCRIPTS/Shaders/pour_effect.gdshader" id="6_uv1eb"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_00h6v"]
 size = Vector3(0.42114258, 0.049865723, 0.28690338)

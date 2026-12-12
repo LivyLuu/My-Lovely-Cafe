@@ -1,7 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://douhrf0rt7cjc"]
 
-[ext_resource type="Shader" uid="uid://dx7r82mnd4qgu" path="res://ASSETS/Shaders/fur_shell2.gdshader" id="1_mo7dn"]
-[ext_resource type="Shader" uid="uid://ca82ov4hj2dia" path="res://ASSETS/Shaders/fur_shell.gdshader" id="2_nf1dv"]
+[ext_resource type="Shader" uid="uid://dx7r82mnd4qgu" path="res://SCRIPTS/Shaders/fur_shell2.gdshader" id="1_mo7dn"]
+[ext_resource type="Shader" uid="uid://ca82ov4hj2dia" path="res://SCRIPTS/Shaders/fur_shell.gdshader" id="2_nf1dv"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_7cc3i"]
 width = 1000
