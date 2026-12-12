@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dw8id1l0s3lnn"]
 
 [ext_resource type="PackedScene" uid="uid://c0twrskviakt8" path="res://ASSETS/3D/Environment/Counter.fbx" id="1_8shar"]
+[ext_resource type="Script" uid="uid://dvpyhsll3bsvi" path="res://SCRIPTS/Managers/sink.gd" id="2_5wox2"]
 [ext_resource type="Material" uid="uid://cv06e24tpqrvt" path="res://ASSETS/M/M_glass.tres" id="2_g122q"]
 [ext_resource type="Shader" uid="uid://c7tj7pybqon4n" path="res://ASSETS/Shaders/pour_effect.gdshader" id="2_njs5c"]
 [ext_resource type="Shader" uid="uid://degyrnpylgcx5" path="res://ASSETS/Shaders/water_surface.gdshader" id="3_bhygc"]
@@ -128,6 +129,7 @@ resource_local_to_scene = true
 
 [node name="WATER POUR" type="Node3D" parent="." index="0" unique_id=1844327645]
 visible = false
+script = ExtResource("2_5wox2")
 
 [node name="Pour" type="MeshInstance3D" parent="WATER POUR" index="0" unique_id=343707056]
 transform = Transform3D(0.02167148, 0, 0, 0, 0.21002387, 0, 0, 0, 0.024783084, -8.093073, 1.0651131, -8.111378)
@@ -211,7 +213,7 @@ transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, -0.04
 shape = SubResource("BoxShape3D_cm7gl")
 
 [node name="Nob2" parent="." index="6" unique_id=838037283 instance=ExtResource("5_lpupp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.206805, 1.0762064, -7.8850303)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.206805, 1.0762064, -7.9120603)
 
 [node name="HandHoldButton" parent="Nob2" index="1" unique_id=1022666049 instance=ExtResource("6_5q8wl")]
 transform = Transform3D(-6.3381513e-09, 0, 0.145, 0, 0.145, 0, -0.145, 0, -6.3381513e-09, -0.048026085, 0.117373824, 0.0046977997)
@@ -229,6 +231,9 @@ monitorable = true
 [node name="CollisionShape3D" parent="Nob2/HandHoldButton/HandZone" index="0" unique_id=1302958841]
 transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, -0.04601288, -0.17297554, 0.5942726)
 shape = SubResource("BoxShape3D_e25w0")
+
+[connection signal="pressed" from="Nob/HandHoldButton" to="WATER POUR" method="_on_hand_hold_button_pressed"]
+[connection signal="pressed" from="Nob2/HandHoldButton" to="WATER POUR" method="_on_hand_hold_button_pressed"]
 
 [editable path="Nob/HandHoldButton"]
 [editable path="Nob2/HandHoldButton"]
