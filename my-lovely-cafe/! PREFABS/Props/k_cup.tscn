@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cqarw1jc7ryx2"]
+
+[ext_resource type="PackedScene" uid="uid://bt3n0jdkv50wd" path="res://ASSETS/3D/Props/K Cup.fbx" id="1_0txhv"]
+[ext_resource type="PackedScene" uid="uid://5avenyfwtsum" path="res://! PREFABS/Props/Kcup[LID].tscn" id="2_8dtib"]
+
+[node name="K Cup" unique_id=734347230 instance=ExtResource("1_0txhv")]
+
+[node name="Lid" parent="." index="1" unique_id=1973289027 instance=ExtResource("2_8dtib")]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -0.15414391, 0.11681935, 0)
