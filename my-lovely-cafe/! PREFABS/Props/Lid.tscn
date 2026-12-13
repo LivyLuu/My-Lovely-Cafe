@@ -8,8 +8,9 @@
 [ext_resource type="Animation" uid="uid://s1vqcxyqcvea" path="res://addons/godot-xr-tools/hands/animations/right/Grip 5.res" id="6_enb2a"]
 [ext_resource type="Script" uid="uid://dn7grmvmgjiqv" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_snap.gd" id="7_v0sxw"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_48hb2"]
-size = Vector3(0.309021, 0.037237305, 0.3000183)
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_vduer"]
+height = 0.023208618
+radius = 0.15185547
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k3hji"]
 resource_name = "Black"
@@ -65,8 +66,7 @@ metadata/_custom_type_script = "uid://dvobm6vcfnqe8"
 freeze = true
 
 [node name="CollisionShape3D" parent="." index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0022888184, -0.0018070564, -0.00541687)
-shape = SubResource("BoxShape3D_48hb2")
+shape = SubResource("CylinderShape3D_vduer")
 
 [node name="Lid" type="MeshInstance3D" parent="." index="1" unique_id=1095952520]
 mesh = SubResource("ArrayMesh_j4ghh")

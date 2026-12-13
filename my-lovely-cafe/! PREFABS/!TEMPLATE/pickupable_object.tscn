@@ -1,0 +1,72 @@
+[gd_scene format=4 uid="uid://c3sahpkmr4hvf"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_xcccg"]
+[ext_resource type="Material" uid="uid://csh1cue87v48p" path="res://ASSETS/M/M_white.tres" id="2_30h3f"]
+[ext_resource type="PackedScene" uid="uid://c25yxb0vt53vc" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_hand_left.tscn" id="3_1f8ve"]
+[ext_resource type="Animation" uid="uid://bediglpx0rj7i" path="res://addons/godot-xr-tools/hands/animations/left/Grip 5.res" id="4_una1l"]
+[ext_resource type="Script" uid="uid://dvobm6vcfnqe8" path="res://addons/godot-xr-tools/hands/poses/hand_pose_settings.gd" id="5_e5eik"]
+[ext_resource type="PackedScene" uid="uid://ctw7nbntd5pcj" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_hand_right.tscn" id="6_hkpg5"]
+[ext_resource type="Animation" uid="uid://s1vqcxyqcvea" path="res://addons/godot-xr-tools/hands/animations/right/Grip 5.res" id="7_w24ht"]
+[ext_resource type="Script" uid="uid://dn7grmvmgjiqv" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_snap.gd" id="8_uu8bo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_48hb2"]
+size = Vector3(0.17333984, 0.037237305, 0.16711426)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_70cac"]
+resource_name = "Recipt Paper_Cube_004"
+_blend_shape_names = PackedStringArray("Shrink")
+_surfaces = [{
+"aabb": AABB(-0.020658057, 0.10090762, -0.08291154, 0.14320782, 0.08718749, 0.16577083),
+"attribute_data": PackedByteArray("PXghPIQseT7xFSY74lYAPz14ITziVgA/8RUmO4QseT49eCE82kKAPz14ITzyeT4/8RUmO9pCgD/xFSY78nk+P/EVJjuELHk+PXghPABAIDrxFSY7AEAgOj14ITyELHk+BmVwP1Gmbz8Bngg/LF3/PgGeCD/PTW8/Z3NwP2bD/j49eCE84lYAP/EVJjvyeT4/PXghPPJ5Pj/xFSY74lYAP+UzkT1gwCM9CvjzPoo/7j4K+PM+wCAoPdmdkT1i4u4+PXghPI5boT7xFSY7DSNuPz14ITwNI24/t9IIP5VgUD9Ys3A/zZhQP7yX8z5oY7E+8RUmO45boT7xFSY73KW6Pj14ITzcpbo+8RUmO9Id2T49eCE80h3ZPvEVJjvmfWE/PXghPOZ9YT/xFSY760FSPz14ITzrQVI/lt8IP8LeOj9JyHA/bu06P4TKCD80/iA/Z8dwP/zXID/1u449wD6IPjaB8z54I4g+FVKPPZTJsT7zwI49oEIsPuqm8z6Myiw+"),
+"blend_shapes": PackedByteArray("IYiwPQS8Pj4gsqk9VGqruxRC9D29sak9R48XvK5D+j0gsqk9szyyPfayOT4Lsqk9n4OwPcu+Pj4ezam9W7MXvDxJ+j0ezam9MTiyPb21OT4zzam9fLKru6JH9D2Bzam9szyyPfayOT4Lsqk9n4OwPcu+Pj4ezam9MTiyPb21OT4zzam9IYiwPQS8Pj4gsqk9IYiwPQS8Pj4gsqk9W7MXvDxJ+j0ezam9n4OwPcu+Pj4ezam9R48XvK5D+j0gsqk9R48XvK5D+j0gsqk9fLKru6JH9D2Bzam9W7MXvDxJ+j0ezam9VGqruxRC9D29sak9VGqruxRC9D29sak9MTiyPb21OT4zzam9fLKru6JH9D2Bzam9szyyPfayOT4Lsqk9LlOVPWgMPj4gsqk9UHOXPX4NOT44zam9rE6VPS8PPj4ezam9rE6VPS8PPj4ezam9LlOVPWgMPj4gsqk9UHOXPX4NOT44zam90neXPbcKOT4Gsqk91ewwPQG/LD7lsak99y0nPdA/MT4gsqk9jC0wPJEUFT7Gsak9Cl3oOwmRGD4gsqk90OMwPcjBLD5Zzam98iQnPZdCMT4ezam9eAkwPFgXFT54zam94hToO9CTGD4ezam98iQnPZdCMT4ezam99y0nPdA/MT4gsqk94hToO9CTGD4ezam9Cl3oOwmRGD4gsqk91ewwPQG/LD7lsak90OMwPcjBLD5Zzam90neXPbcKOT4Gsqk9jC0wPJEUFT7Gsak9eAkwPFgXFT54zam9/3//f4tsugkCgPx/zDaaJAKA/H8BNgAl/3//f3ZtRAn/////i2y6CQMA+/8BNgAl/////3ZtRAkDAPv/zDaaJHTtiZJ1bUUJdO2JknVtRQl07YmSdW1FCXTtiZJ1bUUJ2XnV+e5/AUB/MHywEoDzP9l51fnjfwJAfzB8sB6A6T8ASv41ADYBJQBK/jUANgElAEr+NQA2ASUASv41ADYBJaLPoE8VAPd//oX8Bfr/BwCiz6BPKADxf/6F/AX6/wwA/3//fx9o8Av/////3GkRC/////8faPALbmlr6dF/BkBvaWvp7H8DQIuWiRb3/wgA/3//f9xpEQv/f/x/51MNFv9//H8iUu8WAoD8f2E+0CACgPx/Pj1hIfv////nUw0W+////yJS7xYDAPv/YT7QIAMA+/8+PWEhD1MM095/CkAPUwzTCYD+P6s9qb0IgP0/qz2pvSKA7z/qrOgs6v8PAOqs6CwBAPp/i5aJFvL/FABXwlVCAwD7f1fCVUIdAO9/"),
+"format": 34359742487,
+"index_count": 108,
+"index_data": PackedByteArray("AAAeABgAAAADAB4AGAAeAB8AGAAfACAAIAAfACEAIAAhACIAIgAhAAEAIgABAAIABAAZAAYABAAaABkAGgAjABkAGgAkACMAJAAlACMAJAAmACUAJgAHACUAJgAFAAcAHAAnABsADAAcABsADAAbAA4AHAAoACcAKAApACcAKAAqACkAKgANACkAKgAPAA0ACAAJAAoACAALAAkAKwAdACwAKwAtAB0ALQAVAB0ALQAXABUALgArACwALgAsAC8AFAAuAC8AFAAvABYAEAARABIAEAATABEA"),
+"lods": [0.036298443, PackedByteArray("AAADABgAGAADAAEAGAABAAIABAAZAAYABAAaABkAGgAHABkAGgAFAAcACAAJAAoACAALAAkADwANABsAHAAPABsADAAcABsADAAbAA4AFwAVAB0AFAAXAB0AFAAdABYAEAARABIAEAATABEA"), 0.073330656, PackedByteArray("AAABAAIAAAADAAEABAAFAAYABQAHAAYACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA")],
+"material": ExtResource("2_30h3f"),
+"name": "M_Recipt",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("WXf6PTqZQD4fsqk9JzGGvKeozj23sak9DCmpvLr90z0gsqk9Xvv6PSx8Oz4Zsqk913L6PQGcQD4fzam9FjupvEgD1D0ezam93Pb6PfN+Oz4lzam9MUOGvDWuzj2Hzam9Xvv6PSx8Oz4Zsqk913L6PQGcQD4fzam93Pb6PfN+Oz4lzam9WXf6PTqZQD4fsqk9WXf6PTqZQD4fsqk9FjupvEgD1D0ezam913L6PQGcQD4fzam9DCmpvLr90z0gsqk9DCmpvLr90z0gsqk9MUOGvDWuzj2Hzam9FjupvEgD1D0ezam9JzGGvKeozj23sak9JzGGvKeozj23sak93Pb6PfN+Oz4lzam9MUOGvDWuzj2Hzam9Xvv6PSx8Oz4Zsqk9LlOVPWgMPj4gsqk9UHOXPX4NOT44zam9rE6VPS8PPj4ezam9rE6VPS8PPj4ezam9LlOVPWgMPj4gsqk9UHOXPX4NOT44zam90neXPbcKOT4Gsqk91ewwPQG/LD7lsak99y0nPdA/MT4gsqk9jC0wPJEUFT7Gsak9Cl3oOwmRGD4gsqk90OMwPcjBLD5Zzam98iQnPZdCMT4ezam9eAkwPFgXFT54zam94hToO9CTGD4ezam98iQnPZdCMT4ezam99y0nPdA/MT4gsqk94hToO9CTGD4ezam9Cl3oOwmRGD4gsqk91ewwPQG/LD7lsak90OMwPcjBLD5Zzam90neXPbcKOT4Gsqk9jC0wPJEUFT7Gsak9eAkwPFgXFT54zam9/3//f6p4qgMCgPx/SjFcJwKA/H+AMMEn/3//f9p5EgP/////qniqAwMA+/+AMMEn/////9p5EgMDAPv/SjFcJ9j5JYbZeRMD2Pklhtl5EwPY+SWG2XkTA9j5JYbZeRMD2XnV+bV/A0B/MHywH4DoP9l51fmUfwRAfzB8sDKA2D+BT34wgDDBJ4FPfjCAMMEngU9+MIAwwSeBT34wgDDBJ6LPoE8oAPF//oX8Bfj/IQCiz6BPRwDnf/6F/AX2/zAA/3//fx9o8Av/////3GkRC/////8faPALbmlr6a5/CkBvaWvp1H8GQIuWiRbz/xMA/3//f9xpEQv/f/x/51MNFv9//H8iUu8WAoD8f2E+0CACgPx/PD1jIfv////nUw0W+////yJS7xYDAPv/YT7QIAMA+/88PWMhD1MM095/CkAPUwzTCYD+P6s9qb0OgPo/qz2pvS2A6T/qrOgs6v8PAOqs6CwBAPp/i5aJFuv/JABXwlVCCQD4f1fCVUIoAOp/")
+}]
+blend_shape_mode = 0
+metadata/extras = {
+"targetNames": ["Shrink"]
+}
+
+[sub_resource type="Resource" id="Resource_4fful"]
+script = ExtResource("5_e5eik")
+closed_pose = ExtResource("4_una1l")
+metadata/_custom_type_script = "uid://dvobm6vcfnqe8"
+
+[sub_resource type="Resource" id="Resource_tyixo"]
+script = ExtResource("5_e5eik")
+closed_pose = ExtResource("7_w24ht")
+metadata/_custom_type_script = "uid://dvobm6vcfnqe8"
+
+[node name="Receipt Paper" unique_id=1973289027 instance=ExtResource("1_xcccg")]
+freeze = true
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015380859, 0.05486182, -0.0037231445)
+shape = SubResource("BoxShape3D_48hb2")
+
+[node name="Reciept Paper" type="MeshInstance3D" parent="." index="1" unique_id=763277950]
+transform = Transform3D(0.76834506, 0.64003575, -5.518664e-07, -0.6400357, 0.7683451, -2.5225454e-08, 4.078786e-07, 3.7259605e-07, 1, -0.12068356, -0.043316107, -8.1760334e-08)
+mesh = SubResource("ArrayMesh_70cac")
+blend_shapes/Shrink = 0.0
+surface_material_override/0 = ExtResource("2_30h3f")
+
+[node name="GrabPointHandLeft" parent="." index="2" unique_id=1669137848 instance=ExtResource("3_1f8ve")]
+transform = Transform3D(0.04403785, 2.9737095e-08, 0.9990297, 0.053799987, 0.99854875, -0.0023715505, -0.99758005, 0.05385226, 0.043973945, -0.047947142, 0.086303145, 0.05623392)
+hand_pose = SubResource("Resource_4fful")
+
+[node name="GrabPointHandRight" parent="." index="3" unique_id=1847356282 instance=ExtResource("6_hkpg5")]
+transform = Transform3D(0.016771754, 4.8311826e-08, 0.99985933, -0.12474424, 0.9921867, 0.0020924942, -0.9920471, -0.12476173, 0.016640736, -0.04688916, 0.0952369, -0.064897865)
+hand_pose = SubResource("Resource_tyixo")
+
+[node name="XRToolsGrabPointSnap" type="Marker3D" parent="." index="4" unique_id=1868335905 groups=["Glass"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.052866638, 0)
+script = ExtResource("8_uu8bo")
+metadata/_custom_type_script = "uid://dn7grmvmgjiqv"
