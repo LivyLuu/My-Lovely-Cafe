@@ -101,6 +101,10 @@ folder_colors={
 
 import/blender/enabled=false
 
+[global_group]
+
+breakable=""
+
 [input]
 
 dialogic_default_action={

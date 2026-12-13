@@ -82,7 +82,7 @@ shader_parameter/_AngleX = 0.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_kljfu"]
 
-[node name="GlassCup" unique_id=1911124857 groups=["Glass"] instance=ExtResource("1_7tymd")]
+[node name="GlassCup" unique_id=1911124857 groups=["Glass", "breakable"] instance=ExtResource("1_7tymd")]
 picked_up_layer = 4
 
 [node name="CollisionShape3D" parent="." index="0"]

@@ -4,6 +4,7 @@ extends StaticBody3D
 @export var outline_cash_droor: MeshInstance3D
 @export var cash_droor_button: XRToolsInteractableAreaButton
 @export var register_rigid: RigidBody3D
+var register_open: bool = false
 
 signal pointer_event(event)
 const POINTABLE_LAYER := 1 << 20  # layer 21, "Pointable Objects"
@@ -19,7 +20,7 @@ func _ready() -> void:
 	SignalBus.coffee_ready_to_sell.connect(_ready_to_sell)
 	object_to_outline.get_surface_override_material(0).next_pass.set_shader_parameter("outline_color", Color("#2b1418"))
 	cash_droor.get_surface_override_material(0).next_pass.set_shader_parameter("outline_color",  Color("#2b1418"))
-	
+	register_open = false
 	cash_button.set_deferred("monitoring", false)
 	print("button is inactive")
 
