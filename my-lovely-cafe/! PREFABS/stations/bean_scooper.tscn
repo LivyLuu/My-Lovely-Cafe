@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ludg8o18xxow"]
+
+[ext_resource type="PackedScene" uid="uid://ggf47shdsuo7" path="res://ASSETS/3D/Props/Bean Scooper.fbx" id="1_ujs8o"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ujs8o"]
+height = 0.013046265
+radius = 0.075683594
+
+[node name="Bean Scooper" unique_id=1677022536 instance=ExtResource("1_ujs8o")]
+
+[node name="Scoop Zone" type="Area3D" parent="." index="1" unique_id=1578255062]
+collision_layer = 0
+collision_mask = 131072
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scoop Zone" index="0" unique_id=686856678]
+transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, 0.0034302487, 0.04790532, 0.0008544922)
+shape = SubResource("CylinderShape3D_ujs8o")

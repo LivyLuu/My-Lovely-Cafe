@@ -37,8 +37,11 @@ func _on_pointer_event(event: XRToolsPointerEvent) -> void:
 		SignalBus.sell_items_checkout.emit()
 		# button made active VV
 		cash_button.set_deferred("monitoring", true)
-		register.global_position.x -= 0.2
-		register_open = true
+		if not register_open:
+			print("Register is opened")
+			register.global_position.x -= 0.2
+		else:
+			register_open = true
 
 
 func _on_button_button_pressed(button: Variant) -> void:
