@@ -38,10 +38,12 @@ func _on_pointer_event(event: XRToolsPointerEvent) -> void:
 		# button made active VV
 		cash_button.set_deferred("monitoring", true)
 		register.global_position.x -= 0.2
+		register_open = true
 
 
 func _on_button_button_pressed(button: Variant) -> void:
 	print("cash button pressed !")
+	register_open = false
 	register.global_position.x -= -0.2
 	cash_droor.get_surface_override_material(0).next_pass.set_shader_parameter("outline_color",  Color("#2b1418"))
 	cash_button.set_deferred("monitoring", false)

@@ -1,11 +1,11 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://de1v0uf27cv0e"]
 
-[ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://SCRIPTS/Shaders/new_outline.gdshader" id="1_0yspp"]
-[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="2_4gwu0"]
+[ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://SCRIPTS/Shaders/new_outline.gdshader" id="1_ji7lg"]
+[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="2_r26cs"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iqjvd"]
 render_priority = 0
-shader = ExtResource("1_0yspp")
+shader = ExtResource("1_ji7lg")
 shader_parameter/outline_color = Color(0.24357852, 0.1267066, 0.14526567, 1)
 shader_parameter/outline_width = 2.981
 shader_parameter/outline_enabled = true
@@ -13,7 +13,7 @@ shader_parameter/outline_enabled = true
 [resource]
 render_priority = 0
 next_pass = SubResource("ShaderMaterial_iqjvd")
-shader = ExtResource("2_4gwu0")
+shader = ExtResource("2_r26cs")
 shader_parameter/base_color = Color(0.9454661, 0.85868144, 0.81078744, 1)
 shader_parameter/shade_color = Color(0.5762343, 0.3651351, 0.82597625, 1)
 shader_parameter/shade_threshold = 0.3670000649325
