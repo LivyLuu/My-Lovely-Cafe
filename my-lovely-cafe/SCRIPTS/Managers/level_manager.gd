@@ -111,6 +111,7 @@ func _on_customer_order_result(correct: bool, payment: int) -> void:
 func _end_day() -> void:
 	day_active = false
 	end_level()
+	
 func register_order_result(correct: bool, payment: int) -> void:
 	customers_served += 1
 	if correct:

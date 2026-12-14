@@ -39,7 +39,9 @@
 [ext_resource type="PackedScene" uid="uid://c6w2gprg28abo" path="res://! SCENES/Stations/radio.tscn" id="29_0p3n4"]
 [ext_resource type="PackedScene" uid="uid://cuxgpxjcippuj" path="res://! PREFABS/Cats/grandpa[CAT].tscn" id="30_e35sm"]
 [ext_resource type="PackedScene" uid="uid://bvipfwgqmmc47" path="res://ASSETS/3D/Props/recipt_printer.tscn" id="32_ch8y4"]
+[ext_resource type="Script" uid="uid://g0csxix1r3gj" path="res://SCRIPTS/Dialogue/dialogue_option.gd" id="37_bjn3d"]
 [ext_resource type="PackedScene" uid="uid://butuv7qsjfqys" path="res://! PREFABS/Environment/open_sign.tscn" id="38_iuylv"]
+[ext_resource type="Script" uid="uid://b6ioey1ftm82u" path="res://SCRIPTS/Dialogue/dialogue_options.gd" id="38_n6j2y"]
 [ext_resource type="PackedScene" uid="uid://dymxj6268wc0q" path="res://! PREFABS/Environment/chair.tscn" id="39_y2q7l"]
 [ext_resource type="PackedScene" uid="uid://dmmq2dlb365xk" path="res://! SCENES/Props/temp_water_cup.tscn" id="41_xxbfb"]
 [ext_resource type="Script" uid="uid://sk4w2ucitp8b" path="res://SCRIPTS/helpers/tutorial.gd" id="45_bjn3d"]
@@ -266,7 +268,37 @@ metadata/_custom_type_script = "uid://bn602egthuyr5"
 [sub_resource type="Resource" id="Resource_w2klj"]
 script = ExtResource("6_o2bab")
 triggered_event_type = 5
+animation_tree = NodePath("..")
+animation_to_play = "Sit"
+loop_animation = true
 metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
+
+[sub_resource type="Resource" id="Resource_e802r"]
+script = ExtResource("20_d16h2")
+character_id = &"Grandfather Cat"
+events = Array[String](["actually just kidding", "Livy has only made so many items to sell and im assuming pouring water isn't that entertaining"])
+metadata/_custom_type_script = "uid://ceuedwpotbi47"
+
+[sub_resource type="Resource" id="Resource_qp6d1"]
+script = ExtResource("37_bjn3d")
+option_text = "Yes! I love pouring water!"
+metadata/_custom_type_script = "uid://g0csxix1r3gj"
+
+[sub_resource type="Resource" id="Resource_efhme"]
+script = ExtResource("37_bjn3d")
+option_text = "Let's close up."
+metadata/_custom_type_script = "uid://g0csxix1r3gj"
+
+[sub_resource type="Resource" id="Resource_0p3n4"]
+script = ExtResource("38_n6j2y")
+options = Array[ExtResource("37_bjn3d")]([SubResource("Resource_qp6d1"), SubResource("Resource_efhme")])
+metadata/_custom_type_script = "uid://b6ioey1ftm82u"
+
+[sub_resource type="Resource" id="Resource_e35sm"]
+script = ExtResource("20_d16h2")
+character_id = &"Grandfather Cat"
+events = Array[String](["let's close up shop and hire some employees !", "click on that door "])
+metadata/_custom_type_script = "uid://ceuedwpotbi47"
 
 [node name="!Start" type="Node3D" unique_id=1824626723]
 script = ExtResource("1_8shl1")
@@ -436,7 +468,7 @@ transform = Transform3D(0.33262214, 0, -0.94306016, 0, 1, 0, 0.94306016, 0, 0.33
 [node name="DIALOGUE" parent="CATS/Grandpa [CAT]" unique_id=357526010 node_paths=PackedStringArray("left_controller", "right_controller") instance=ExtResource("3_046o8")]
 transform = Transform3D(0.5045316, 0, -0.021745995, 0, 0.505, 0, 0.021745995, 0, 0.5045316, 0.022294998, 0.73116183, -0.06626129)
 dialogue_entrance = &"fade_in_bottom"
-events = Array[ExtResource("19_i0oun")]([SubResource("Resource_wjwnr"), SubResource("Resource_8xhed"), SubResource("Resource_yq4uu"), SubResource("Resource_o2bab"), SubResource("Resource_y2q7l"), SubResource("Resource_h1ucd"), SubResource("Resource_ajckq"), SubResource("Resource_iuylv"), SubResource("Resource_2yvj0"), SubResource("Resource_xxbfb"), SubResource("Resource_7t36e"), SubResource("Resource_1rbtn"), SubResource("Resource_4oqna"), SubResource("Resource_d16h2"), SubResource("Resource_n6j2y"), SubResource("Resource_bjn3d"), SubResource("Resource_kt41t"), SubResource("Resource_0jlf8"), SubResource("Resource_fad2j"), SubResource("Resource_i0oun"), SubResource("Resource_8o4tc"), SubResource("Resource_e7q08"), SubResource("Resource_2u1hu"), SubResource("Resource_ucpmq"), SubResource("Resource_w2klj")])
+events = Array[ExtResource("19_i0oun")]([SubResource("Resource_wjwnr"), SubResource("Resource_8xhed"), SubResource("Resource_yq4uu"), SubResource("Resource_o2bab"), SubResource("Resource_y2q7l"), SubResource("Resource_h1ucd"), SubResource("Resource_ajckq"), SubResource("Resource_iuylv"), SubResource("Resource_2yvj0"), SubResource("Resource_xxbfb"), SubResource("Resource_7t36e"), SubResource("Resource_1rbtn"), SubResource("Resource_4oqna"), SubResource("Resource_d16h2"), SubResource("Resource_n6j2y"), SubResource("Resource_bjn3d"), SubResource("Resource_kt41t"), SubResource("Resource_0jlf8"), SubResource("Resource_fad2j"), SubResource("Resource_i0oun"), SubResource("Resource_8o4tc"), SubResource("Resource_e7q08"), SubResource("Resource_2u1hu"), SubResource("Resource_ucpmq"), SubResource("Resource_w2klj"), SubResource("Resource_e802r"), SubResource("Resource_0p3n4"), SubResource("Resource_e35sm")])
 replay_entrance_after_beat = true
 next_scene = ExtResource("1_j8ey5")
 left_controller = NodePath("../../../XROrigin3D/LeftHand")
