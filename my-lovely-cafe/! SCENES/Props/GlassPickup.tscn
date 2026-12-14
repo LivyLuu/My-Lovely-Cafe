@@ -12,6 +12,8 @@
 [ext_resource type="Script" uid="uid://cwd4llmd5yb4q" path="res://SCRIPTS/coffee_filled.gd" id="10_m3gr8"]
 [ext_resource type="Script" uid="uid://dn7grmvmgjiqv" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_snap.gd" id="11_gywty"]
 [ext_resource type="Script" uid="uid://lb3cdvlvg2tg" path="res://SCRIPTS/Stations/item_container.gd" id="12_onmrm"]
+[ext_resource type="Script" uid="uid://cmxfvi84u2jci" path="res://SCRIPTS/helpers/spill_timer.gd" id="13_xqqwx"]
+[ext_resource type="Shader" uid="uid://c7tj7pybqon4n" path="res://SCRIPTS/Shaders/pour_effect.gdshader" id="14_m3gr8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fgtcp"]
 size = Vector3(0.1, 0.13590088, 0.1)
@@ -82,6 +84,20 @@ shader_parameter/_AngleX = 0.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_kljfu"]
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_4xv7v"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rmnyx"]
+render_priority = 0
+shader = ExtResource("14_m3gr8")
+shader_parameter/liquid_color = Color(0.32, 0.18, 0.08, 0.85)
+shader_parameter/flow_speed = 3.0
+shader_parameter/wobble_amount = 0.004
+shader_parameter/wobble_freq = 6.0
+shader_parameter/is_splash = false
+shader_parameter/ring_frequency = 14.0
+shader_parameter/ring_speed = 8.0
+shader_parameter/splash_fade_radius = 0.5
+
 [node name="GlassCup" unique_id=1911124857 groups=["Glass", "breakable"] instance=ExtResource("1_7tymd")]
 picked_up_layer = 4
 
@@ -126,3 +142,11 @@ metadata/_custom_type_script = "uid://dn7grmvmgjiqv"
 
 [node name="Contents" type="Node" parent="." index="8" unique_id=262647925]
 script = ExtResource("12_onmrm")
+
+[node name="Spill_Timer" type="Timer" parent="." index="9" unique_id=1418078825]
+script = ExtResource("13_xqqwx")
+
+[node name="Spill" type="MeshInstance3D" parent="." index="10" unique_id=700962040]
+transform = Transform3D(0.02167148, 0, 0, 0, 0.15008251, 0, 0, 0, 0.024783084, 0.07976712, -0.13223386, -0.0010694563)
+mesh = SubResource("CylinderMesh_4xv7v")
+surface_material_override/0 = SubResource("ShaderMaterial_rmnyx")
