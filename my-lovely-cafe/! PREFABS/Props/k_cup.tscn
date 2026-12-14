@@ -8,3 +8,4 @@
 [node name="SnapZone" parent="." index="1" unique_id=608416362 instance=ExtResource("2_0txhv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00316599, 0.09572746, 0.0012791529)
 snap_require = "k_cup_lid"
+ui_on = false
