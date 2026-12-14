@@ -52,7 +52,7 @@ enum SnapMode {
 
 ## toggle ui
 @export var ui_on: bool = true
-var ui_highlight_ring: MeshInstance3D = $HighlightRing
+#var ui_highlight_ring: MeshInstance3D = $HighlightRing
 
 # Public fields
 var closest_object : Node3D = null
@@ -87,8 +87,8 @@ func _ready():
 	if not Engine.is_editor_hint():
 		_initial_object_check.call_deferred()
 	
-	if not ui_on:
-		ui_highlight_ring.hide()
+	#if not ui_on:
+		#ui_highlight_ring.hide()
 
 # Called on each frame to update the pickup
 func _process(_delta):

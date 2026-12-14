@@ -62,8 +62,9 @@ radius = 0.075683594
 
 [node name="Receipt Paper" unique_id=1973289027 groups=["coffee_scoop"] instance=ExtResource("1_2shpp")]
 freeze = true
+picked_up_layer = 65537
 
-[node name="CollisionShape3D" parent="." index="0"]
+[node name="CollisionShape3D" parent="." index="0" unique_id=2035620016]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19396392, 0.051031135, -0.003829956)
 shape = SubResource("BoxShape3D_48hb2")
 
