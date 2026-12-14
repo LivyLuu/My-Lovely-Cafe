@@ -34,23 +34,21 @@ func _on_leye_collide_body_entered(body: Node3D) -> void:
 	cat.set("blend_shapes/Leye.closed/override_animation", true)  # animation can't touch it now
 	cat.set("blend_shapes/Leye.closed/value", 1.0)   
 
+func _on_head_collide_body_exited(body: Node3D) -> void:
+	print("no longer petting head")
+	$"../HeadPatLookWiggle".active = false
+	$"../LookAtModifier3D".active = true
+	$"../LookAtModifier3D2".active = true
 
-func _on_r_eye_collide_area_shape_exited(area_rid: RID, area: Area3D, area_shape_index: int, local_shape_index: int) -> void:
+func _on_r_eye_collide_body_exited(body: Node3D) -> void:
 	print("no longer poking R eye")
 	cat.set("blend_shapes/Reye.closed/value", 0.0)
 	cat.set("blend_shapes/Reye.closed/override_animation", false) # blinking takes over again
 	
 
 
-func _on_leye_collide_area_shape_exited(area_rid: RID, area: Area3D, area_shape_index: int, local_shape_index: int) -> void:
+func _on_leye_collide_body_exited(body: Node3D) -> void:
 	print("no longer poking L eye")
 	cat.set("blend_shapes/Leye.closed/value", 0.0)
 	cat.set("blend_shapes/Leye.closed/override_animation", false) # blinking takes over again
 	
-
-
-func _on_head_collide_area_shape_exited(area_rid: RID, area: Area3D, area_shape_index: int, local_shape_index: int) -> void:
-	print("no longer petting head")
-	$"../HeadPatLookWiggle".active = false
-	$"../LookAtModifier3D".active = true
-	$"../LookAtModifier3D2".active = true
