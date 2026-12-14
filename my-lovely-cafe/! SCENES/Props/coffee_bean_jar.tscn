@@ -15,7 +15,7 @@ data = PackedVector3Array(0.0423, -0.0033999998, -0.1232, 0.044499997, 0.0072999
 height = 0.30665588
 radius = 0.125
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_icfet"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_cua01"]
 resource_local_to_scene = true
 radius = 0.15
 
@@ -57,10 +57,11 @@ shape = SubResource("CylinderShape3D_uqc3p")
 transform = Transform3D(4.371139e-08, 1, 8.742278e-08, 1, -4.371139e-08, 0, 3.821371e-15, 8.742278e-08, -1, -0.13339108, 0.31634164, 0)
 grab_distance = 0.15
 snap_require = "coffee_scoop"
+initial_object = NodePath("../Bean Scooper")
 ui_on = false
 
 [node name="CollisionShape3D" parent="SnapZone" index="0"]
-shape = SubResource("SphereShape3D_icfet")
+shape = SubResource("SphereShape3D_cua01")
 
 [node name="HighlightRing" parent="SnapZone" index="2" unique_id=75305483]
 visible = false

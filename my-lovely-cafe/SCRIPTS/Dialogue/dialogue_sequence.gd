@@ -19,6 +19,11 @@ class_name DialogueSequence
 ## Pressing next while a line is still typing makes it type this many times faster.
 ## The line always finishes typing before a press can move on to the next one.
 @export var speed_up_multiplier: float = 5.0
+## On: the player has to POINT at the dialogue box and pull the trigger to go to the next line,
+## so a stray trigger press (like grabbing a cup) can't skip anything. The click lands on the
+## box's PointTarget (a StaticBody3D on layer 21 "Pointable Objects", which XR Tools' pointer hits).
+## Off: a trigger press anywhere moves the dialogue on (the old way).
+@export var point_to_advance: bool = true
 ## After a BEAT, play the Dialogue Entrance animation again as the box comes back.
 @export var scene_change_after_dialogue: bool = false:
 	set(value):
@@ -61,10 +66,7 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return # editor: nothing to play or wire up
 	_play_entrance()
-	if left_controller:
-		left_controller.button_pressed.connect(_on_button_pressed)
-	if right_controller:
-		right_controller.button_pressed.connect(_on_button_pressed)
+	_hook_up_next_input()
 	if voice_player == null: # a dialogue box with no Voice node (like the old box): make one
 		voice_player = AudioStreamPlayer3D.new()
 		voice_player.name = "Voice"
@@ -93,6 +95,26 @@ var _typing: Tween # the tween typing out the current line
 var _line_typed := false # true once the current line has finished typing
 var _line_number := 0 # goes up every time a line starts, so an old disappear timer can tell it's out of date
 var _hidden_by_disappear := false # true while a Text event's "disappear at text end" has the box hidden
+
+# Decides what moves the dialogue on: pointing at the box and clicking, or the trigger anywhere.
+func _hook_up_next_input() -> void:
+	var point_target := find_child("PointTarget", true, false)
+	if point_to_advance and point_target and point_target.has_signal("pointer_event"):
+		point_target.pointer_event.connect(_on_pointer_event)
+		return
+	if point_to_advance:
+		# no PointTarget in this box: fall back to the trigger anywhere so the dialogue can't get stuck
+		push_warning("%s: Point To Advance is on, but this box has no PointTarget. Using the trigger anywhere." % name)
+	if left_controller:
+		left_controller.button_pressed.connect(_on_button_pressed)
+	if right_controller:
+		right_controller.button_pressed.connect(_on_button_pressed)
+
+# XR Tools' pointer reports everything it does to the thing it's pointing at: entered, moved,
+# pressed, released, exited. Only "pressed" (trigger pulled while pointing at the box) means next.
+func _on_pointer_event(event: XRToolsPointerEvent) -> void:
+	if event.event_type == XRToolsPointerEvent.Type.PRESSED:
+		advance()
 
 func _on_button_pressed(action_name: String) -> void:
 	if action_name == "trigger_click":

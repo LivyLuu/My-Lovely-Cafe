@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://d2cup2qk8ypkn" path="res://SCRIPTS/Dialogue/dialogue_sequence.gd" id="1_84erl"]
 [ext_resource type="Shader" uid="uid://c6qf1sx7lcexs" path="res://SCRIPTS/Shaders/anime_atmospheric_transparent.gdshader" id="2_2u252"]
 [ext_resource type="Script" uid="uid://bwey0ka46540t" path="res://SCRIPTS/look_at_player.gd" id="2_n14y6"]
+[ext_resource type="Script" uid="uid://bcxvnq76xbncx" path="res://addons/godot-xr-tools/objects/interactable_body.gd" id="9_ptgt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ptgt"]
+size = Vector3(2.75, 0.73, 0.15)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_84erl"]
 size = Vector2(2.75, 0.73)
@@ -58,6 +62,15 @@ width = 600.0
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 mesh = SubResource("PlaneMesh_84erl")
 surface_material_override/0 = SubResource("ShaderMaterial_n14y6")
+
+[node name="PointTarget" type="StaticBody3D" parent="DialogueDisplay" unique_id=1846203319]
+collision_layer = 1048576
+collision_mask = 0
+script = ExtResource("9_ptgt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DialogueDisplay/PointTarget" unique_id=1846203320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+shape = SubResource("BoxShape3D_ptgt")
 
 [node name="VisionArea" type="Area3D" parent="DialogueDisplay" unique_id=272826668]
 collision_layer = 0

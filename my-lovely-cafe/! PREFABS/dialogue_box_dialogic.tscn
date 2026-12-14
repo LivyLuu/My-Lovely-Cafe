@@ -3,6 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://bmksgvortlovm" path="res://ASSETS/3D/UI/dialogue_box.glb" id="1_qxs77"]
 [ext_resource type="Script" uid="uid://d2cup2qk8ypkn" path="res://SCRIPTS/Dialogue/dialogue_sequence.gd" id="2_uphdq"]
 [ext_resource type="Script" uid="uid://bwey0ka46540t" path="res://SCRIPTS/look_at_player.gd" id="3_uphdq"]
+[ext_resource type="Script" uid="uid://bcxvnq76xbncx" path="res://addons/godot-xr-tools/objects/interactable_body.gd" id="9_ptgt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ptgt"]
+size = Vector3(2.75, 0.73, 0.15)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_a1k42"]
 size = Vector3(20.454552, 11.914154, 10.433705)
@@ -73,6 +77,15 @@ YadaYadaYada"
 font_size = 27
 autowrap_mode = 3
 width = 600.0
+
+[node name="PointTarget" type="StaticBody3D" parent="Root/Skeleton3D/Bone/DialogueDisplay" index="2" unique_id=1846203317]
+collision_layer = 1048576
+collision_mask = 0
+script = ExtResource("9_ptgt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Root/Skeleton3D/Bone/DialogueDisplay/PointTarget" index="0" unique_id=1846203318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002182, 0.03)
+shape = SubResource("BoxShape3D_ptgt")
 
 [node name="VisionArea" type="Area3D" parent="Root/Skeleton3D/Bone" parent_id_path=PackedInt32Array(1692007222) index="2" unique_id=1023441010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5166253, 0)

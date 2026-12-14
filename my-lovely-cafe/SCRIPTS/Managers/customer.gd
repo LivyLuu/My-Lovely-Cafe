@@ -22,6 +22,8 @@ var current_tile
 var waiting_for_sale: bool = false
 var item_profit: int = 0
 
+@export var sink_depth: float = 2.5   # meters to drop below the floor
+@export var sink_time: float = 1.5    # seconds it takes
 @export var face_marker: Node3D
 @export var move_speed: float = 2.0  # meters per second
 
@@ -141,6 +143,10 @@ func _leave_happy():
 	#update GameManager total_money to desired_item.
 	#add points + 1 to customers served
 	SignalBus.item_profit_being_totalled.emit(desired_item.price)
-	queue_free()
+	$Customer/Skeleton3D/Collider.collision_layer = 0   # don't bump cups or the player on the way down
+	var tween := create_tween()
+	tween.tween_property(self, "global_position:y", global_position.y - sink_depth, sink_time) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)   # tiny hop up, then down
+	tween.tween_callback(queue_free)   # runs only after the slide is done
 	pass
 #endregion --------------------------------------
