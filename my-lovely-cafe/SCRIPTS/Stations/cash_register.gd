@@ -43,12 +43,12 @@ func _on_pointer_event(event: XRToolsPointerEvent) -> void:
 		else:
 			register_open = true
 
-
 func _on_button_button_pressed(button: Variant) -> void:
 	print("cash button pressed !")
-	register_open = false
-	register.global_position.x -= -0.2
+	if not register_open:
+		register.global_position.x -= -0.2
 	cash_droor.get_surface_override_material(0).next_pass.set_shader_parameter("outline_color",  Color("#2b1418"))
 	cash_button.set_deferred("monitoring", false)
 	SignalBus.cash_collected.emit()
+	register_open = true
 	

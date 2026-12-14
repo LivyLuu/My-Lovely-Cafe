@@ -58,7 +58,7 @@ radius = 0.125
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_cua01"]
 resource_local_to_scene = true
-radius = 0.1
+radius = 0.15
 
 [node name="Coffee Bean JAR" unique_id=1193514878 instance=ExtResource("1_gybhn")]
 
@@ -99,7 +99,7 @@ shape = SubResource("CylinderShape3D_uqc3p")
 
 [node name="SnapZone" parent="." index="6" unique_id=608416362 instance=ExtResource("6_k475i")]
 transform = Transform3D(4.371139e-08, 1, 8.742278e-08, 1, -4.371139e-08, 0, 3.821371e-15, 8.742278e-08, -1, -0.13140683, 0.31634164, 0)
-grab_distance = 0.1
+grab_distance = 0.15
 snap_require = "coffee_scoop"
 ui_on = false
 

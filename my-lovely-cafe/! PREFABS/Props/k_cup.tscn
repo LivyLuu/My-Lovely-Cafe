@@ -64,9 +64,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_5g3ur")
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_uqgbu"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_u70e8"]
 resource_local_to_scene = true
-radius = 0.3
+radius = 0.05
 
 [node name="Lid" unique_id=1973289027 instance=ExtResource("1_u70e8")]
 
@@ -92,11 +92,12 @@ mesh = SubResource("ArrayMesh_jj1x5")
 
 [node name="SnapZone" parent="." index="5" unique_id=608416362 instance=ExtResource("2_0txhv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00316599, 0.09572746, 0.0012791529)
+grab_distance = 0.05
 snap_require = "k_cup_lid"
 ui_on = false
 
 [node name="CollisionShape3D" parent="SnapZone" index="0"]
-shape = SubResource("SphereShape3D_uqgbu")
+shape = SubResource("SphereShape3D_u70e8")
 
 [node name="HighlightRing" parent="SnapZone" index="2" unique_id=75305483]
 visible = false

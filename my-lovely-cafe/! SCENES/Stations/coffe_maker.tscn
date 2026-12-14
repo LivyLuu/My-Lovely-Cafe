@@ -57,6 +57,7 @@ surface_material_override/1 = ExtResource("6_eicmo")
 
 [node name="SnapZone" parent="." index="1" unique_id=608416362 instance=ExtResource("2_00h6v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13206814, 0.05415632, 0)
+grab_distance = 0.1
 
 [node name="CollidersBody" type="RigidBody3D" parent="." index="2" unique_id=781378392]
 freeze = true
