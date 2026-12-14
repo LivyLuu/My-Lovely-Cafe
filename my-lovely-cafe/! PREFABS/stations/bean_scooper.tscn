@@ -71,6 +71,9 @@ shape = SubResource("BoxShape3D_0t2m6")
 [node name="Spoon" parent="Scoop/Bean Scooper" index="0" unique_id=1917560597]
 script = ExtResource("10_o8fj5")
 
+[node name="spoon_full" parent="Scoop/Bean Scooper" index="1" unique_id=2109505823]
+visible = false
+
 [node name="Scoop Zone" type="Area3D" parent="Scoop" index="2" unique_id=1173289557]
 collision_mask = 131072
 

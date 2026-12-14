@@ -11,9 +11,14 @@ func _ready() -> void:
 
 func _on_snap_zone_has_picked_up(what: Variant) -> void:
 	root_node.add_to_group("k_cup_combined")
+	what.set_collision_layer_value(17, false)
 	print("is a full k cup!")
 	
 
 func _on_snap_zone_has_dropped() -> void:
 	root_node.remove_from_group("k_cup_combined")
 	print("is partial k cup")
+
+
+func _on_k_cup_grabbed(pickable: Variant, by: Variant) -> void:
+	what.set_collision_layer_value(17, true)

@@ -5,4 +5,4 @@ func _ready() -> void:
 	pass
 
 func _on_trash_collider_body_entered(body: Node3D) -> void:
-	pass # Replace with function body.
+	body.queue_free()
