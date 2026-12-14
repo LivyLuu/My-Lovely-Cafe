@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://dblrvafjtw1lh"]
 
-[ext_resource type="PackedScene" uid="uid://cmkdyxyhncbvs" path="res://ASSETS/3D/Props/Coffe Maker.fbx" id="1_6mm8v"]
+[ext_resource type="PackedScene" uid="uid://cmkdyxyhncbvs" path="res://ASSETS/3D/Props/Coffee Maker.fbx" id="1_6mm8v"]
 [ext_resource type="PackedScene" uid="uid://d207nuttbqtyt" path="res://! SCENES/Stations/coffe_maker_snap_zone.tscn" id="2_00h6v"]
 [ext_resource type="Script" uid="uid://b3qqk1u54k5mh" path="res://SCRIPTS/Stations/coffe_maker.gd" id="2_ftowe"]
 [ext_resource type="Resource" uid="uid://bsutt8u2sh6xq" path="res://RESOURCES/coffee.tres" id="3_2hks4"]
 [ext_resource type="PackedScene" uid="uid://cme66uldrjl2i" path="res://addons/godot-xr-tools/interactables/interactable_area_button.tscn" id="4_2hks4"]
 [ext_resource type="Material" uid="uid://cqqp070785b4w" path="res://ASSETS/M/M_red.tres" id="4_b78k6"]
-[ext_resource type="Material" uid="uid://daxst8uvgm34s" path="res://ASSETS/M/M_black.tres" id="5_l0rxo"]
 [ext_resource type="Material" uid="uid://t3s8w6emrc25" path="res://ASSETS/M/M_silver.tres" id="6_eicmo"]
 [ext_resource type="Shader" uid="uid://c7tj7pybqon4n" path="res://SCRIPTS/Shaders/pour_effect.gdshader" id="6_uv1eb"]
+[ext_resource type="PackedScene" uid="uid://b3ab4bwu3aurx" path="res://ASSETS/3D/Props/Coffee Maker_top.fbx" id="9_l0rxo"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_00h6v"]
 size = Vector3(0.42114258, 0.049865723, 0.28690338)
@@ -39,14 +39,18 @@ shader_parameter/ring_frequency = 14.0
 shader_parameter/ring_speed = 8.0
 shader_parameter/splash_fade_radius = 0.5
 
-[node name="Coffee Maker" unique_id=787263129 instance=ExtResource("1_6mm8v")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_bvaep"]
+size = Vector3(0.026953124, 0.2400879, 0.28659552)
+
+[node name="Coffee Maker" unique_id=652725003 node_paths=PackedStringArray("pop_up_lid", "lid_button") instance=ExtResource("1_6mm8v")]
 script = ExtResource("2_ftowe")
 coffee_item = ExtResource("3_2hks4")
+pop_up_lid = NodePath("RigidBody3D3/Coffee Maker_top/Body_001")
+lid_button = NodePath("RigidBody3D3/Button")
 
-[node name="Cube_005" parent="." index="0" unique_id=1853542773]
+[node name="Body" parent="." index="0" unique_id=1107859828]
 surface_material_override/0 = ExtResource("4_b78k6")
-surface_material_override/1 = ExtResource("5_l0rxo")
-surface_material_override/2 = ExtResource("6_eicmo")
+surface_material_override/1 = ExtResource("6_eicmo")
 
 [node name="SnapZone" parent="." index="1" unique_id=608416362 instance=ExtResource("2_00h6v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13206814, 0.09572746, 0)
@@ -99,6 +103,31 @@ surface_material_override/0 = SubResource("ShaderMaterial_2j42s")
 wait_time = 4.0
 one_shot = true
 
+[node name="RigidBody3D3" type="RigidBody3D" parent="." index="6" unique_id=763069858]
+collision_layer = 1048576
+freeze = true
+
+[node name="Button" parent="RigidBody3D3" index="0" unique_id=612446304 instance=ExtResource("4_2hks4")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -0.11701995, 0.6167718, 0)
+collision_layer = 1048576
+monitoring = false
+button = NodePath("CollisionShape3D")
+displacement = Vector3(0.2, 0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D3/Button" index="0" unique_id=552095919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.107604444, 0.014966883, -0.0009648651)
+shape = SubResource("BoxShape3D_bvaep")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D3" index="1" unique_id=83580086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56844044, 0.41973957, 0.00034831837)
+shape = SubResource("BoxShape3D_bvaep")
+disabled = true
+
+[node name="Coffee Maker_top" parent="RigidBody3D3" index="2" unique_id=712485436 instance=ExtResource("9_l0rxo")]
+
 [connection signal="has_picked_up" from="SnapZone" to="." method="_on_snap_zone_has_picked_up"]
 [connection signal="button_pressed" from="RigidBody3D2/Button" to="." method="_on_button_button_pressed"]
 [connection signal="timeout" from="BrewTime" to="." method="_on_brew_time_timeout"]
+[connection signal="button_released" from="RigidBody3D3/Button" to="." method="_on_button_button_released"]
+
+[editable path="RigidBody3D3/Coffee Maker_top"]

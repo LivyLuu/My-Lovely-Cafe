@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://cqarw1jc7ryx2"]
 
 [ext_resource type="PackedScene" uid="uid://bt3n0jdkv50wd" path="res://ASSETS/3D/Props/K Cup.fbx" id="1_0txhv"]
-[ext_resource type="PackedScene" uid="uid://5avenyfwtsum" path="res://! PREFABS/Props/Kcup[LID].tscn" id="2_8dtib"]
+[ext_resource type="PackedScene" uid="uid://d207nuttbqtyt" path="res://! SCENES/Stations/coffe_maker_snap_zone.tscn" id="2_0txhv"]
 
 [node name="K Cup" unique_id=734347230 instance=ExtResource("1_0txhv")]
 
-[node name="Lid" parent="." index="1" unique_id=1973289027 instance=ExtResource("2_8dtib")]
-transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -0.15414391, 0.11681935, 0)
+[node name="SnapZone" parent="." index="1" unique_id=608416362 instance=ExtResource("2_0txhv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00316599, 0.09572746, 0.0012791529)
+snap_require = "k_cup_lid"

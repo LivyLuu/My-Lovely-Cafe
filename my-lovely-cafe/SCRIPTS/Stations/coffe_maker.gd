@@ -4,6 +4,13 @@ class_name CoffeeMaker
 @onready var button: XRToolsInteractableAreaButton = $RigidBody3D2/Button
 @export var coffee_item: MenuItem
 var is_pouring = false
+var coffee_maker_open = false
+@export var pop_up_lid: MeshInstance3D
+@export var lid_button: XRToolsInteractableAreaButton
+
+func _on_ready() -> void:
+	coffee_maker_open = false
+	lid_button.show()
 
 func _on_button_button_pressed(_button: Variant) -> void:
 	if not snap_zone.has_snapped_object():
@@ -35,3 +42,18 @@ func _on_snap_zone_has_picked_up(what: Variant) -> void:
 	if is_pouring:
 		print("filling the cup!")
 		_fill_cup()   # the cup that just snapped in, not every cup
+
+
+func _on_button_button_released(button: Variant) -> void:
+	if not coffee_maker_open:
+		_open_coffee_maker()
+		
+func _open_coffee_maker() -> void:
+	#toggle on snap collision for the k cup
+	coffee_maker_open = true
+	lid_button.hide()
+	pop_up_lid.set_blend_shape_value(pop_up_lid.find_blend_shape_by_name("Pop Top"), 1.0)
+
+func _close_coffee_maker() -> void:
+	coffee_maker_open = false
+	lid_button.show()

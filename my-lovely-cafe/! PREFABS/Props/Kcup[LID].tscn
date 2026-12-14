@@ -25,7 +25,7 @@ metadata/_custom_type_script = "uid://dvobm6vcfnqe8"
 [node name="Lid" unique_id=1973289027 instance=ExtResource("1_hu4qv")]
 freeze = true
 
-[node name="CollisionShape3D" parent="." index="0"]
+[node name="CollisionShape3D" parent="." index="0" groups=["k_cup_lid"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0068893433, 0.10934513, -0.004535675)
 shape = SubResource("BoxShape3D_48hb2")
 
