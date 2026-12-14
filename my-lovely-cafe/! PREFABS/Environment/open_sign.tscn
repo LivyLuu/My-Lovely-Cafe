@@ -1,5 +1,46 @@
 [gd_scene format=3 uid="uid://butuv7qsjfqys"]
 
 [ext_resource type="PackedScene" uid="uid://bfd53gmdxbehl" path="res://ASSETS/3D/Props/open_sign.glb" id="1_dvqgi"]
+[ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://SCRIPTS/Shaders/new_outline.gdshader" id="2_3l7pw"]
+[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="3_kkjaf"]
+[ext_resource type="Texture2D" uid="uid://jr37rt385yy7" path="res://ASSETS/2D/T/environment/T_sign.png" id="4_2j4qb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_452x0"]
+render_priority = 0
+shader = ExtResource("2_3l7pw")
+shader_parameter/outline_color = Color(0.17, 0.079900004, 0.0949167, 1)
+shader_parameter/outline_width = 2.985
+shader_parameter/outline_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxwcs"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_452x0")
+shader = ExtResource("3_kkjaf")
+shader_parameter/base_color = Color(0.89, 0.75234663, 0.6319, 1)
+shader_parameter/albedo_texture = ExtResource("4_2j4qb")
+shader_parameter/shade_color = Color(0.5762343, 0.3651351, 0.82597625, 1)
+shader_parameter/shade_threshold = 0.3670000649325
+shader_parameter/shade_softness = 0.18000000785148
+shader_parameter/rim_color = Color(0.99514633, 0.5059096, 0.7019968, 1)
+shader_parameter/rim_power = 8.0
+shader_parameter/rim_strength = 0.578000027455
+shader_parameter/highlight_strength = 0.0
+shader_parameter/highlight_size = 1.0
+shader_parameter/receive_world_shadows = false
+shader_parameter/use_emission = false
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_intensity = 1.0
+shader_parameter/unaffected_by_bloom = false
+shader_parameter/bloom_threshold = 1.0
+shader_parameter/use_matcap = false
+shader_parameter/matcap_strength = 1.0
+shader_parameter/matcap_tint = Color(1, 1, 1, 1)
+shader_parameter/use_cubemap = false
+shader_parameter/cubemap_strength = 0.4
+shader_parameter/cubemap_blur = 0.0
+shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
 
 [node name="open_sign" unique_id=1656319326 instance=ExtResource("1_dvqgi")]
+
+[node name="Sign" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(391378572) index="1" unique_id=2144469615]
+surface_material_override/0 = SubResource("ShaderMaterial_qxwcs")
