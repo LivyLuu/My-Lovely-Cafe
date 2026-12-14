@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dblew7xpd4ebp"]
+
+[ext_resource type="PackedScene" uid="uid://da2qgxxwwitl6" path="res://addons/godot-xr-tools/objects/highlight/highlight_ring.tscn" id="1_thufi"]
+[ext_resource type="Texture2D" uid="uid://bciqvhjqjeenf" path="res://ASSETS/UI/ico/coin.png" id="2_n63e6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qc6qs"]
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_texture = ExtResource("2_n63e6")
+billboard_mode = 1
+
+[node name="Coin" type="Node3D" unique_id=1104507673]
+
+[node name="HighlightRing" parent="." unique_id=1012408631 instance=ExtResource("1_thufi")]
+surface_material_override/0 = SubResource("StandardMaterial3D_qc6qs")
