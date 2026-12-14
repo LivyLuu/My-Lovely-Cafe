@@ -43,7 +43,7 @@ func _fill_cup(glass: Node3D) -> void:
 		return # already has something in it: don't mix drinks
 	contents.current_item = fill_with_resource
 	print(glass.name, " filled with ", fill_with_resource.display_name)
-	SignalBus.cup_filled.emit() # still tells anything else (sounds, dialogue) "a cup got filled"
+	SignalBus.cup_filled.emit(fill_with_resource) # still tells anything else (sounds, dialogue) "a cup got filled"
 
 
 func _on_timer_timeout() -> void:

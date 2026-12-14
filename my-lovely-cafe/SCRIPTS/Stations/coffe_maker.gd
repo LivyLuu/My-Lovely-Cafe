@@ -36,7 +36,7 @@ func _fill_cup() -> void:
 	var glass := snap_zone.picked_up_object
 	var contents := glass.get_node("Contents") as ItemContainer
 	contents.current_item = coffee_item   # Contents also turns the glass's liquid coffee-colored
-	SignalBus.cup_filled.emit()   # still tells anything else (sounds, dialogue) "a cup got filled"
+	SignalBus.cup_filled.emit(coffee_item)   # still tells anything else (sounds, dialogue) "a cup got filled"
 
 
 func _on_snap_zone_has_picked_up(what: Variant) -> void:

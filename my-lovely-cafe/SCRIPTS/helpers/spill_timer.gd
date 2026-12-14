@@ -1,4 +1,3 @@
-@tool
 class_name Spill
 extends Timer
 
@@ -16,7 +15,7 @@ var spillable: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$"../Spill".hide()
+	spill.hide()
 	spill_mat = spill.get_surface_override_material(0).duplicate()   # own copy for THIS glass
 	spill.set_surface_override_material(0, spill_mat)
 	if contents.current_item != null:
@@ -33,10 +32,11 @@ func _physics_process(_delta: float) -> void:
 
 
 func _spillable(item: MenuItem) -> void:
-	spill_mat = spill.get_surface_override_material(0).duplicate()   # own copy for THIS glass
-	spill.set_surface_override_material(0, spill_mat)
+	if contents.current_item != null:
+		amount_left = contents.current_item.fill   # copy, don't change the MenuItem
 	
 func _is_spilling() -> void:
+	print("is spilling !")
 	spill_mat.set_shader_parameter("liquid_color", Color(contents.current_item.fill_color, 0.85))
 	spill.show()
 	start() # starts timer since script is attatched to it directly 
@@ -47,9 +47,15 @@ func _on_tick() -> void:
 		glass_is_emptied()
 	
 func glass_is_emptied() -> void:
+	print("container is emptied")
 	contents.current_item = null   # Contents' setter hides the liquid for you
 	_stopped_spilling()
 	
 func _stopped_spilling() -> void:
+	print("stopped spilling")
 	spill.hide()
+	stop()
 	
+
+func _on_timeout() -> void:
+	_on_tick()
