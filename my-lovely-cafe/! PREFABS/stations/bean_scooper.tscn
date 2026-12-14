@@ -60,7 +60,7 @@ shadow_mesh = SubResource("ArrayMesh_3a4xp")
 height = 0.013046265
 radius = 0.075683594
 
-[node name="Receipt Paper" unique_id=1973289027 instance=ExtResource("1_2shpp")]
+[node name="Receipt Paper" unique_id=1973289027 groups=["coffee_scoop"] instance=ExtResource("1_2shpp")]
 freeze = true
 
 [node name="CollisionShape3D" parent="." index="0"]

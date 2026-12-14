@@ -4,7 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://ludg8o18xxow" path="res://! PREFABS/stations/bean_scooper.tscn" id="2_uqc3p"]
 [ext_resource type="PackedScene" uid="uid://buvu1x6g3u0is" path="res://ASSETS/3D/Props/Coffee Bean.fbx" id="3_hs476"]
 [ext_resource type="PackedScene" uid="uid://bbhptvuwlhplu" path="res://! PREFABS/Props/Lid.tscn" id="4_v7yds"]
+[ext_resource type="Script" uid="uid://ffork2b4dj1" path="res://SCRIPTS/Stations/coffee_grounds.gd" id="5_cua01"]
 [ext_resource type="Material" uid="uid://dt6rp2g05lma" path="res://ASSETS/M/House/m_table.tres" id="5_uqc3p"]
+[ext_resource type="PackedScene" uid="uid://d207nuttbqtyt" path="res://! SCENES/Stations/coffe_maker_snap_zone.tscn" id="6_k475i"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oj1ug"]
 resource_name = "M_Coffee"
@@ -55,7 +57,7 @@ radius = 0.125
 [node name="Jar" parent="." index="0" unique_id=1304326077]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.0031870082, 0, 0.0005586301)
 
-[node name="Bean Scooper2" parent="." index="1" unique_id=1677022536 instance=ExtResource("2_uqc3p")]
+[node name="Bean Scooper" parent="." index="1" unique_id=1677022536 instance=ExtResource("2_uqc3p")]
 transform = Transform3D(4.371139e-08, 1, -1.509958e-07, 1, -4.371139e-08, 0, -6.600236e-15, -1.509958e-07, -1, -0.18782538, 0.31138274, 0)
 
 [node name="Coffee Bean" parent="." index="2" unique_id=1147449726 instance=ExtResource("3_hs476")]
@@ -65,7 +67,9 @@ visible = false
 [node name="Lid" parent="." index="3" unique_id=1973289027 instance=ExtResource("4_v7yds")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43879056, 0)
 
-[node name="Coffee Fill" type="Node3D" parent="." index="4" unique_id=1371337513]
+[node name="Coffee Fill" type="Node3D" parent="." index="4" unique_id=1371337513 node_paths=PackedStringArray("collision_area")]
+script = ExtResource("5_cua01")
+collision_area = NodePath("Coffee Collision/CollisionShape3D")
 
 [node name="Fill" type="MeshInstance3D" parent="Coffee Fill" index="0" unique_id=1193524617]
 mesh = SubResource("ArrayMesh_k475i")
@@ -78,3 +82,8 @@ collision_mask = 131072
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Coffee Fill/Coffee Collision" index="0" unique_id=2097922186]
 transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, -0.00020986656, 0.18685155, 0.0008544922)
 shape = SubResource("CylinderShape3D_uqc3p")
+
+[node name="SnapZone" parent="." index="5" unique_id=608416362 instance=ExtResource("6_k475i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13206814, 0.31634164, 0)
+snap_require = "coffee_scoop"
+ui_on = false
