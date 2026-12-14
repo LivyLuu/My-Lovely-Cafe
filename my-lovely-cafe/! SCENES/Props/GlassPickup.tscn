@@ -143,10 +143,14 @@ metadata/_custom_type_script = "uid://dn7grmvmgjiqv"
 [node name="Contents" type="Node" parent="." index="8" unique_id=262647925]
 script = ExtResource("12_onmrm")
 
-[node name="Spill_Timer" type="Timer" parent="." index="9" unique_id=1418078825]
+[node name="Spill_Timer" type="Timer" parent="." index="9" unique_id=1418078825 node_paths=PackedStringArray("container", "contents")]
+one_shot = true
 script = ExtResource("13_xqqwx")
+container = NodePath("..")
+contents = NodePath("../Contents")
 
-[node name="Spill" type="MeshInstance3D" parent="." index="10" unique_id=700962040]
+[node name="Spill" type="MeshInstance3D" parent="Spill_Timer" index="0" unique_id=700962040]
 transform = Transform3D(0.02167148, 0, 0, 0, 0.15008251, 0, 0, 0, 0.024783084, 0.07976712, -0.13223386, -0.0010694563)
+visible = false
 mesh = SubResource("CylinderMesh_4xv7v")
 surface_material_override/0 = SubResource("ShaderMaterial_rmnyx")
