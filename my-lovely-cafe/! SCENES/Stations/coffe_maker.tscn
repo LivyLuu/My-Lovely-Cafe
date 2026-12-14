@@ -128,6 +128,14 @@ disabled = true
 
 [node name="Coffee Maker_top" parent="RigidBody3D3" index="2" unique_id=712485436 instance=ExtResource("9_l0rxo")]
 
+[node name="Body_001" parent="RigidBody3D3/Coffee Maker_top" index="0" unique_id=75646055]
+"blend_shapes/Pop Top" = 1.0
+
+[node name="SnapZone2" parent="." index="7" unique_id=26238234 instance=ExtResource("2_00h6v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0999582, 0.4502964, 0)
+grab_distance = 0.1
+snap_require = "k_cup_combined"
+
 [connection signal="has_picked_up" from="SnapZone" to="." method="_on_snap_zone_has_picked_up"]
 [connection signal="button_pressed" from="RigidBody3D2/Button" to="." method="_on_button_button_pressed"]
 [connection signal="timeout" from="BrewTime" to="." method="_on_brew_time_timeout"]
