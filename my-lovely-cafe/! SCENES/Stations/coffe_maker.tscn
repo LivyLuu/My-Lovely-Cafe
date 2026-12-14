@@ -141,6 +141,9 @@ snap_require = "k_cup_combined"
 [node name="CollisionShape3D" parent="SnapZone2" index="0"]
 shape = SubResource("SphereShape3D_l0rxo")
 
+[node name="HighlightRing" parent="SnapZone2" index="2" unique_id=75305483]
+visible = false
+
 [connection signal="has_picked_up" from="SnapZone" to="." method="_on_snap_zone_has_picked_up"]
 [connection signal="button_pressed" from="RigidBody3D2/Button" to="." method="_on_button_button_pressed"]
 [connection signal="timeout" from="BrewTime" to="." method="_on_brew_time_timeout"]
