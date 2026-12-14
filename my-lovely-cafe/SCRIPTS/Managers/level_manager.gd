@@ -134,6 +134,7 @@ func _sell_items() -> void:
 	SignalBus.sell_items_checkout.emit()
 
 func customer_dismissed() -> void:
+	$"../UI/OrderBubble".hide()
 	print("level manager sees that cash is collected and customer is dismissed !")
 	
 	pass

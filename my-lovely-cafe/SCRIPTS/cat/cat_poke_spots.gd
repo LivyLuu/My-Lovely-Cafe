@@ -22,10 +22,11 @@ func _on_r_eye_collide_body_entered(body: Node3D) -> void:
 
 func _on_head_collide_body_entered(body: Node3D) -> void:
 	print("petting head")
+	var wiggle := $"../HeadPatLookWiggle" as LookAtModifier3D
 	$"../LookAtModifier3D".active = false
 	$"../LookAtModifier3D2".active = false
-	$"../HeadPatLookWiggle".active = true
-	$"../HeadPatLookWiggle".target_node = body
+	wiggle.target_node = wiggle.get_path_to(body)   # a path, not the node
+	wiggle.active = true
 	
 	
 func _on_leye_collide_body_entered(body: Node3D) -> void:
@@ -34,7 +35,7 @@ func _on_leye_collide_body_entered(body: Node3D) -> void:
 	cat.set("blend_shapes/Leye.closed/value", 1.0)   
 
 
-func _on_r_eye_collide_area_shape_exited(area_rid: RID, area: Area3D, area_shape_index: int, local_shape_index: int) -> void:
+func _on_r_eye_collide_area_shape_exited(body: Node3D) -> void:
 	print("no longer poking R eye")
 	cat.set("blend_shapes/Reye.closed/value", 0.0)
 	cat.set("blend_shapes/Reye.closed/override_animation", false) # blinking takes over again
