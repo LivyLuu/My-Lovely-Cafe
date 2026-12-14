@@ -91,7 +91,7 @@ func _advance() -> void:
 		state = State.ORDERING
 		customer_stops_walking.emit()
 		state = State.ORDERING
-		SignalBus.customer_is_ordering.emit() 
+		SignalBus.customer_is_ordering.emit(desired_item)
 		return  # paused here — level manager / order system resumes it later
  
 	_advance()

@@ -8,11 +8,11 @@ func update_brewing(brewing):
 signal coffee_ready_to_sell(item: MenuItem)
 signal brewing_started() 
 signal brewing_ended() 
-signal customer_is_ordering()
+signal customer_is_ordering(item: MenuItem)
 signal cup_filled(glass: Node3D, item: MenuItem)
 signal start_day()
 signal item_profit_being_totalled(item_profit: int) 
-
+signal start_selling_water()
 signal scoop_entered_coffee_zone()
 signal sell_items_checkout()
 signal start_desktop_mode()
