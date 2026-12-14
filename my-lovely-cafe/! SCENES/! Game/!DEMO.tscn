@@ -256,7 +256,16 @@ metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 [sub_resource type="Resource" id="Resource_2u1hu"]
 script = ExtResource("6_o2bab")
 triggered_event_type = 4
-signal_to_emit = "start_selling_water"
+signal_to_emit = "end_day"
+metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
+
+[sub_resource type="Resource" id="Resource_ucpmq"]
+script = ExtResource("7_046o8")
+metadata/_custom_type_script = "uid://bn602egthuyr5"
+
+[sub_resource type="Resource" id="Resource_w2klj"]
+script = ExtResource("6_o2bab")
+triggered_event_type = 5
 metadata/_custom_type_script = "uid://b4r7y3fbwdojp"
 
 [node name="!Start" type="Node3D" unique_id=1824626723]
@@ -427,7 +436,7 @@ transform = Transform3D(0.33262214, 0, -0.94306016, 0, 1, 0, 0.94306016, 0, 0.33
 [node name="DIALOGUE" parent="CATS/Grandpa [CAT]" unique_id=357526010 node_paths=PackedStringArray("left_controller", "right_controller") instance=ExtResource("3_046o8")]
 transform = Transform3D(0.5045316, 0, -0.021745995, 0, 0.505, 0, 0.021745995, 0, 0.5045316, 0.022294998, 0.73116183, -0.06626129)
 dialogue_entrance = &"fade_in_bottom"
-events = Array[ExtResource("19_i0oun")]([SubResource("Resource_wjwnr"), SubResource("Resource_8xhed"), SubResource("Resource_yq4uu"), SubResource("Resource_o2bab"), SubResource("Resource_y2q7l"), SubResource("Resource_h1ucd"), SubResource("Resource_ajckq"), SubResource("Resource_iuylv"), SubResource("Resource_2yvj0"), SubResource("Resource_xxbfb"), SubResource("Resource_7t36e"), SubResource("Resource_1rbtn"), SubResource("Resource_4oqna"), SubResource("Resource_d16h2"), SubResource("Resource_n6j2y"), SubResource("Resource_bjn3d"), SubResource("Resource_kt41t"), SubResource("Resource_0jlf8"), SubResource("Resource_fad2j"), SubResource("Resource_i0oun"), SubResource("Resource_8o4tc"), SubResource("Resource_e7q08"), SubResource("Resource_2u1hu")])
+events = Array[ExtResource("19_i0oun")]([SubResource("Resource_wjwnr"), SubResource("Resource_8xhed"), SubResource("Resource_yq4uu"), SubResource("Resource_o2bab"), SubResource("Resource_y2q7l"), SubResource("Resource_h1ucd"), SubResource("Resource_ajckq"), SubResource("Resource_iuylv"), SubResource("Resource_2yvj0"), SubResource("Resource_xxbfb"), SubResource("Resource_7t36e"), SubResource("Resource_1rbtn"), SubResource("Resource_4oqna"), SubResource("Resource_d16h2"), SubResource("Resource_n6j2y"), SubResource("Resource_bjn3d"), SubResource("Resource_kt41t"), SubResource("Resource_0jlf8"), SubResource("Resource_fad2j"), SubResource("Resource_i0oun"), SubResource("Resource_8o4tc"), SubResource("Resource_e7q08"), SubResource("Resource_2u1hu"), SubResource("Resource_ucpmq"), SubResource("Resource_w2klj")])
 replay_entrance_after_beat = true
 next_scene = ExtResource("1_j8ey5")
 left_controller = NodePath("../../../XROrigin3D/LeftHand")

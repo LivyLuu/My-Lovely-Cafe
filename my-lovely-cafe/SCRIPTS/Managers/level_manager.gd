@@ -56,6 +56,7 @@ func _ready() -> void:
 	SignalBus.customer_is_ordering.connect(display_customer_order)
 	SignalBus.coffee_ready_to_sell.connect(waiting_for_checkout)
 	SignalBus.start_day.connect(start_day) 
+	SignalBus.end_day.connect(_end_day)
 	SignalBus.item_profit_being_totalled.connect(_on_item_profit)
 	SignalBus.cash_collected.connect(customer_dismissed) 
 	#endregion -------------------------------
