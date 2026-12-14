@@ -65,6 +65,7 @@ height = 0.013046265
 radius = 0.075683594
 
 [node name="Bean Scooper" unique_id=1973289027 groups=["coffee_scoop"] instance=ExtResource("1_2shpp")]
+collision_layer = 36
 freeze = true
 picked_up_layer = 65537
 
