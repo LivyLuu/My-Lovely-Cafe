@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dm5ner1q0afav"]
+
+[ext_resource type="PackedScene" uid="uid://co5pw6rq0aa5q" path="res://ASSETS/3D/Environment/Stations/tips_jar.fbx" id="1_4fs8q"]
+
+[node name="tips_jar" unique_id=1803464345 instance=ExtResource("1_4fs8q")]
