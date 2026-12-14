@@ -1,5 +1,46 @@
 [gd_scene format=3 uid="uid://dm5ner1q0afav"]
 
 [ext_resource type="PackedScene" uid="uid://co5pw6rq0aa5q" path="res://ASSETS/3D/Environment/Stations/tips_jar.fbx" id="1_4fs8q"]
+[ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://SCRIPTS/Shaders/new_outline.gdshader" id="2_xs7i2"]
+[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="3_mwp0u"]
+[ext_resource type="Texture2D" uid="uid://x2crx8xp33o2" path="res://ASSETS/2D/T/stations/T_tips_jar.png" id="4_efwds"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_452x0"]
+render_priority = 0
+shader = ExtResource("2_xs7i2")
+shader_parameter/outline_color = Color(0.17, 0.079900004, 0.0949167, 1)
+shader_parameter/outline_width = 2.985
+shader_parameter/outline_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jasa5"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_452x0")
+shader = ExtResource("3_mwp0u")
+shader_parameter/base_color = Color(0.89, 0.75234663, 0.6319, 1)
+shader_parameter/albedo_texture = ExtResource("4_efwds")
+shader_parameter/shade_color = Color(0.5762343, 0.3651351, 0.82597625, 1)
+shader_parameter/shade_threshold = 0.3670000649325
+shader_parameter/shade_softness = 0.18000000785148
+shader_parameter/rim_color = Color(0.99514633, 0.5059096, 0.7019968, 1)
+shader_parameter/rim_power = 8.0
+shader_parameter/rim_strength = 0.578000027455
+shader_parameter/highlight_strength = 0.0
+shader_parameter/highlight_size = 1.0
+shader_parameter/receive_world_shadows = false
+shader_parameter/use_emission = false
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_intensity = 1.0
+shader_parameter/unaffected_by_bloom = false
+shader_parameter/bloom_threshold = 1.0
+shader_parameter/use_matcap = false
+shader_parameter/matcap_strength = 1.0
+shader_parameter/matcap_tint = Color(1, 1, 1, 1)
+shader_parameter/use_cubemap = false
+shader_parameter/cubemap_strength = 0.4
+shader_parameter/cubemap_blur = 0.0
+shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
 
 [node name="tips_jar" unique_id=1803464345 instance=ExtResource("1_4fs8q")]
+
+[node name="Tips Jar" parent="." index="0" unique_id=405793628]
+surface_material_override/1 = SubResource("ShaderMaterial_jasa5")
