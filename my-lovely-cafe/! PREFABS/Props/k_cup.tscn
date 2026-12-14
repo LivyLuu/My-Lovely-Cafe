@@ -91,7 +91,7 @@ metadata/_custom_type_script = "uid://dn7grmvmgjiqv"
 mesh = SubResource("ArrayMesh_jj1x5")
 
 [node name="SnapZone" parent="." index="5" unique_id=608416362 instance=ExtResource("2_0txhv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00316599, 0.09572746, 0.0012791529)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00316599, 0.042743936, 0.0012791529)
 grab_distance = 0.05
 snap_require = "k_cup_lid"
 ui_on = false

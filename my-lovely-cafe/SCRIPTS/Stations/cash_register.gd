@@ -26,7 +26,8 @@ func _ready() -> void:
 
 func _ready_to_sell(_item = null) -> void:
 	print("cash register see it is time to sell!")
-	self.set_collision_layer_value(21, true)
+	if not register_open:
+		self.set_collision_layer_value(21, true)
 	object_to_outline.get_surface_override_material(0).next_pass.set_shader_parameter("outline_color",  Color("#ffffff"))
 
 func _on_pointer_event(event: XRToolsPointerEvent) -> void:
@@ -37,6 +38,7 @@ func _on_pointer_event(event: XRToolsPointerEvent) -> void:
 		SignalBus.sell_items_checkout.emit()
 		# button made active VV
 		cash_button.set_deferred("monitoring", true)
+		self.set_collision_layer_value(21, false)
 		if not register_open:
 			print("Register is opened")
 			register.global_position.x -= 0.2
@@ -50,5 +52,6 @@ func _on_button_button_pressed(button: Variant) -> void:
 	cash_droor.get_surface_override_material(0).next_pass.set_shader_parameter("outline_color",  Color("#2b1418"))
 	cash_button.set_deferred("monitoring", false)
 	SignalBus.cash_collected.emit()
-	register_open = true
+	register_open = false
+	self.set_collision_layer_value(21, false)
 	

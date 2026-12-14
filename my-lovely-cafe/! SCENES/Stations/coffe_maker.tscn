@@ -114,9 +114,8 @@ freeze = true
 [node name="top_button" parent="RigidBody3D3" index="0" unique_id=612446304 instance=ExtResource("4_2hks4")]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -0.11701995, 0.6167718, 0)
 collision_layer = 1048576
-monitoring = false
-button = NodePath("CollisionShape3D")
-displacement = Vector3(0.2, 0.1, 0)
+button = NodePath("../Coffee Maker_top/Body_001")
+displacement = Vector3(0, 0.1, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D3/top_button" index="0" unique_id=552095919]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.107604444, 0.014966883, -0.0009648651)
