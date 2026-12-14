@@ -72,7 +72,7 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.00
 shape = SubResource("ConcavePolygonShape3D_cua01")
 
 [node name="Bean Scooper" parent="." index="2" unique_id=1677022536 instance=ExtResource("2_uqc3p")]
-transform = Transform3D(4.371139e-08, 1, -1.509958e-07, 1, -4.371139e-08, 0, -6.600236e-15, -1.509958e-07, -1, -0.18782538, 0.31138274, 0)
+transform = Transform3D(4.371139e-08, 1, -1.509958e-07, 1, -4.371139e-08, 0, -6.600236e-15, -1.509958e-07, -1, -0.21946955, 0.31634164, 0)
 
 [node name="Coffee Bean" parent="." index="3" unique_id=1147449726 instance=ExtResource("3_hs476")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.018548854, 0.05466184, -0.023768174)
@@ -91,14 +91,15 @@ surface_material_override/0 = ExtResource("5_uqc3p")
 
 [node name="Coffee Collision" type="Area3D" parent="Coffee Fill" index="1" unique_id=1125621815]
 collision_layer = 0
-collision_mask = 131072
+collision_mask = 4
+monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Coffee Fill/Coffee Collision" index="0" unique_id=2097922186]
 transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, -0.00020986656, 0.18685155, 0.0008544922)
 shape = SubResource("CylinderShape3D_uqc3p")
 
 [node name="SnapZone" parent="." index="6" unique_id=608416362 instance=ExtResource("6_k475i")]
-transform = Transform3D(4.371139e-08, 1, 8.742278e-08, 1, -4.371139e-08, 0, 3.821371e-15, 8.742278e-08, -1, -0.13140683, 0.31634164, 0)
+transform = Transform3D(4.371139e-08, 1, 8.742278e-08, 1, -4.371139e-08, 0, 3.821371e-15, 8.742278e-08, -1, -0.13339108, 0.31634164, 0)
 grab_distance = 0.15
 snap_require = "coffee_scoop"
 ui_on = false
@@ -108,5 +109,7 @@ shape = SubResource("SphereShape3D_cua01")
 
 [node name="HighlightRing" parent="SnapZone" index="2" unique_id=75305483]
 visible = false
+
+[connection signal="body_entered" from="Coffee Fill/Coffee Collision" to="Coffee Fill" method="_on_coffee_collision_body_entered"]
 
 [editable path="SnapZone"]
