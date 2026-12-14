@@ -43,6 +43,11 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://ASSETS/M/M_black.tres",
 "use_external/path": "uid://daxst8uvgm34s"
+},
+"M_Coffee": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/House/m_table.tres",
+"use_external/path": "uid://dt6rp2g05lma"
 }
 }
 }

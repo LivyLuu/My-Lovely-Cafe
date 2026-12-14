@@ -13,6 +13,7 @@ signal cup_filled()
 signal start_day()
 signal item_profit_being_totalled(item_profit: int) 
 
+signal scoop_entered_coffee_zone()
 signal sell_items_checkout()
 signal start_desktop_mode()
 

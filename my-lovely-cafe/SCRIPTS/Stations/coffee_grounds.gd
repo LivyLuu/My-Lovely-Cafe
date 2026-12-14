@@ -8,4 +8,5 @@ func _ready() -> void:
 
 func _on_coffee_collision_body_entered(body: RigidBody3D) -> void:
 	if body.is_in_group("coffee_scoop"):
+		SignalBus.scoop_entered_coffee_zone.emit()
 		print("coffee scoop in coffee grounds collider")
