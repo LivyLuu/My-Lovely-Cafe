@@ -7,16 +7,19 @@ class_name LevelManager
 # share time it took and score when you end level as well!
 
 #region ----VARIABLES----
-@export_group("🌍 World") #color: #6d97a7
-@export var start_day_on_load: bool = false  # the checkbox: start as soon as the level loads
-var day_active := false                        # hidden: is a day running right now?
-@export var Main_Menu: PackedScene
-@export var possible_orders: Array[MenuItem] = []
+@export_group("Updates") #color: #63C4B9
+@export var money_earned_this_level: int = 0
 
-@export_group("📝 Level") #color: #6d97a7
+@export_group("📝 Level") #color: #394A51
 @export var day_duration: float = 180.0
 @export var customers_required: int = 2
 @export var move_speed: float = 2.0
+@export var possible_orders: Array[MenuItem] = []
+
+@export_group("🌍 World") #color: #394A51
+@export var start_day_on_load: bool = false  # the checkbox: start as soon as the level loads
+var day_active := false                        # hidden: is a day running right now?
+@export var Main_Menu: PackedScene
 
 @export_group("⚙️ Settings") # color: #424242
 @export var spawn_interval_range: Vector2 = Vector2(8.0, 15.0)
@@ -25,9 +28,6 @@ var day_active := false                        # hidden: is a day running right 
 @export_subgroup("Refference Scenes")
 @export var customer_scene: PackedScene
 @export var coffee_maker: CoffeeMaker
-
-@export_group("Updates") #color: #6d97a7
-@export var money_earned_this_level: int = 0
 
 #endregion --------------
 #region ----RECIEVER----
@@ -124,7 +124,7 @@ func coffee_stopped_brewing() -> void:
 	print("coffee stopped brewing!")
 
 func display_customer_order(item: MenuItem) -> void:
-	$"../UI/OrderBubble".show_order(item)
+	pass
 
 func waiting_for_checkout(item: MenuItem) -> void:
 	print(item.display_name, "is ready to sell! waiting for checkout!")
