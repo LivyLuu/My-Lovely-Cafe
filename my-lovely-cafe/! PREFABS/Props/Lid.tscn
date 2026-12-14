@@ -67,6 +67,7 @@ metadata/_custom_type_script = "uid://dvobm6vcfnqe8"
 freeze = true
 script = ExtResource("2_etr1n")
 snap_back_on_release = true
+picked_up_layer = 65537
 
 [node name="CollisionShape3D" parent="." index="0"]
 shape = SubResource("CylinderShape3D_vduer")
