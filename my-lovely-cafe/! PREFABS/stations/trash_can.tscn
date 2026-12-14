@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://c6demegil2q8k"]
+
+[ext_resource type="PackedScene" uid="uid://bgn1egdwl1pjg" path="res://ASSETS/3D/Environment/Stations/trash_can.fbx" id="1_rxbgv"]
+[ext_resource type="Script" uid="uid://ujsghp6qpq1d" path="res://SCRIPTS/Stations/trash_can.gd" id="2_x2s3f"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x2s3f"]
+size = Vector3(0.29516602, 0.52337646, 0.51013184)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rxbgv"]
+size = Vector3(0.0368042, 0.738266, 0.51013184)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yytci"]
+size = Vector3(0.3083191, 0.738266, 0.035690308)
+
+[node name="trash_can" unique_id=911293320 instance=ExtResource("1_rxbgv")]
+script = ExtResource("2_x2s3f")
+
+[node name="Trash Collider" type="Area3D" parent="." index="1" unique_id=1039864630]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trash Collider" index="0" unique_id=5448886]
+transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, 0.0148047805, 0.47972885, -0.00091552734)
+shape = SubResource("BoxShape3D_x2s3f")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="2" unique_id=1547634713]
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=844619251]
+transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, 0.14874648, 0.37228405, -0.00091552734)
+shape = SubResource("BoxShape3D_rxbgv")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D" index="1" unique_id=154830388]
+transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, 0.012459785, 0.37228405, -0.2609025)
+shape = SubResource("BoxShape3D_yytci")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D" index="2" unique_id=1029893694]
+transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, 0.012459785, 0.37228405, 0.26986143)
+shape = SubResource("BoxShape3D_yytci")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" index="3" unique_id=1522426405]
+transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, -0.123297706, 0.37228405, -0.00091552734)
+shape = SubResource("BoxShape3D_rxbgv")
+
+[connection signal="body_entered" from="Trash Collider" to="." method="_on_trash_collider_body_entered"]
