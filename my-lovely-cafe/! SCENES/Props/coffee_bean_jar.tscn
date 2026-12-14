@@ -71,7 +71,7 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.00
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.0031870082, 0, 0.0005586301)
 shape = SubResource("ConcavePolygonShape3D_cua01")
 
-[node name="Bean Scooper" parent="." index="2" unique_id=1677022536 groups=["coffee_scoop"] instance=ExtResource("2_uqc3p")]
+[node name="Bean Scooper" parent="." index="2" unique_id=1677022536 instance=ExtResource("2_uqc3p")]
 transform = Transform3D(4.371139e-08, 1, -1.509958e-07, 1, -4.371139e-08, 0, -6.600236e-15, -1.509958e-07, -1, -0.18782538, 0.31138274, 0)
 
 [node name="Coffee Bean" parent="." index="3" unique_id=1147449726 instance=ExtResource("3_hs476")]

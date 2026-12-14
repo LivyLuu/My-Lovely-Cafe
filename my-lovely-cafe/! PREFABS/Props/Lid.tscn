@@ -69,21 +69,26 @@ script = ExtResource("2_etr1n")
 snap_back_on_release = true
 picked_up_layer = 65537
 
-[node name="CollisionShape3D" parent="." index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="0" unique_id=726318512]
+
+[node name="Actual Physical Colision" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1696609677]
 shape = SubResource("CylinderShape3D_vduer")
 
-[node name="Lid" type="MeshInstance3D" parent="." index="1" unique_id=1095952520]
+[node name="CollisionShape3D" parent="." index="1"]
+shape = SubResource("CylinderShape3D_vduer")
+
+[node name="Lid" type="MeshInstance3D" parent="." index="2" unique_id=1095952520]
 mesh = SubResource("ArrayMesh_j4ghh")
 
-[node name="GrabPointHandLeft" parent="." index="2" unique_id=1669137848 instance=ExtResource("2_o2ier")]
+[node name="GrabPointHandLeft" parent="." index="3" unique_id=1669137848 instance=ExtResource("2_o2ier")]
 transform = Transform3D(0.04403785, 2.9737095e-08, 0.9990297, 0.053799987, 0.99854875, -0.0023715505, -0.99758005, 0.05385226, 0.043973945, -0.047947142, 0.086303145, 0.05623392)
 hand_pose = SubResource("Resource_4fful")
 
-[node name="GrabPointHandRight" parent="." index="3" unique_id=1847356282 instance=ExtResource("5_or60j")]
+[node name="GrabPointHandRight" parent="." index="4" unique_id=1847356282 instance=ExtResource("5_or60j")]
 transform = Transform3D(0.016771754, 4.8311826e-08, 0.99985933, -0.12474424, 0.9921867, 0.0020924942, -0.9920471, -0.12476173, 0.016640736, -0.04688916, 0.0952369, -0.064897865)
 hand_pose = SubResource("Resource_tyixo")
 
-[node name="XRToolsGrabPointSnap" type="Marker3D" parent="." index="4" unique_id=1868335905 groups=["Glass"]]
+[node name="XRToolsGrabPointSnap" type="Marker3D" parent="." index="5" unique_id=1868335905 groups=["Glass"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.010064736, 0)
 script = ExtResource("7_v0sxw")
 metadata/_custom_type_script = "uid://dn7grmvmgjiqv"

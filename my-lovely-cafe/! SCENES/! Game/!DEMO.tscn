@@ -352,11 +352,11 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.9
 
 [node name="STATIONS" type="Node" parent="." unique_id=486600263]
 
+[node name="Lid" parent="STATIONS" unique_id=1973289027 instance=ExtResource("22_1rbtn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.530865, 0.9553634, -9.551531)
+
 [node name="Coffee Maker" parent="STATIONS" unique_id=1722126130 instance=ExtResource("21_8o4tc")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.497393, 1.0493252, -9.772242)
-
-[node name="Lid" parent="STATIONS/Coffee Maker/CollidersBody" parent_id_path=PackedInt32Array(1722126130, 781378392) index="3" unique_id=1973289027 instance=ExtResource("22_1rbtn")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.22071075, -0.093961835, -1.0334721)
 
 [node name="Checkout Station" parent="STATIONS" unique_id=2032981734 instance=ExtResource("22_e7q08")]
 
