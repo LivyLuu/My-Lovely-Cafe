@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_u70e8"]
 [ext_resource type="PackedScene" uid="uid://d207nuttbqtyt" path="res://! SCENES/Stations/coffe_maker_snap_zone.tscn" id="2_0txhv"]
+[ext_resource type="PackedScene" uid="uid://5avenyfwtsum" path="res://! PREFABS/Props/Kcup[LID].tscn" id="2_ha643"]
 [ext_resource type="PackedScene" uid="uid://c25yxb0vt53vc" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_hand_left.tscn" id="2_wtnxr"]
 [ext_resource type="Animation" uid="uid://bediglpx0rj7i" path="res://addons/godot-xr-tools/hands/animations/left/Grip 5.res" id="3_ha643"]
 [ext_resource type="Script" uid="uid://dvobm6vcfnqe8" path="res://addons/godot-xr-tools/hands/poses/hand_pose_settings.gd" id="4_o46v7"]
@@ -73,29 +74,32 @@ radius = 0.05
 [node name="K Cup" unique_id=1973289027 instance=ExtResource("1_u70e8")]
 picked_up_layer = 65537
 
-[node name="CollisionShape3D" parent="." index="0"]
+[node name="Lid" parent="." index="0" unique_id=1124967973 instance=ExtResource("2_ha643")]
+
+[node name="CollisionShape3D" parent="." index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0042918026, 0.052700095, 0)
 shape = SubResource("CylinderShape3D_wtnxr")
 
-[node name="GrabPointHandLeft" parent="." index="1" unique_id=1669137848 instance=ExtResource("2_wtnxr")]
+[node name="GrabPointHandLeft" parent="." index="2" unique_id=1669137848 instance=ExtResource("2_wtnxr")]
 transform = Transform3D(-0.17841184, 0.011949247, 0.9838832, 0.053799983, 0.9985487, -0.0023715503, -0.98248386, 0.052509822, -0.17879581, -0.056755494, 0.10760635, 0.05091329)
 hand_pose = SubResource("Resource_4fful")
 
-[node name="GrabPointHandRight" parent="." index="2" unique_id=1847356282 instance=ExtResource("5_r2v2a")]
+[node name="GrabPointHandRight" parent="." index="3" unique_id=1847356282 instance=ExtResource("5_r2v2a")]
 transform = Transform3D(0.15852228, 0.017848559, 0.98719406, -0.12474423, 0.99218667, 0.0020924942, -0.9794434, -0.12347842, 0.15951024, -0.06660053, 0.097402886, -0.064897865)
 hand_pose = SubResource("Resource_tyixo")
 
-[node name="XRToolsGrabPointSnap" type="Marker3D" parent="." index="3" unique_id=1868335905 groups=["Glass"]]
+[node name="XRToolsGrabPointSnap" type="Marker3D" parent="." index="4" unique_id=1868335905 groups=["Glass"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.056670576, 0)
 script = ExtResource("7_0v77e")
 metadata/_custom_type_script = "uid://dn7grmvmgjiqv"
 
-[node name="K Cup" type="MeshInstance3D" parent="." index="4" unique_id=1917572968 node_paths=PackedStringArray("root_node")]
+[node name="K Cup" type="MeshInstance3D" parent="." index="5" unique_id=1917572968 node_paths=PackedStringArray("root_node", "k_cup_lid_node")]
 mesh = SubResource("ArrayMesh_jj1x5")
 script = ExtResource("8_wtnxr")
 root_node = NodePath("..")
+k_cup_lid_node = NodePath("../Lid")
 
-[node name="SnapZone" parent="." index="5" unique_id=608416362 instance=ExtResource("2_0txhv")]
+[node name="SnapZone" parent="." index="6" unique_id=608416362 instance=ExtResource("2_0txhv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00316599, 0.05237733, 0.0012791529)
 grab_distance = 0.05
 snap_require = "k_cup_lid"

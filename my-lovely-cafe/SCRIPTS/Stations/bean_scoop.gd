@@ -1,5 +1,5 @@
 extends MeshInstance3D
-
+var spoon_full: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -8,3 +8,8 @@ func _ready() -> void:
 
 func _spoonful() -> void:
 	$"../spoon_full".show()
+	spoon_full = true
+
+func _on_bean_scooper_action_pressed(pickable: Variant) -> void:
+	$"../spoon_full".hide()
+	spoon_full = false
