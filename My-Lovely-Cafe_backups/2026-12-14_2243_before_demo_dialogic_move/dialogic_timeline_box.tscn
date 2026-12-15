@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://b57tpb5uwmsr7" path="res://! PREFABS/dialogue_box_dialogic.tscn" id="1_base"]
+[ext_resource type="Script" path="res://SCRIPTS/Dialogue/dialogic_box.gd" id="2_box"]
+
+[node name="DialogicTimelineBox" unique_id=1846203401 instance=ExtResource("1_base")]
+script = ExtResource("2_box")

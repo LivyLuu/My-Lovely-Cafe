@@ -62,7 +62,9 @@ particles_anim_loop = false
 material = SubResource("StandardMaterial3D_osl8k")
 size = Vector2(0.1, 0.1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ejo3b"]
+[sub_resource type="BoxMesh" id="BoxMesh_wyvxq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0jrbi"]
 render_priority = 0
 shader = ExtResource("2_0jrbi")
 shader_parameter/time_speed = 1.0
@@ -81,8 +83,6 @@ shader_parameter/color2 = Color(0.274, 0.474, 0.98, 1)
 shader_parameter/color3 = Color(0.059, 0.389, 0.85, 1)
 shader_parameter/color4 = Color(0, 0.267, 1, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_wyvxq"]
-
 [node name="Node3D" type="Node3D" unique_id=493058432]
 
 [node name="SFX_particles" type="GPUParticles3D" parent="." unique_id=311576790]
@@ -94,16 +94,9 @@ explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_u2o4p")
 draw_pass_1 = SubResource("QuadMesh_wectl")
 
-[node name="SFX_particles2" type="GPUParticles3D" parent="." unique_id=1219149575]
-transform = Transform3D(1.405, 0, 0, 0, 0.878, 0, 0, 0, 1.91, -1.2210517, 2.000742, -4.3320446)
-amount = 100
-lifetime = 0.52
-explosiveness = 1.0
-local_coords = true
-draw_order = 3
-process_material = SubResource("ShaderMaterial_ejo3b")
-draw_pass_1 = SubResource("QuadMesh_wectl")
-
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1764360969]
 visible = false
 mesh = SubResource("BoxMesh_wyvxq")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=706374292]
+process_material = SubResource("ShaderMaterial_0jrbi")

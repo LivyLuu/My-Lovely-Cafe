@@ -38,6 +38,7 @@ directories/dch_directory={
 "You": "res://DIALOGUE/You.dch"
 }
 directories/dtl_directory={
+"demo_tutorial": "res://DIALOGUE/demo_tutorial.dtl",
 "dialogic_vr_test": "res://! SCENES/Cutscenes/DialogicTest/dialogic_vr_test.dtl"
 }
 layout/style_directory={}

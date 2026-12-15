@@ -1,0 +1,46 @@
+# !DEMO's tutorial with Grandpa, moved from the old dialogue box's Events list. The original is in demo_original.tscn.
+"Grandpa Cat": Hey kid how you doin
+"Grandpa Cat": ...
+"Grandpa Cat": don't remember me do ya ?
+"Grandpa Cat": well I'm sure there's a logical explanation for that
+"Grandpa Cat": But this is just  a demo so
+"Grandpa Cat": let's get right into it
+# "Daytime" trigger: it had no nodes in the old box, so it didn't do anything.
+"Grandpa Cat": ...
+"Grandpa Cat": Man you aged like milk
+[beat]
+[scene_trigger type="signal" signal="start_day"]
+"Grandpa Cat": well anyways lets get started shall we ?
+"Grandpa Cat": see that customer over there?
+"Grandpa Cat": looks like he wants a coffee
+[scene_trigger nodes="["UI/UI_arrow", "UI/SFX_Mission_Highlight"]"]
+"Grandpa Cat": why don't you go over there and make him a cup
+[wait_for_item item="PROPS/GlassCup"]
+[scene_trigger type="destroy" nodes="["UI/SFX_Mission_Highlight", "UI/UI_arrow"]"]
+# show button click n stuff
+[scene_trigger nodes="["UI/SFX_Button_Highlight"]"]
+[wait_for_item item="STATIONS/Coffee Maker" wait_for="button_pressed"]
+[scene_trigger type="destroy" nodes="["UI/SFX_Button_Highlight"]"]
+[scene_trigger type="animation" target="CATS/Grandpa [CAT]" animation="Sit" loop="true"]
+"Grandpa Cat": Cool you can push a button
+[hide_after_line]
+"Grandpa Cat": Now we know you're not completely incompetent
+[wait_for_item item="STATIONS/Cash Register" wait_for="button_pressed"]
+"Grandpa Cat": Let's actually try and make something now
+yada yada heres how to do the next thing
+[scene_trigger type="move" character="CATS/Grandpa [CAT]" markers="["Grandpa_path/Marker3D"]" walk_animation="idle" end_animation="Sit" flip="true"]
+"Grandpa Cat": if you need any help or dont know how to make anything i'll be over here
+[hide_after_line]
+"Grandpa Cat": ask me any time
+[scene_trigger type="animation" target="CATS/Grandpa [CAT]" animation="Sleep" loop="true"]
+[scene_trigger type="signal" signal="end_day"]
+[beat]
+[scene_trigger type="animation" target="CATS/Grandpa [CAT]" animation="Sit" loop="true"]
+"Grandpa Cat": actually just kidding
+"Grandpa Cat": Livy has only made so many items to sell and im assuming you don't find pouring water isn't that entertaining
+- Yes! I love pouring water!
+	"Grandpa Cat": *Sigh*
+	"Grandpa Cat": I'm sure you can figure it out
+- Let's close up.
+"Grandpa Cat": Great. Let's close up.
+"Grandpa Cat": See that space behind you? Go ahead and give it a click when you're ready to move on.

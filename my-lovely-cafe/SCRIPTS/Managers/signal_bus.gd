@@ -18,6 +18,8 @@ signal scoop_entered_coffee_zone()
 signal sell_items_checkout()
 signal start_desktop_mode()
 
+signal collect_cash()
+
 signal cash_collected()
 
 func customer_starts_walking():

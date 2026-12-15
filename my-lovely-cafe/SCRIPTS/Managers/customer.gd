@@ -110,6 +110,7 @@ func _on_register_clicked() -> void:
 		_leave_happy()
 	else:
 		print("that's not what I ordered!")
+	SignalBus.collect_cash.emit()
 	
 func _on_item_sold(item: MenuItem) -> void:   # the data shows up here
 	print("customer sees ", item.display_name, " on the counter")

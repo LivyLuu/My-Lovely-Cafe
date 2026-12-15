@@ -23,6 +23,8 @@ const TAG_PATTERN := "\\[[^\\]]*\\]" # Dialogic's [pause], [color] etc. A Label3
 signal dialogic_signal(argument: Variant)
 
 @export_group("Dialogic") # color: #816da7
+## Opens this box's timeline (below) in the Dialogic tab, so you can edit it.
+@export_tool_button("Open in Dialogic", "Edit") var open_in_dialogic_button: Callable = _open_in_dialogic
 ## The Dialogic timeline to play: its name in Dialogic, like "dialogic_vr_test".
 @export var timeline_name: String = ""
 ## Start the timeline as soon as the box is ready. Leave off when a scene script starts it
@@ -48,6 +50,28 @@ func _validate_property(property: Dictionary) -> void:
 	super._validate_property(property)
 	if property.name == "events":
 		property.usage = PROPERTY_USAGE_NO_EDITOR
+
+
+# The "Open in Dialogic" button. Editor only.
+func _open_in_dialogic() -> void:
+	if not Engine.has_singleton(&"EditorInterface"):
+		return
+	if timeline_name.is_empty():
+		push_warning("%s: type a Timeline Name first, then press Open in Dialogic." % name)
+		return
+	var timeline: Resource = null
+	if "://" in timeline_name: # a file path, like "res://DIALOGUE/demo_tutorial.dtl"
+		if ResourceLoader.exists(timeline_name):
+			timeline = load(timeline_name)
+	else: # a name from Dialogic's list, like "dialogic_vr_test"
+		timeline = DialogicResourceUtil.get_timeline_resource(timeline_name)
+	if timeline == null:
+		push_warning("%s: no Dialogic timeline called \"%s\"." % [name, timeline_name])
+		return
+	# get_singleton, because writing EditorInterface directly would break the exported game
+	var editor = Engine.get_singleton(&"EditorInterface")
+	editor.edit_resource(timeline) # Dialogic's editor plugin picks this up and opens the timeline
+	editor.set_main_screen_editor("Dialogic") # and switch to the Dialogic tab at the top
 
 
 func _ready() -> void:

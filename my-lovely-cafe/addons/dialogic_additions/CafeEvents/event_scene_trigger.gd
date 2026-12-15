@@ -95,9 +95,29 @@ func _init() -> void:
 	set_default_color("Color6")
 	event_category = "Cafe"
 	event_sorting_index = 0
+	disable_editor_button = true # the quick-add buttons (Reveal, Hide...) replace this one
+
+
+# Each type gets the Godot editor's own icon for it (an eye for Reveal, a trash can for
+# Destroy...), so the buttons and blocks are easy to tell apart, even with the button list
+# shrunk down to icons only.
+const TYPE_ICONS := {
+	Types.REVEAL: &"GuiVisibilityVisible",
+	Types.HIDE: &"GuiVisibilityHidden",
+	Types.DESTROY: &"Remove",
+	Types.EMIT_SIGNAL: &"Signals",
+	Types.ANIMATION: &"Animation",
+	Types.MOVE_TO_MARK: &"Marker3D",
+}
 
 
 func _get_icon() -> Resource:
+	# get_singleton, because writing EditorInterface directly would break the exported game
+	if Engine.has_singleton(&"EditorInterface"):
+		var theme: Theme = Engine.get_singleton(&"EditorInterface").get_editor_theme()
+		var icon_name: StringName = TYPE_ICONS.get(trigger_type, &"")
+		if theme and theme.has_icon(icon_name, &"EditorIcons"):
+			return theme.get_icon(icon_name, &"EditorIcons")
 	return load("res://addons/dialogic/Modules/Signal/icon.png")
 #endregion ------------------------
 

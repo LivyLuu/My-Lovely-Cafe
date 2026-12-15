@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c0nv50tnke0sw"]
+
+[ext_resource type="Script" uid="uid://bck7ojgwm1ctp" path="res://SCRIPTS/Managers/cash_monay.gd" id="1_75116"]
+[ext_resource type="PackedScene" uid="uid://dblew7xpd4ebp" path="res://! PREFABS/UI/coin.tscn" id="1_o08r6"]
+
+[node name="Cash Monay" type="Node3D" unique_id=684365208]
+script = ExtResource("1_75116")
+coin_scene = ExtResource("1_o08r6")
+
+[node name="Coin" parent="." unique_id=1104507673 instance=ExtResource("1_o08r6")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -5.542191, 1.7273767, -7.163052)
+
+[node name="CashPath" type="Node3D" parent="." unique_id=772166017]
+
+[node name="1" type="Marker3D" parent="CashPath" unique_id=1716451379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.172139, 1.09636, -7.315482)
+
+[node name="2" type="Marker3D" parent="CashPath" unique_id=1204200368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4100847, 1.700026, -7.8824186)
+
+[node name="3" type="Marker3D" parent="CashPath" unique_id=1158662338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.978164, 1.5889351, -7.5651855)
