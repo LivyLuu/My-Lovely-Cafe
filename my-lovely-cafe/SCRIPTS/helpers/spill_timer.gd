@@ -49,6 +49,7 @@ func _on_tick() -> void:
 func glass_is_emptied() -> void:
 	print("container is emptied")
 	contents.current_item = null   # Contents' setter hides the liquid for you
+	$"../Fill".hide()
 	_stopped_spilling()
 	
 func _stopped_spilling() -> void:
