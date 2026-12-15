@@ -159,6 +159,10 @@ func _type_suggestions() -> Dictionary:
 
 
 #region --------- EDITOR ---------
+const NODE_LIST_FIELD := "res://addons/dialogic_additions/CafeEvents/field_node_list.tscn"
+const NODE_PICK_FIELD := "res://addons/dialogic_additions/CafeEvents/field_node_pick.tscn"
+
+
 func build_event_editor() -> void:
 	add_header_edit("trigger_type", ValueType.FIXED_OPTIONS, {"options": [
 		{"label": "Reveal", "value": Types.REVEAL},
@@ -170,17 +174,22 @@ func build_event_editor() -> void:
 	]})
 	add_header_edit("signal_name", ValueType.DYNAMIC_OPTIONS, {"placeholder": "SignalBus signal",
 			"mode": 3, "suggestions_func": Helpers.signal_suggestions}, "trigger_type == Types.EMIT_SIGNAL")
-	add_header_edit("target", ValueType.DYNAMIC_OPTIONS, {"left_text": "on", "placeholder": "node",
+	# One-node boxes: Dialogic's dropdown plus drag and drop from the Scene dock (field_node_pick.tscn).
+	add_header_edit("target", ValueType.CUSTOM, {"path": NODE_PICK_FIELD, "left_text": "on", "placeholder": "node (drag in)",
 			"mode": 3, "suggestions_func": Helpers.node_suggestions}, "trigger_type == Types.ANIMATION")
 	add_header_edit("animation", ValueType.DYNAMIC_OPTIONS, {"left_text": "play", "placeholder": "animation",
 			"mode": 3, "suggestions_func": func(filter: String) -> Dictionary: return Helpers.animation_suggestions(filter, target)},
 			"trigger_type == Types.ANIMATION")
-	add_header_edit("character", ValueType.DYNAMIC_OPTIONS, {"left_text": "walk", "placeholder": "character",
+	add_header_edit("character", ValueType.CUSTOM, {"path": NODE_PICK_FIELD, "left_text": "walk", "placeholder": "character (drag in)",
 			"mode": 3, "suggestions_func": Helpers.node_suggestions}, "trigger_type == Types.MOVE_TO_MARK")
 
-	add_body_edit("nodes", ValueType.ARRAY, {"left_text": "Nodes (names or paths):"}, "trigger_type <= Types.DESTROY")
+	# The lists of nodes use Dialogic's list field plus drag and drop from the Scene dock
+	# (field_node_list.tscn). Typing a name or path in a box still works too.
+	add_body_edit("nodes", ValueType.CUSTOM, {"path": NODE_LIST_FIELD, "left_text": "Nodes (drag in, or type names/paths):"},
+			"trigger_type <= Types.DESTROY")
 	add_body_edit("loop_animation", ValueType.BOOL, {"left_text": "Keep looping:"}, "trigger_type == Types.ANIMATION")
-	add_body_edit("markers", ValueType.ARRAY, {"left_text": "Markers, in order:"}, "trigger_type == Types.MOVE_TO_MARK")
+	add_body_edit("markers", ValueType.CUSTOM, {"path": NODE_LIST_FIELD, "left_text": "Markers, in order (drag in):"},
+			"trigger_type == Types.MOVE_TO_MARK")
 	add_body_line_break("trigger_type == Types.MOVE_TO_MARK")
 	add_body_edit("walk_speed", ValueType.NUMBER, {"left_text": "Speed:", "right_text": "m/s", "min": 0.01},
 			"trigger_type == Types.MOVE_TO_MARK")

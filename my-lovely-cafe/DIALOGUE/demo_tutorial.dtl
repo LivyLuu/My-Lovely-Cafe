@@ -40,7 +40,13 @@ yada yada heres how to do the next thing
 "Grandpa Cat": Livy has only made so many items to sell and im assuming you don't find pouring water isn't that entertaining
 - Yes! I love pouring water!
 	"Grandpa Cat": *Sigh*
+	[scene_trigger nodes="["UI/arrow_to_sink"]"]
+	[scene_trigger nodes="["UI/SFX_Highlight_Sink_pour"]"]
 	"Grandpa Cat": I'm sure you can figure it out
+	[hide_after_line]
+	[scene_trigger type="signal" signal="start_day"]
+	[scene_trigger type="signal" signal="start_selling_water"]
+	[wait_for_item item="ENVIRONMENT/Counter" wait_for="button_pressed"]
 - Let's close up.
-"Grandpa Cat": Great. Let's close up.
+"Grandpa Cat": Great.
 "Grandpa Cat": See that space behind you? Go ahead and give it a click when you're ready to move on.

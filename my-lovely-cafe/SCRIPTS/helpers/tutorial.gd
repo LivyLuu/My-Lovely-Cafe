@@ -7,7 +7,7 @@ extends Node
 func _on_ready() -> void:
 	SignalBus.start_selling_water.connect(water_added_to_menu)
 	if not level_manager.possible_orders.has(coffee):   # don't add it twice
-		level_manager.possible_orders.append(coffee)
+		level_manager.possible_orders.erase(coffee)
 
 func water_added_to_menu() -> void:
-	level_manager.possible_orders = [coffee, water]   # replace the whole list
+	level_manager.possible_orders = [water]   # replace the whole list

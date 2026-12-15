@@ -74,8 +74,9 @@ func _wait_for_suggestions() -> Dictionary:
 #region --------- EDITOR ---------
 func build_event_editor() -> void:
 	add_header_label("Wait until")
-	add_header_edit("item", ValueType.DYNAMIC_OPTIONS, {"placeholder": "item", "mode": 3,
-			"suggestions_func": Helpers.node_suggestions})
+	# Dialogic's dropdown plus drag and drop: drag the item in from the Scene dock.
+	add_header_edit("item", ValueType.CUSTOM, {"path": "res://addons/dialogic_additions/CafeEvents/field_node_pick.tscn",
+			"placeholder": "item (drag in)", "mode": 3, "suggestions_func": Helpers.node_suggestions})
 	add_header_edit("wait_for", ValueType.FIXED_OPTIONS, {"options": [
 		{"label": "is picked up", "value": WaitFor.PICKED_UP},
 		{"label": "is moved", "value": WaitFor.MOVED},

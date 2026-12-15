@@ -107,6 +107,30 @@ static func animation_suggestions(filter: String, node_text: String) -> Dictiona
 	return result
 
 
+## Drag and drop: is this nodes dragged from the Scene dock? It sends
+## {"type": "nodes", "nodes": [full paths]}, the same thing a NodePath slot in the Inspector takes.
+static func is_dragged_nodes(data: Variant) -> bool:
+	return data is Dictionary and data.get("type", "") == "nodes" and not data.get("nodes", []).is_empty()
+
+
+## Drag and drop: the dragged nodes as paths from the open scene's root ("UI/arrow_to_sink"),
+## the same as you'd type them, which is what the events look up when the game runs.
+static func dragged_node_paths(data: Dictionary) -> Array[String]:
+	var paths: Array[String] = []
+	var scene := _edited_scene()
+	if scene == null:
+		return paths
+	for dragged_path in data.get("nodes", []):
+		var node := scene.get_node_or_null(NodePath(dragged_path)) # a full path: works from any node
+		if node == null:
+			continue
+		if node != scene and not scene.is_ancestor_of(node):
+			push_warning("Cafe events: %s isn't in the open scene, so it can't be found by path." % node.name)
+			continue
+		paths.append(String(scene.get_path_to(node)))
+	return paths
+
+
 ## Dropdown for the signal field: SignalBus signals that send nothing (same list as EventTrigger's).
 static func signal_suggestions(filter: String) -> Dictionary:
 	var result := {}
