@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://den6mcx23438b"]
+
+[ext_resource type="Texture2D" uid="uid://bciqvhjqjeenf" path="res://ASSETS/UI/ico/coin.png" id="1_0jrbi"]
+[ext_resource type="Shader" uid="uid://da76e0akydb8q" path="res://SCRIPTS/Shaders/environment/particle blowup.gdshader" id="2_0jrbi"]
+
+[sub_resource type="Gradient" id="Gradient_fsugw"]
+offsets = PackedFloat32Array(0, 0.6599496, 1)
+colors = PackedColorArray(0.55549836, 0.3926414, 0.2408287, 1, 0.7657431, 0.7657431, 0.7657431, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_osl8k"]
+gradient = SubResource("Gradient_fsugw")
+
+[sub_resource type="Curve" id="Curve_8ajaq"]
+_limits = [0.0, 100.0, 0.0, 1.0]
+_data = [Vector2(0, 100), 0.0, -13.167131, 0, 0, Vector2(0.8794326, 3.4566803), -416.94638, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_v6ads"]
+curve = SubResource("Curve_8ajaq")
+
+[sub_resource type="Curve" id="Curve_5avc1"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.0027076006), -3.391382, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_osl8k"]
+curve = SubResource("Curve_5avc1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_u2o4p"]
+emission_shape = 3
+emission_box_extents = Vector3(10, 10, 10)
+velocity_pivot = Vector3(10.6, 0, 0)
+direction = Vector3(22.785, 0, 0)
+spread = 0.0
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+angular_velocity_min = 29.999983
+angular_velocity_max = 59.99998
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_osl8k")
+color = Color(1, 0.7647059, 0.8784314, 1)
+color_ramp = SubResource("GradientTexture1D_osl8k")
+emission_curve = SubResource("CurveTexture_v6ads")
+turbulence_noise_strength = 0.0
+turbulence_noise_scale = 0.1
+turbulence_noise_speed_random = 0.0
+turbulence_influence_max = 1.0
+turbulence_initial_displacement_min = -100.0
+turbulence_initial_displacement_max = -100.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_osl8k"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_0jrbi")
+emission = Color(1, 1, 1, 1)
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_wectl"]
+material = SubResource("StandardMaterial3D_osl8k")
+size = Vector2(0.1, 0.1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ejo3b"]
+render_priority = 0
+shader = ExtResource("2_0jrbi")
+shader_parameter/time_speed = 1.0
+shader_parameter/surface_speed = 1.0
+shader_parameter/spin = 0.0
+shader_parameter/brightness = 0.6
+shader_parameter/color_intensity = 0.0
+shader_parameter/horizontal_frequency = 2.0
+shader_parameter/vertical_frequency = 2.0
+shader_parameter/size = 3.0
+shader_parameter/banding_bias = 0.6
+shader_parameter/wave_height = 0.5
+shader_parameter/texture_height = 0.5
+shader_parameter/color1 = Color(0.59, 0.761, 1, 1)
+shader_parameter/color2 = Color(0.274, 0.474, 0.98, 1)
+shader_parameter/color3 = Color(0.059, 0.389, 0.85, 1)
+shader_parameter/color4 = Color(0, 0.267, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wyvxq"]
+
+[node name="Node3D" type="Node3D" unique_id=493058432]
+
+[node name="SFX_particles" type="GPUParticles3D" parent="." unique_id=311576790]
+transform = Transform3D(1.405, 0, 0, 0, 0.878, 0, 0, 0, 1.91, -1.2210517, 2.000742, -4.3320446)
+visible = false
+amount = 100
+lifetime = 0.52
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_u2o4p")
+draw_pass_1 = SubResource("QuadMesh_wectl")
+
+[node name="SFX_particles2" type="GPUParticles3D" parent="." unique_id=1219149575]
+transform = Transform3D(1.405, 0, 0, 0, 0.878, 0, 0, 0, 1.91, -1.2210517, 2.000742, -4.3320446)
+amount = 100
+lifetime = 0.52
+explosiveness = 1.0
+local_coords = true
+draw_order = 3
+process_material = SubResource("ShaderMaterial_ejo3b")
+draw_pass_1 = SubResource("QuadMesh_wectl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1764360969]
+visible = false
+mesh = SubResource("BoxMesh_wyvxq")

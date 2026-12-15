@@ -1,0 +1,247 @@
+@tool
+extends DialogueSequence
+class_name DialogicBox
+## Your 3D dialogue box, played by a Dialogic timeline instead of the Events list.
+##
+## Dialogic does the STORY: lines, choices, conditions, variables, jumps, waits and signals, all
+## written in Dialogic's timeline editor (that's where branching trees live).
+## This box does the SHOWING, with everything the normal box has: typing, voice blips, speed-up,
+## point-to-advance and the entrance animation (it extends DialogueSequence, so it reuses them).
+##
+## How the two talk to each other:
+##   Dialogic -> box:  about_to_show_text + text_started (a line), question_shown (choices),
+##                     event_handled (a [wait] that hides the box), signal_event ([signal] lines)
+##   box -> Dialogic:  Text.text_finished when our typing is done (Dialogic's own 2D text would
+##                     normally say that), Inputs.handle_input() for "next",
+##                     Choices._on_choice_selected() when a choice button is clicked.
+## Only one DialogicBox should be in a scene at a time: Dialogic plays one timeline at once.
+
+const CHOICE_BUTTON_SCENE := preload("res://! PREFABS/dialogue_choice_button.tscn")
+const TAG_PATTERN := "\\[[^\\]]*\\]" # Dialogic's [pause], [color] etc. A Label3D can't show them.
+
+## Sent for every [signal arg="..."] line in the timeline, so scene scripts can react to it.
+signal dialogic_signal(argument: Variant)
+
+@export_group("Dialogic") # color: #816da7
+## The Dialogic timeline to play: its name in Dialogic, like "dialogic_vr_test".
+@export var timeline_name: String = ""
+## Start the timeline as soon as the box is ready. Leave off when a scene script starts it
+## (the dialogic test cutscene does, after VR has started and the player is facing the right way).
+@export var start_on_ready: bool = false
+## Dialogic speaker name -> your CharacterData display name, for when the two differ.
+## The voice comes from your CharacterData (the Characters autoload), like in the normal box.
+@export var voice_names: Dictionary[String, String] = {"Grandpa Cat": "Grandfather Cat"}
+## How far apart choice buttons are, and how far below the box's center the first one sits.
+@export var choice_spacing: float = 0.22
+@export var first_choice_height: float = -0.55
+
+var _tag_regex := RegEx.new()
+var _choices_showing := false
+var _choice_buttons: Array[Node3D] = []
+var _hidden_by_wait := false # true while a [wait] has the box hidden
+var _full_line := "" # the current line without tags, so an appended part ([n+]) can add onto it
+var _hide_after_next_line := -1.0 # seconds, set by a "Hide Box After Line" event (-1 = off)
+
+
+# The Events list belongs to the normal box: here the timeline replaces it, so hide it.
+func _validate_property(property: Dictionary) -> void:
+	super._validate_property(property)
+	if property.name == "events":
+		property.usage = PROPERTY_USAGE_NO_EDITOR
+
+
+func _ready() -> void:
+	if Engine.is_editor_hint():
+		return # editor: nothing to play or wire up
+	_tag_regex.compile(TAG_PATTERN)
+	add_to_group(&"dialogic_box") # how the Cafe Dialogic events (Beat, Hide Box After Line...) find this box
+	_hook_up_next_input() # point at the box + trigger (or trigger anywhere), same as the normal box
+	if voice_player == null: # a box with no Voice node: make one
+		voice_player = AudioStreamPlayer3D.new()
+		voice_player.name = "Voice"
+		add_child(voice_player)
+	if speaker_label:
+		speaker_label.text = ""
+	if dialogue_label:
+		dialogue_label.text = ""
+	visible = false # appears when the timeline starts
+
+	Dialogic.timeline_started.connect(_on_timeline_started)
+	Dialogic.timeline_ended.connect(_on_timeline_ended)
+	Dialogic.Text.about_to_show_text.connect(_on_about_to_show_text)
+	Dialogic.Text.text_started.connect(_on_text_started)
+	Dialogic.Choices.question_shown.connect(_on_question_shown)
+	Dialogic.Choices.choice_selected.connect(_on_choice_selected)
+	Dialogic.event_handled.connect(_on_event_handled)
+	Dialogic.signal_event.connect(_on_signal_event)
+
+	if Dialogic.current_timeline:
+		_on_timeline_started() # a timeline was already running before this box was ready
+	elif start_on_ready and not timeline_name.is_empty():
+		Dialogic.start_timeline(timeline_name)
+
+
+#region --------- TIMELINE ---------
+func _on_timeline_started() -> void:
+	_hidden_by_wait = false
+	visible = true
+	_play_entrance()
+
+
+func _on_timeline_ended() -> void:
+	_clear_choices()
+	visible = false
+	if speaker_label:
+		speaker_label.text = ""
+	if dialogue_label:
+		dialogue_label.text = ""
+	_on_dialogue_finished() # the normal box's "Scene Change After Dialogue" still works
+
+
+# [wait] hides the box while it waits (Dialogic's "Hide text" option, on by default), like a BEAT.
+# [wait_input] does NOT hide it here: it waits for a click, and you click by pointing at the box.
+func _on_event_handled(event: DialogicEvent) -> void:
+	if event is DialogicWaitEvent and (event as DialogicWaitEvent).hide_text:
+		_hidden_by_wait = true
+		visible = false
+
+
+func _on_signal_event(argument: Variant) -> void:
+	print("%s: Dialogic signal \"%s\"" % [name, argument])
+	dialogic_signal.emit(argument)
+#endregion ------------------------
+
+
+#region --------- LINES ---------
+# A new line is about to show: set the speaker's name and voice, and bring the box back if a
+# [wait] hid it.
+func _on_about_to_show_text(info: Dictionary) -> void:
+	var character := info.get("character") as DialogicCharacter
+	var speaker := Dialogic.Text.get_character_name_parsed(character) if character else ""
+	if speaker_label:
+		speaker_label.text = speaker
+	_use_voice_of(voice_names.get(speaker, speaker))
+	if _hidden_by_wait:
+		_hidden_by_wait = false
+		visible = true
+		if replay_entrance_after_beat:
+			_play_entrance()
+
+
+# Dialogic has the line ready: type it out with the normal box's typing (voice blips included).
+func _on_text_started(info: Dictionary) -> void:
+	var line := _tag_regex.sub(String(info.get("text", "")), "", true)
+	if info.get("append", false):
+		line = _full_line + line # an [n+] part adds onto the line already showing
+	_full_line = line
+	_type_line(line)
+	if _line_typed:
+		_on_line_typed.call_deferred() # nothing to type (no label): tell Dialogic right away
+
+
+# Our typing finished (on its own, or sped up). Dialogic is waiting to hear this: its own 2D text
+# node would normally say it, but our text is a Label3D, so we say it instead. Without this the
+# timeline would wait forever.
+func _on_line_typed() -> void:
+	_line_typed = true
+	Dialogic.current_state = DialogicGameHandler.States.IDLE
+	Dialogic.Text.text_finished.emit({"text": Dialogic.Text.dialog_text, "character": Dialogic.Text.speaker_identifier})
+	if _hide_after_next_line >= 0.0: # a "Hide Box After Line" event came before this line
+		_disappear_after(_hide_after_next_line) # not awaited: the line stays clickable meanwhile
+		_hide_after_next_line = -1.0
+	if _next_event_waits_for_item():
+		# Start waiting right away, with the line still showing, so the player can do it while
+		# reading, like the normal box. (This is Dialogic's "next" signal, sent for the player.)
+		Dialogic.Inputs.dialogic_action.emit.call_deferred()
+
+
+# Is the event after this line a "Wait For Item"? (Not for a line split into parts with [n]:
+# only its last part should start the wait, so those wait for a click as usual.)
+func _next_event_waits_for_item() -> bool:
+	var timeline_events: Array = Dialogic.current_timeline_events
+	var next := Dialogic.current_event_idx + 1
+	if next <= 0 or next >= timeline_events.size():
+		return false
+	var current = timeline_events[next - 1]
+	if current is DialogicTextEvent and "[n" in String(current.text):
+		return false
+	return timeline_events[next] is CafeWaitForItemEvent
+
+
+# "Next": from pointing at the box and pulling the trigger (or the trigger anywhere, if
+# Point To Advance is off).
+func advance() -> void:
+	if _in_beat:
+		return # during a Beat, presses do nothing
+	if _choices_showing:
+		return # choices are picked by pointing at a choice button, not the box
+	if not _line_typed:
+		# Still typing: the press speeds it up, and only a press after it finished moves on.
+		if _typing and _typing.is_valid():
+			_typing.set_speed_scale(maxf(speed_up_multiplier, 1.0))
+		return
+	Dialogic.Inputs.handle_input() # Dialogic's "next": moves on from a line or a [wait_input]
+#endregion ------------------------
+
+
+#region --------- CAFE EVENTS (called by addons/dialogic_additions/CafeEvents) ---------
+## Beat: hide the whole box for `seconds`, then bring it back. The Beat event awaits this.
+func play_beat(seconds: float, replay_entrance: bool) -> void:
+	_in_beat = true
+	visible = false
+	await get_tree().create_timer(maxf(seconds, 0.0)).timeout
+	if not is_inside_tree():
+		return # the scene changed while we were waiting
+	visible = true
+	_in_beat = false
+	if replay_entrance:
+		_play_entrance()
+
+
+## Hide Box After Line: once the next line finishes typing, hide the box `seconds` later.
+func hide_after_next_line(seconds: float) -> void:
+	_hide_after_next_line = maxf(seconds, 0.0)
+#endregion ------------------------
+
+
+#region --------- CHOICES ---------
+# Dialogic reached a question: make one pointable button per choice, under the box.
+func _on_question_shown(info: Dictionary) -> void:
+	_clear_choices()
+	_choices_showing = true
+	var holder: Node3D = dialogue_label.get_parent() if dialogue_label else self # DialogueDisplay
+	var slot := 0
+	for choice: Dictionary in info.get("choices", []):
+		if not choice.get("visible", true):
+			continue # a choice whose condition failed and is set to hide
+		var button := CHOICE_BUTTON_SCENE.instantiate()
+		holder.add_child(button)
+		button.position = Vector3(0.0, first_choice_height - choice_spacing * slot, 0.03)
+		button.set_text(_tag_regex.sub(String(choice.get("text", "")), "", true))
+		if choice.get("disabled", false):
+			button.label.modulate = Color(0.55, 0.55, 0.6, 0.6) # shown, but can't be picked
+		else:
+			button.chosen.connect(_on_choice_button_clicked.bind(choice))
+		_choice_buttons.append(button)
+		slot += 1
+
+
+# Dialogic's own choice buttons call _on_choice_selected when clicked. Ours are 3D, so we call it.
+# (If it's clicked in the first 0.2 s, Dialogic ignores it and the buttons simply stay up.)
+func _on_choice_button_clicked(_button_index: int, choice: Dictionary) -> void:
+	if _choices_showing:
+		Dialogic.Choices._on_choice_selected(choice)
+
+
+# Dialogic accepted a choice: the buttons go away and the chosen branch plays.
+func _on_choice_selected(_info: Dictionary) -> void:
+	_choices_showing = false
+	_clear_choices()
+
+
+func _clear_choices() -> void:
+	for button in _choice_buttons:
+		if is_instance_valid(button):
+			button.queue_free()
+	_choice_buttons.clear()
+#endregion ------------------------

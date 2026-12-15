@@ -9,8 +9,11 @@ no_depth_test = true
 shading_mode = 0
 albedo_texture = ExtResource("2_n63e6")
 billboard_mode = 1
+billboard_keep_scale = true
 
 [node name="Coin" type="Node3D" unique_id=1104507673]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
 
 [node name="HighlightRing" parent="." unique_id=1012408631 instance=ExtResource("1_thufi")]
 surface_material_override/0 = SubResource("StandardMaterial3D_qc6qs")
+script = null
