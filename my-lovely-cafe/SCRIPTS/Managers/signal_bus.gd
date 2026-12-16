@@ -21,6 +21,7 @@ signal start_desktop_mode()
 signal collect_cash()
 
 signal cash_collected()
+signal customer_exiting()
 
 func customer_starts_walking():
 	pass

@@ -260,9 +260,6 @@ transform = Transform3D(0.91266304, 0, 0.40871277, 0, 1, 0, -0.40871277, 0, 0.91
 [node name="tips_jar" parent="STATIONS" unique_id=1803464345 instance=ExtResource("28_bjn3d")]
 transform = Transform3D(0.9943119, 0, 0.106507026, 0, 1, 0, -0.106507026, 0, 0.9943119, -5.6498456, 1.0477661, -7.0582843)
 
-[node name="Customer" parent="STATIONS" unique_id=14940842 instance=ExtResource("10_xxbfb")]
-transform = Transform3D(-0.10681945, 0, -0.99427843, 0, 1, 0, 0.99427843, 0, -0.10681945, -4.842267, 0.006088257, -6.6241856)
-
 [node name="PROPS" type="Node" parent="." unique_id=390270501]
 
 [node name="GlassCup" parent="PROPS" unique_id=1911124857 instance=ExtResource("24_ucpmq")]
@@ -340,6 +337,7 @@ coffee = ExtResource("9_2yvj0")
 water = ExtResource("5_xxbfb")
 
 [node name="Cash Monay" parent="." unique_id=684365208 instance=ExtResource("46_n6j2y")]
+visible = false
 
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/LeftHand/LeftHand"]

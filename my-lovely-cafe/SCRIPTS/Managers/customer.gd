@@ -145,6 +145,7 @@ func _leave_happy():
 	#add points + 1 to customers served
 	SignalBus.item_profit_being_totalled.emit(desired_item.price)
 	$Customer/Skeleton3D/Collider.collision_layer = 0   # don't bump cups or the player on the way down
+	SignalBus.customer_exiting.emit()
 	var tween := create_tween()
 	tween.tween_property(self, "global_position:y", global_position.y - sink_depth, sink_time) \
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)   # tiny hop up, then down
