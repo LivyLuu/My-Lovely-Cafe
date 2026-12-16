@@ -15,6 +15,7 @@ func _ready() -> void:
 		decor_menu.hide()
 	if level_select:
 		level_select.hide()
+	SignalBus.alley_menu_on.connect(alley_menu)
 
 func _on_btn_start_pressed() -> void:
 	# check if there are previous saves and play
@@ -77,3 +78,6 @@ func _on_btn_cats_pressed() -> void:
 
 func _on_btn_shop_pressed() -> void:
 	$"Treat Store".show()
+
+func alley_menu() -> void:
+	$"Alley Menu".show()
