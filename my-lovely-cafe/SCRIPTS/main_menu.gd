@@ -73,3 +73,7 @@ func _on_btn_cats_pressed() -> void:
 	# show cat select menu
 	# u get to place cats !
 	pass # Replace with function body.
+
+
+func _on_btn_shop_pressed() -> void:
+	$"Treat Store".show()
