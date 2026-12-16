@@ -5,9 +5,7 @@ extends Timer
 @export var contents: ItemContainer
 @export var spill_angle: float = 70.0   # degrees of tilt before it pours out
 @export var spill_per_tick: int = 25    # how much drains each tick (Timer Wait Time = 1s)
-
-
-@onready var spill: MeshInstance3D = $Spill
+@export var spill: MeshInstance3D
 
 var amount_left: int = 0
 var spill_mat: ShaderMaterial
