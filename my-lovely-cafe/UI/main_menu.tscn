@@ -415,12 +415,11 @@ horizontal_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="Alley Menu/Control/MarginContainer" unique_id=1283903054]
 layout_mode = 2
-theme_override_constants/margin_top = 36
+theme_override_constants/margin_top = 37
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Alley Menu/Control/MarginContainer/MarginContainer" unique_id=1175812164]
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
-theme_override_constants/separation = 5
 alignment = 1
 
 [node name="TabContainer" type="TabContainer" parent="Alley Menu/Control/MarginContainer/MarginContainer/VBoxContainer" unique_id=941997559]
@@ -431,17 +430,16 @@ tab_alignment = 1
 current_tab = 0
 
 [node name="All" type="TabBar" parent="Alley Menu/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=1192614858]
-custom_minimum_size = Vector2(0, 137.1)
+custom_minimum_size = Vector2(0, 168.14)
 layout_mode = 2
 metadata/_tab_index = 0
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Alley Menu/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All" unique_id=737258587]
 custom_minimum_size = Vector2(0, 137.1)
 layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.5
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -694,7 +692,7 @@ size_flags_vertical = 3
 
 [node name="Treats" type="TabBar" parent="Alley Menu/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=723702097]
 visible = false
-custom_minimum_size = Vector2(0, 137.1)
+custom_minimum_size = Vector2(0, 168.14)
 layout_mode = 2
 metadata/_tab_index = 1
 
@@ -956,17 +954,16 @@ size_flags_vertical = 3
 
 [node name="Toys" type="TabBar" parent="Alley Menu/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=1448749910]
 visible = false
-custom_minimum_size = Vector2(0, 137.1)
+custom_minimum_size = Vector2(0, 168.14)
 layout_mode = 2
 metadata/_tab_index = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Alley Menu/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Toys" unique_id=149186640]
 custom_minimum_size = Vector2(0, 137.1)
 layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.5
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -1219,17 +1216,16 @@ size_flags_vertical = 3
 
 [node name="Traps" type="TabBar" parent="Alley Menu/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=1485408125]
 visible = false
-custom_minimum_size = Vector2(0, 137.1)
+custom_minimum_size = Vector2(0, 168.14)
 layout_mode = 2
 metadata/_tab_index = 3
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Alley Menu/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Traps" unique_id=2063625071]
 custom_minimum_size = Vector2(0, 137.1)
 layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.5
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -1480,13 +1476,6 @@ layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 3
 
-[node name="btn_quit" type="Button" parent="Alley Menu/Control/MarginContainer/MarginContainer/VBoxContainer" unique_id=821135130]
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "Quit
-
-"
-
 [node name="btn_settings" type="Button" parent="Alley Menu/Control" unique_id=1894589105]
 layout_mode = 1
 anchors_preset = 1
@@ -1498,9 +1487,15 @@ grow_horizontal = 0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_8ovlg")
 text = "⚙️"
 
+[node name="btn_back_to_main_menu" type="Button" parent="Alley Menu/Control" unique_id=1014510581]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_8ovlg")
+text = "🢀"
+
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/btn_start" to="." method="_on_btn_start_pressed"]
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/btn_level_select" to="." method="_on_btn_level_select_pressed"]
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/btn_new_game" to="." method="_on_btn_new_game_pressed"]
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/btn_exit" to="." method="_on_btn_exit_pressed"]
 [connection signal="pressed" from="Level Select/Control/btn_back_to_main_menu" to="." method="_on_btn_back_to_main_menu_pressed"]
-[connection signal="pressed" from="Alley Menu/Control/MarginContainer/MarginContainer/VBoxContainer/btn_quit" to="." method="_on_btn_quit_pressed"]
