@@ -25,7 +25,9 @@
 "Grandpa Cat": Cool you can push a button
 [hide_after_line]
 "Grandpa Cat": Now we know you're not completely incompetent
+[scene_trigger nodes="["UI/arrow_checkout"]"]
 [wait_for_item item="STATIONS/Cash Register" wait_for="button_pressed"]
+[scene_trigger type="hide" nodes="["UI/arrow_checkout"]"]
 "Grandpa Cat": Let's actually try and make something now
 yada yada heres how to do the next thing
 [scene_trigger type="move" character="CATS/Grandpa [CAT]" markers="["Grandpa_path/Marker3D"]" walk_animation="idle" end_animation="Sit" flip="true"]
@@ -37,16 +39,16 @@ yada yada heres how to do the next thing
 [beat]
 [scene_trigger type="animation" target="CATS/Grandpa [CAT]" animation="Sit" loop="true"]
 "Grandpa Cat": actually just kidding
-"Grandpa Cat": Livy has only made so many items to sell and im assuming you don't find pouring water isn't that entertaining
-- Yes! I love pouring water!
+"Grandpa Cat": Livy has only made so many items to sell and im assuming you don't find pouring water that entertaining
+- Yes! I love pouring water! | [side="true"]
 	"Grandpa Cat": *Sigh*
 	[scene_trigger nodes="["UI/arrow_to_sink"]"]
 	[scene_trigger nodes="["UI/SFX_Highlight_Sink_pour"]"]
-	"Grandpa Cat": I'm sure you can figure it out
 	[hide_after_line]
-	[scene_trigger type="signal" signal="start_day"]
+	"Grandpa Cat": I'm sure you can figure it out
 	[scene_trigger type="signal" signal="start_selling_water"]
+	[scene_trigger type="signal" signal="start_day"]
 	[wait_for_item item="ENVIRONMENT/Counter" wait_for="button_pressed"]
-- Let's close up.
+- Let's close up. | [side="true"]
 "Grandpa Cat": Great.
 "Grandpa Cat": See that space behind you? Go ahead and give it a click when you're ready to move on.

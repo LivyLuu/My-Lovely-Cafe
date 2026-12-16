@@ -5,6 +5,7 @@ extends DialogicIndexer
 
 
 func _get_events() -> Array:
+	_put_cafe_choice_first()
 	return [
 		# Quick-add buttons, one per Scene Trigger type (in this order in the button list).
 		# They save as a plain Scene Trigger, see cafe_trigger_shortcut.gd.
@@ -22,3 +23,20 @@ func _get_events() -> Array:
 		this_folder.path_join("event_beat.gd"),
 		this_folder.path_join("event_hide_after_line.gd"),
 	]
+
+
+# Swaps in our Choice event (Dialogic's, plus the "Options on side" checkbox) without editing
+# Dialogic. Dialogic reads a timeline line with the first event in its list that says "that's
+# mine", so ours goes right in front of Dialogic's own Choice. Dialogic's stays in the list (its
+# settings page looks for it), but without a button, so there's only one Choice button.
+# This runs while Dialogic fills that list: its own events are already in, ours are next.
+func _put_cafe_choice_first() -> void:
+	var events := DialogicResourceUtil.event_cache
+	for event in events:
+		if event is CafeChoiceEvent:
+			return # already swapped
+	for i in events.size():
+		if events[i] is DialogicChoiceEvent:
+			events[i].disable_editor_button = true
+			events.insert(i, CafeChoiceEvent.new())
+			return

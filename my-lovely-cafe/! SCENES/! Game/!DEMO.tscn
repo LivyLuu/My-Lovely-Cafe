@@ -173,7 +173,11 @@ area_mask = 0
 [node name="OrderBubble" parent="UI" unique_id=1264647642 instance=ExtResource("12_1rbtn")]
 
 [node name="UI_arrow" parent="UI" unique_id=1303081267 instance=ExtResource("19_o2bab")]
-transform = Transform3D(0.96669394, 0, -0.25593507, 0, 1, 0, -0.25593507, 0, -0.96669394, -6.356077, 1.2991782, -8.307959)
+transform = Transform3D(0.96669394, 0, -0.25593507, 0, 1, 0, -0.25593507, 0, -0.96669394, -6.075968, 1.3903748, -8.307959)
+visible = false
+
+[node name="arrow_checkout" parent="UI" unique_id=923486045 instance=ExtResource("19_o2bab")]
+transform = Transform3D(0.7818013, 0.61862093, 0.07807313, 0.09038454, 0.011454103, -0.99584085, 0.6169423, -0.7856061, 0.04695894, -5.858749, 1.5180653, -6.443101)
 visible = false
 
 [node name="SFX_Mission_Highlight" parent="UI" unique_id=490856743 instance=ExtResource("21_ajckq")]
@@ -310,6 +314,7 @@ voice_names = Dictionary[String, String]({
 })
 choice_spacing = 0.22
 first_choice_height = -0.55
+side_choice_distance = 2.2
 dialogue_entrance = &"fade_in_bottom"
 replay_entrance_after_beat = true
 next_scene = ExtResource("1_j8ey5")

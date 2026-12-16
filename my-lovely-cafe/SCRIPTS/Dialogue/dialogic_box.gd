@@ -36,6 +36,9 @@ signal dialogic_signal(argument: Variant)
 ## How far apart choice buttons are, and how far below the box's center the first one sits.
 @export var choice_spacing: float = 0.22
 @export var first_choice_height: float = -0.55
+## For questions with "Options on side" ticked in Dialogic: how far right of the box's center the
+## choice buttons are. The box reaches about 1.4 to the right and a button is 1.42 wide.
+@export var side_choice_distance: float = 2.2
 
 var _tag_regex := RegEx.new()
 var _choices_showing := false
@@ -229,25 +232,44 @@ func hide_after_next_line(seconds: float) -> void:
 
 
 #region --------- CHOICES ---------
-# Dialogic reached a question: make one pointable button per choice, under the box.
+# Dialogic reached a question: make one pointable button per choice, under the box, or stacked to
+# the right of it if "Options on side" is ticked on one of the choices.
 func _on_question_shown(info: Dictionary) -> void:
 	_clear_choices()
 	_choices_showing = true
 	var holder: Node3D = dialogue_label.get_parent() if dialogue_label else self # DialogueDisplay
-	var slot := 0
-	for choice: Dictionary in info.get("choices", []):
-		if not choice.get("visible", true):
-			continue # a choice whose condition failed and is set to hide
+	# Leave out choices whose condition failed and that are set to hide.
+	var choices: Array = info.get("choices", []).filter(func(choice): return choice.get("visible", true))
+	var on_side := _wants_options_on_side(info)
+	for slot in choices.size():
+		var choice: Dictionary = choices[slot]
 		var button := CHOICE_BUTTON_SCENE.instantiate()
 		holder.add_child(button)
-		button.position = Vector3(0.0, first_choice_height - choice_spacing * slot, 0.03)
+		button.position = _choice_position(slot, choices.size(), on_side)
 		button.set_text(_tag_regex.sub(String(choice.get("text", "")), "", true))
 		if choice.get("disabled", false):
 			button.label.modulate = Color(0.55, 0.55, 0.6, 0.6) # shown, but can't be picked
 		else:
 			button.chosen.connect(_on_choice_button_clicked.bind(choice))
 		_choice_buttons.append(button)
-		slot += 1
+
+
+# The "Options on side" checkbox (event_choice_on_side.gd) arrives as "side" in a choice's info.
+# One ticked choice is enough for the whole question.
+func _wants_options_on_side(info: Dictionary) -> bool:
+	for choice: Dictionary in info.get("choices", []):
+		if str(choice.get("side", "false")) == "true":
+			return true
+	return false
+
+
+# Where choice number `slot` (0 = the first) goes, measured from the middle of the box.
+func _choice_position(slot: int, count: int, on_side: bool) -> Vector3:
+	if not on_side:
+		return Vector3(0.0, first_choice_height - choice_spacing * slot, 0.03) # under the box
+	# To the right: the stack is centered on the box, so it grows up and down evenly.
+	var top := choice_spacing * (count - 1) / 2.0
+	return Vector3(side_choice_distance, top - choice_spacing * slot, 0.03)
 
 
 # Dialogic's own choice buttons call _on_choice_selected when clicked. Ours are 3D, so we call it.

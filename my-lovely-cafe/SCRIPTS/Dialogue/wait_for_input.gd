@@ -9,8 +9,8 @@ enum WaitFor { PICKED_UP, MOVED, BUTTON_PRESSED }
 ## Picked Up: for XR Tools pickables (like GlassPickup). Uses the item's own picked_up signal,
 ##   so it costs nothing while waiting.
 ## Moved: for anything. Checks once a frame whether the item has moved Move Distance from where it was.
-## Button Pressed: for XR Tools area buttons (like the coffee maker's). Uses the button's own
-##   button_pressed signal, so it costs nothing while waiting.
+## Button Pressed: for XR Tools area buttons (like the coffee maker's) and hold buttons (like the
+##   sink's knobs). Uses the button's own signal, so it costs nothing while waiting.
 @export var wait_for: WaitFor = WaitFor.PICKED_UP:
 	set(value):
 		wait_for = value
@@ -22,6 +22,8 @@ enum WaitFor { PICKED_UP, MOVED, BUTTON_PRESSED }
 ## How far (in meters) the item has to move to count. A bit above 0, so physics settling or a
 ## wobble doesn't count as the player moving it.
 @export var move_distance: float = 0.05
+
+signal _a_hold_button_pressed # any of the hold buttons we're waiting on was pressed
 
 
 func _validate_property(property: Dictionary) -> void:
@@ -40,11 +42,19 @@ func wait_until_done(from: Node) -> void:
 
 	if wait_for == WaitFor.BUTTON_PRESSED:
 		var button := find_button(target)
-		if button == null:
-			push_warning("WaitForInput: there's no XR Tools area button in %s, so not waiting" % target.name)
+		if button:
+			if not button.pressed: # already being pressed = nothing to wait for
+				await button.button_pressed # pauses here until the button sends the signal
 			return
-		if not button.pressed: # already being pressed = nothing to wait for
-			await button.button_pressed # pauses here until the button sends the signal
+		var hold_buttons := find_hold_buttons(target)
+		if hold_buttons.is_empty():
+			push_warning("WaitForInput: there's no area button or hold button in %s, so not waiting" % target.name)
+			return
+		# await can only wait for ONE signal, and the sink has two knobs. So every knob passes its
+		# press on to our own signal, and we wait for that one: whichever is pressed first counts.
+		for hold_button in hold_buttons:
+			hold_button.pressed.connect(_a_hold_button_pressed.emit, CONNECT_ONE_SHOT)
+		await _a_hold_button_pressed
 		return
 
 	if wait_for == WaitFor.PICKED_UP:
@@ -81,3 +91,12 @@ func find_button(target: Node) -> XRToolsInteractableAreaButton:
 		return target
 	var inside := target.find_children("*", "XRToolsInteractableAreaButton", true, false)
 	return inside[0] as XRToolsInteractableAreaButton if inside else null
+
+
+# The hold-your-hand-here buttons (like the sink's knobs): the one that was dragged in, or all of
+# the ones inside whatever was dragged in. HandHoldButton is built on XRToolsHoldButton, so this
+# finds both kinds.
+func find_hold_buttons(target: Node) -> Array[Node]:
+	if target is XRToolsHoldButton:
+		return [target]
+	return target.find_children("*", "XRToolsHoldButton", true, false)
