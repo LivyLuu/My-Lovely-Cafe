@@ -17,7 +17,9 @@ render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabl
 
 group_uniforms burst;
 // 0 = nothing, 1 = finished. Animate this.
-uniform float progress : hint_range(0.0, 1.0) = 0.4;
+uniform float manual_progress : hint_range(0.0, 1.0) = 0.4;
+uniform bool auto_play = true;
+uniform float loop_seconds : hint_range(0.2, 10.0) = 1.5;
 // Number of rings that rise.
 uniform float ring_count : hint_range(1.0, 5.0) = 3.0;
 // Thickness of each ring as a fraction of the height.
@@ -51,6 +53,7 @@ float lu_wrap_noise(vec2 p, float period) {
 }
 
 void fragment() {
+	float progress = auto_play ? fract(TIME / loop_seconds) : manual_progress;
 	float h = clamp(1.0 - UV.y, 0.0, 1.0);
 	float env = smoothstep(0.0, 0.12, progress) * (1.0 - smoothstep(0.72, 1.0, progress));
 	// 0 while the burst is whole, 1 while it comes apart at the end.

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bhel0vjs4vr4"]
 
 [ext_resource type="PackedScene" uid="uid://d4gcwohwc36o8" path="res://ASSETS/3D/UI/teleport.fbx" id="1_wrlxk"]
-[ext_resource type="Script" uid="uid://b08roeyoo7h1" path="res://SCRIPTS/Navigation/teleport_to_area.gd" id="2_0fsyd"]
 [ext_resource type="Shader" uid="uid://c4oagy7h2lmaa" path="res://SCRIPTS/Shaders/mission.gdshader" id="2_pcrjb"]
 [ext_resource type="Shader" uid="uid://jw7rjsi38yt6" path="res://SCRIPTS/Shaders/ui/teleport_effect.gdshader" id="3_pcrjb"]
+[ext_resource type="Script" uid="uid://kvinnnlf8jeo" path="res://addons/godot-xr-tools/click_to_teleport.gd" id="5_0b48b"]
 [ext_resource type="PackedScene" uid="uid://dpy1eg3i331se" path="res://addons/godot-xr-tools/objects/teleport_area.tscn" id="5_y7hhf"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0fsyd"]
@@ -28,21 +28,22 @@ height = 4.099
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y7hhf"]
 render_priority = 0
 shader = ExtResource("3_pcrjb")
-shader_parameter/progress = 0.170000008075
-shader_parameter/ring_count = 3.0
+shader_parameter/manual_progress = 0.4
+shader_parameter/auto_play = true
+shader_parameter/loop_seconds = 1.5
+shader_parameter/ring_count = 1.5650000268375
 shader_parameter/ring_width = 0.06
 shader_parameter/streaks = 0.7
 shader_parameter/sparkles = 0.8
 shader_parameter/seed = 0.0
 shader_parameter/color_main = Color(1, 0.7, 0.15, 1)
 shader_parameter/color_hot = Color(1, 0.97, 0.8, 1)
-shader_parameter/intensity = 2.5
+shader_parameter/intensity = 3.4100001619749998
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_y7hhf"]
 height = 1.5
 
 [node name="Click to Teleport" unique_id=490856743 instance=ExtResource("1_wrlxk")]
-script = ExtResource("2_0fsyd")
 
 [node name="TeleportArea" parent="." index="0" unique_id=900224177 instance=ExtResource("5_y7hhf")]
 
@@ -51,13 +52,13 @@ visible = false
 surface_material_override/0 = SubResource("ShaderMaterial_0fsyd")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." index="2" unique_id=1603312650]
-transform = Transform3D(1, 0, 0, 0, 0.18418092, 0, 0, 0, 1, 0, 0.3747487, 0)
+transform = Transform3D(1, 0, 0, 0, 0.3684954, 0, 0, 0, 1, 0, 0.7751628, 0)
 mesh = SubResource("CylinderMesh_0fsyd")
 surface_material_override/0 = SubResource("ShaderMaterial_y7hhf")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." index="3" unique_id=741019031]
-collision_layer = 0
-collision_mask = 1048576
+collision_layer = 1048576
+script = ExtResource("5_0b48b")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=934043247]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
