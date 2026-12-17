@@ -55,3 +55,4 @@ yada yada heres how to do the next thing
 - Let's close up. | [side="true"]
 "Grandpa Cat": Great.
 "Grandpa Cat": See that space behind you? Go ahead and give it a click when you're ready to move on.
+[scene_trigger nodes="["STATIONS/teleport"]"]

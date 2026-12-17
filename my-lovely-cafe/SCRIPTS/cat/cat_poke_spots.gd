@@ -36,9 +36,7 @@ func _on_leye_collide_body_entered(body: Node3D) -> void:
 
 func _on_head_collide_body_exited(body: Node3D) -> void:
 	print("no longer petting head")
-	$"../HeadPatLookWiggle".active = false
-	$"../LookAtModifier3D".active = true
-	$"../LookAtModifier3D2".active = true
+
 
 func _on_r_eye_collide_body_exited(body: Node3D) -> void:
 	print("no longer poking R eye")

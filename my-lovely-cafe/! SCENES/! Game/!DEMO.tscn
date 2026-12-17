@@ -265,6 +265,7 @@ transform = Transform3D(0.9943119, 0, 0.106507026, 0, 1, 0, -0.106507026, 0, 0.9
 
 [node name="teleport" parent="STATIONS" unique_id=1471535046 instance=ExtResource("28_7t36e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.108089, 0.008818328, -4.431837)
+visible = false
 
 [node name="TeleportArea" parent="STATIONS/teleport" index="0" unique_id=900224177 node_paths=PackedStringArray("target", "player_body_imported")]
 target = NodePath("../../../TeleportTarget")
