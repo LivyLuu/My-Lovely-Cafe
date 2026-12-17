@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://cn0wbb2lk0s22" path="res://addons/dialogic/Modules/Choice/ui_choice_end.tscn" id="1_end"]
+[ext_resource type="Script" path="res://addons/dialogic_additions/CafeEvents/cafe_choice_end.gd" id="2_script"]
+
+[node name="Choice_End" instance=ExtResource("1_end")]
+script = ExtResource("2_script")

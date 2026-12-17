@@ -19,6 +19,7 @@ func _get_events() -> Array:
 		# Keep it after the quick-add ones: Dialogic's text editor uses the last event it finds
 		# for a shortcode, and that should be this one.
 		this_folder.path_join("event_scene_trigger.gd"),
+		this_folder.path_join("event_scene_change.gd"),
 		this_folder.path_join("event_wait_for_item.gd"),
 		this_folder.path_join("event_beat.gd"),
 		this_folder.path_join("event_hide_after_line.gd"),

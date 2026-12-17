@@ -56,3 +56,6 @@ yada yada heres how to do the next thing
 "Grandpa Cat": Great.
 "Grandpa Cat": See that space behind you? Go ahead and give it a click when you're ready to move on.
 [scene_trigger nodes="["STATIONS/teleport"]"]
+[wait_for_item item="STATIONS/teleport" wait_for="button_pressed"]
+[scene_change wait="true" seconds="9.0"]
+[background scene="res://! SCENES/! Game/Back Alley/Back Alley.tscn" fade="0.0"]

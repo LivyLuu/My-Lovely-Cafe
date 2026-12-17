@@ -9,8 +9,9 @@ enum WaitFor { PICKED_UP, MOVED, BUTTON_PRESSED }
 ## Picked Up: for XR Tools pickables (like GlassPickup). Uses the item's own picked_up signal,
 ##   so it costs nothing while waiting.
 ## Moved: for anything. Checks once a frame whether the item has moved Move Distance from where it was.
-## Button Pressed: for XR Tools area buttons (like the coffee maker's) and hold buttons (like the
-##   sink's knobs). Uses the button's own signal, so it costs nothing while waiting.
+## Button Pressed: for XR Tools area buttons (like the coffee maker's), hold buttons (like the
+##   sink's knobs), and things you click with the hand pointer (like the teleporter). Uses their
+##   own signals, so it costs nothing while waiting.
 @export var wait_for: WaitFor = WaitFor.PICKED_UP:
 	set(value):
 		wait_for = value
@@ -23,7 +24,7 @@ enum WaitFor { PICKED_UP, MOVED, BUTTON_PRESSED }
 ## wobble doesn't count as the player moving it.
 @export var move_distance: float = 0.05
 
-signal _a_hold_button_pressed # any of the hold buttons we're waiting on was pressed
+signal _something_pressed # any of the things we're waiting on was pressed or clicked
 
 
 func _validate_property(property: Dictionary) -> void:
@@ -46,15 +47,24 @@ func wait_until_done(from: Node) -> void:
 			if not button.pressed: # already being pressed = nothing to wait for
 				await button.button_pressed # pauses here until the button sends the signal
 			return
+		# await can only wait for ONE signal, and the sink has two knobs. So everything that counts
+		# passes its press on to our own signal, and we wait for that one: the first press counts.
 		var hold_buttons := find_hold_buttons(target)
-		if hold_buttons.is_empty():
-			push_warning("WaitForInput: there's no area button or hold button in %s, so not waiting" % target.name)
+		if hold_buttons:
+			for hold_button in hold_buttons:
+				hold_button.pressed.connect(_something_pressed.emit, CONNECT_ONE_SHOT)
+			await _something_pressed
 			return
-		# await can only wait for ONE signal, and the sink has two knobs. So every knob passes its
-		# press on to our own signal, and we wait for that one: whichever is pressed first counts.
-		for hold_button in hold_buttons:
-			hold_button.pressed.connect(_a_hold_button_pressed.emit, CONNECT_ONE_SHOT)
-		await _a_hold_button_pressed
+		var clickables := find_clickables(target)
+		if clickables:
+			for body in clickables:
+				body.connect(&"pointer_event", _on_pointer_event)
+			await _something_pressed
+			for body in clickables:
+				if is_instance_valid(body): # it may be gone by now
+					body.disconnect(&"pointer_event", _on_pointer_event)
+			return
+		push_warning("WaitForInput: there's nothing to press or click in %s, so not waiting" % target.name)
 		return
 
 	if wait_for == WaitFor.PICKED_UP:
@@ -100,3 +110,19 @@ func find_hold_buttons(target: Node) -> Array[Node]:
 	if target is XRToolsHoldButton:
 		return [target]
 	return target.find_children("*", "XRToolsHoldButton", true, false)
+
+
+# The things you click with the hand pointer (like the teleporter): the one that was dragged in,
+# and the ones inside it. XR Tools tells a body about clicks through a "pointer_event" signal, so
+# any body that has one counts. That includes bodies with a Clickable under them.
+# Only physics bodies: the pointer goes through Area3Ds, so waiting on one would never end.
+func find_clickables(target: Node) -> Array[Node]:
+	var bodies: Array[Node] = [target]
+	bodies.append_array(target.find_children("*", "PhysicsBody3D", true, false))
+	return bodies.filter(func(body): return body is PhysicsBody3D and body.has_signal(&"pointer_event"))
+
+
+# Pointing at something sends events too, so only the trigger pull counts.
+func _on_pointer_event(event: XRToolsPointerEvent) -> void:
+	if event.event_type == XRToolsPointerEvent.Type.PRESSED:
+		_something_pressed.emit()
