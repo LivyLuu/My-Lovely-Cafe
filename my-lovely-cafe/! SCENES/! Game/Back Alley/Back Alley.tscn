@@ -10,12 +10,13 @@
 [ext_resource type="PackedScene" uid="uid://uexyammaps33" path="res://! SCENES/! Game/xr_origin.tscn" id="9_6fkgs"]
 [ext_resource type="Shader" uid="uid://krbqhh4icjhm" path="res://SCRIPTS/Shaders/rain_droplet_shader_2.gdshader" id="10_5tsti"]
 [ext_resource type="Material" path="res://addons/godot-xr-tools/materials/pointer.tres" id="10_sgid1"]
-[ext_resource type="PackedScene" uid="uid://btptdtxyuqfhl" path="res://! PREFABS/Cats/shadow [CAT].tscn" id="11_6qld3"]
 [ext_resource type="PackedScene" uid="uid://c73e8pdrenosw" path="res://! PREFABS/Environment/Outdoor/alley.tscn" id="12_sladx"]
 [ext_resource type="PackedScene" uid="uid://cuxgpxjcippuj" path="res://! PREFABS/Cats/grandpa[CAT].tscn" id="13_h1w4f"]
 [ext_resource type="PackedScene" uid="uid://bcddmwrun5bab" path="res://! PREFABS/Cats/Kyo[CAT].tscn" id="14_jc7lf"]
 [ext_resource type="PackedScene" uid="uid://bn3p0xk3hfxqr" path="res://! PREFABS/Environment/Interior/backroom.tscn" id="17_335j7"]
+[ext_resource type="PackedScene" uid="uid://cglvgtaw54rp" path="res://! PREFABS/Items/Treats/starter_treat.tscn" id="19_un2do"]
 [ext_resource type="Shader" uid="uid://cr15ldcsf7un2" path="res://SCRIPTS/Shaders/rain.gdshader" id="20_rain"]
+[ext_resource type="PackedScene" uid="uid://bonlrqxudpgmw" path="res://! PREFABS/UI/mission_highlight.tscn" id="20_ruh7c"]
 [ext_resource type="Shader" uid="uid://nhigdd1i5du6" path="res://SCRIPTS/Shaders/rain_splash.gdshader" id="21_splash"]
 [ext_resource type="Shader" uid="uid://csuwjlfwcufvm" path="res://SCRIPTS/Shaders/rain_droplet.gdshader" id="22_droplet"]
 
@@ -197,13 +198,15 @@ shader_parameter/wet_roughness = 0.15
 shader_parameter/ring_glow = 0.01600000076
 shader_parameter/glow_color = Color(0.7, 0.85, 1, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_h1w4f"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_w67h8"]
+top_radius = 0.26
+bottom_radius = 0.26
 
 [node name="!Start" type="Node3D" unique_id=1824626723]
 script = ExtResource("1_357oh")
 
 [node name="XROrigin3D" parent="." unique_id=1179157175 instance=ExtResource("9_6fkgs")]
-transform = Transform3D(-0.026996985, 0, -0.9996355, 0, 1, 0, 0.9996355, 0, -0.026996985, 0.86837506, 0, -18.647053)
+transform = Transform3D(-0.53141326, 0, 0.8471127, 0, 1, 0, -0.8471127, 0, -0.53141326, 0.86837506, 0, -18.647053)
 
 [node name="MovementDirect" parent="XROrigin3D/LeftHand" parent_id_path=PackedInt32Array(1179157175, 926970644) index="1" unique_id=381327802]
 enabled = false
@@ -350,9 +353,6 @@ transform = Transform3D(13.090668, 0, 0, 0, 1, 0, 0, 0, 8.811659, 2.507021, 0.20
 mesh = SubResource("PlaneMesh_u77bx")
 surface_material_override/0 = SubResource("ShaderMaterial_ri0jq")
 
-[node name="Shadow [CAT]" parent="ENVIRONMENT/Rain" unique_id=81972877 instance=ExtResource("11_6qld3")]
-transform = Transform3D(-0.52240926, 0, -0.8526949, 0, 1, 0, 0.8526949, 0, -0.52240926, 4.488933, 0.011207221, 0.068574905)
-
 [node name="Alley" parent="." unique_id=1607737679 instance=ExtResource("12_sladx")]
 appearance = {
 "Open": {
@@ -362,16 +362,22 @@ appearance = {
 }
 
 [node name="Grandpa [CAT]" parent="." unique_id=1193229934 instance=ExtResource("13_h1w4f")]
-transform = Transform3D(-0.63282686, 0, -0.77429324, 0, 1, 0, 0.77429324, 0, -0.63282686, 2.7613473, 0.0112074595, -17.893627)
+transform = Transform3D(-0.28858075, 0, 0.95745564, 0, 1, 0, -0.95745564, 0, -0.28858075, -0.25541958, 1.1354386, -17.791836)
 starting_animation = "Sit"
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1097085610]
-transform = Transform3D(0.703094, 0, 0.45675638, 0, 0.17509836, 0, -0.36100003, 0, 0.8895918, 3.768759, 0.09671795, -19.041035)
-mesh = SubResource("BoxMesh_h1w4f")
 
 [node name="Kyo [CAT]" parent="." unique_id=1314899035 instance=ExtResource("14_jc7lf")]
 transform = Transform3D(0.5190269, 0, -0.8547579, 0, 1, 0, 0.8547579, 0, 0.5190269, 3.7476234, 0.011207221, -19.02548)
 starting_animation = "Sleep"
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=3189813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2929411, 0, -17.832254)
+mesh = SubResource("CylinderMesh_w67h8")
+
+[node name="Starter Treat" parent="." unique_id=303895950 instance=ExtResource("19_un2do")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2818081, 1.0843682, -17.846254)
+
+[node name="Start Treat Highlight UI" parent="." unique_id=490856743 instance=ExtResource("20_ruh7c")]
+transform = Transform3D(0.13, 0, 0, 0, 0.13, 0, 0, 0, 0.13, 1.2804613, 1.0197614, -17.842005)
 
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/LeftHand/LeftHand"]
