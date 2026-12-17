@@ -35,6 +35,12 @@ uniform vec4 color_main : source_color = vec4(1.0, 0.7, 0.15, 1.0);
 uniform vec4 color_hot : source_color = vec4(1.0, 0.97, 0.8, 1.0);
 uniform float intensity : hint_range(0.0, 8.0) = 2.5;
 
+group_uniforms calm_circle;
+// Which state: 0 = the burst, 1 = the calm circle on the floor. In between blends the two.
+uniform float calm : hint_range(0.0, 1.0) = 0.0;
+// How fast the calm circle flows.
+uniform float flow_speed : hint_range(0.0, 2.0) = 0.35;
+
 float lu_hash(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
 	p3 += dot(p3, p3.yzx + 33.33);
@@ -50,6 +56,32 @@ float lu_wrap_noise(vec2 p, float period) {
 	float x1 = mod(i.x + 1.0, period);
 	return mix(mix(lu_hash(vec2(x0, i.y)), lu_hash(vec2(x1, i.y)), f.x),
 			mix(lu_hash(vec2(x0, i.y + 1.0)), lu_hash(vec2(x1, i.y + 1.0)), f.x), f.y);
+}
+
+// The calm state: a soft ring on the floor with light drifting around inside it.
+// A Godot cylinder keeps its bottom lid in the lower right quarter of the UVs, as a circle
+// around (0.75, 0.75), and its sides in the upper half. So we can draw on just the floor.
+float calm_light(vec2 uv, float side) {
+	float t = TIME * flow_speed;
+	if (uv.y <= 0.5) {
+		// The sides: only a low haze right above the floor.
+		float height = 1.0 - uv.y * 2.0;
+		float haze = lu_wrap_noise(vec2(uv.x * 12.0 + t, t * 1.5), 12.0);
+		return exp(-height * 22.0) * haze * 0.35 * side; // side: fades out at the edges
+	}
+	if (uv.x < 0.5) {
+		return 0.0; // the top lid
+	}
+	vec2 p = (uv - vec2(0.75)) * 4.0; // -1 to 1 across the floor circle
+	float dist = length(p);
+	float around = atan(p.y, p.x) / TAU + 0.5; // 0 to 1 once around
+	float wobble = lu_wrap_noise(vec2(around * 8.0 + t, dist * 2.0 - t), 8.0) - 0.5;
+	float ring = exp(-pow((dist - 0.82 + wobble * 0.10) / 0.06, 2.0));
+	// Two layers of light swirling opposite ways.
+	float swirl = lu_wrap_noise(vec2((around + dist * 0.45) * 9.0 - t * 1.3, dist * 3.0 - t), 9.0)
+			* lu_wrap_noise(vec2((around - dist * 0.30) * 6.0 + t, dist * 4.0 - t * 1.4), 6.0);
+	float inside = smoothstep(0.95, 0.60, dist) * smoothstep(0.05, 0.45, dist);
+	return ring * (0.45 + wobble * 0.5) + smoothstep(0.08, 0.75, swirl) * inside * 0.45;
 }
 
 void fragment() {
@@ -96,6 +128,8 @@ void fragment() {
 	float frayed = mix(1.0, smoothstep(0.34, 0.82, grain), late);
 	float v = (rings * 1.6 + st * 1.2 + sp * 2.0) * bottom * top * side * frayed;
 	vec3 c = mix(color_main.rgb, color_hot.rgb, clamp(rings * 0.9 + sp, 0.0, 1.0));
-	ALBEDO = c * intensity * env;
-	ALPHA = clamp(v * env, 0.0, 1.0);
+	float glow = calm_light(UV, side);
+	vec3 calm_color = mix(color_main.rgb, color_hot.rgb, clamp(glow * 0.6, 0.0, 1.0));
+	ALBEDO = mix(c * intensity * env, calm_color * intensity, calm);
+	ALPHA = mix(clamp(v * env, 0.0, 1.0), clamp(glow, 0.0, 1.0), calm);
 }

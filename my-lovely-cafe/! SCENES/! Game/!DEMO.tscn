@@ -351,7 +351,8 @@ water = ExtResource("5_xxbfb")
 visible = false
 
 [node name="TeleportTarget" parent="." unique_id=1631097785 instance=ExtResource("43_1rbtn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.93042505, 0.006088257, 2.9951522)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.93042505, 0.006088257, 2.9951522)
+arrow_on = false
 
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/LeftHand/LeftHand"]

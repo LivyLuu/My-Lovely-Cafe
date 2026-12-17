@@ -1,3 +1,15 @@
 [gd_scene format=3 uid="uid://b4q07s3a5sd2v"]
 
-[node name="TeleportTarget" type="Marker3D" unique_id=1631097785]
+[ext_resource type="Material" uid="uid://bd0d0crjb4oth" path="res://ASSETS/M/M_laser.tres" id="1_5c0sw"]
+[ext_resource type="Script" uid="uid://pc7qddnuswoe" path="res://SCRIPTS/random crap/teleport_target.gd" id="1_73rwh"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_4hpdv"]
+
+[node name="TeleportTarget" type="Marker3D" unique_id=1631097785 node_paths=PackedStringArray("arrow_ui")]
+script = ExtResource("1_73rwh")
+arrow_ui = NodePath("Front Face")
+
+[node name="Front Face" type="MeshInstance3D" parent="." unique_id=1927802529]
+transform = Transform3D(0.52, 0, 0, 0, -2.2729921e-08, 0.09528504, 0, -0.52, -4.1650416e-09, 0, 1.0428638, -0.86816067)
+mesh = SubResource("PrismMesh_4hpdv")
+surface_material_override/0 = ExtResource("1_5c0sw")
