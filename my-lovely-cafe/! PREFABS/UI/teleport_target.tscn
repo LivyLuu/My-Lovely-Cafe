@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://b4q07s3a5sd2v"]
+
+[node name="TeleportTarget" type="Marker3D" unique_id=1631097785]
