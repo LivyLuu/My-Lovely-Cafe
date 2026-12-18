@@ -31,7 +31,7 @@
 [scene_trigger type="signal" signal="end_day"]
 "Grandpa Cat": Let's actually try and make something now
 yada yada heres how to do the next thing
-[scene_trigger type="move" character="CATS/Grandpa [CAT]" markers="["GrandpaPath"]" walk_animation="walk_001" end_animation="Sit" flip="true" face="Head" end_facing="marker"]
+[scene_trigger type="move" character="CATS/Grandpa [CAT]" markers="["GrandpaPath"]" walk_animation="walk_001" end_animation="Sit" flip="true" face="Head"]
 "Grandpa Cat": if you need any help or dont know how to make anything i'll be over here
 [hide_after_line]
 "Grandpa Cat": ask me any time
@@ -54,8 +54,9 @@ yada yada heres how to do the next thing
 	[wait_for_item item="STATIONS/Cash Register" wait_for="button_pressed"]
 - Let's close up. | [side="true"]
 "Grandpa Cat": Great.
-"Grandpa Cat": See that space behind you? Go ahead and give it a click when you're ready to move on.
+"Grandpa Cat": My, my... look at the hour.[pause=1] Where ever has the time gone?
+"Grandpa Cat": See that space behind you? Go ahead and give it a click when you're ready to close up.
 [scene_trigger nodes="["STATIONS/teleport"]"]
 [wait_for_item item="STATIONS/teleport" wait_for="button_pressed"]
-[scene_change wait="true" seconds="9.0"]
+[scene_change scene="res://! SCENES/! Game/Back Alley/Back Alley.tscn" wait="true" seconds="9.0"]
 [background scene="res://! SCENES/! Game/Back Alley/Back Alley.tscn" fade="0.0"]

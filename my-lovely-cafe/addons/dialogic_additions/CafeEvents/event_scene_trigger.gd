@@ -25,7 +25,8 @@ enum Types { REVEAL, HIDE, DESTROY, EMIT_SIGNAL, ANIMATION, MOVE_TO_MARK }
 @export var loop_animation := false
 ## Move To Mark: the character to walk (like a whole cat).
 @export var character := ""
-## Move To Mark: where to walk, in order (Marker3Ds or any Node3D).
+## Move To Mark: where to walk, in order (Marker3Ds or any Node3D). At the last one the character
+## turns to face the way it points (the arrow on move_to_mark.tscn).
 @export var markers: Array = []
 ## Move To Mark: walking speed in meters per second.
 @export var walk_speed := 1.0
@@ -36,11 +37,6 @@ enum Types { REVEAL, HIDE, DESTROY, EMIT_SIGNAL, ANIMATION, MOVE_TO_MARK }
 @export var flip_facing := false
 ## Move To Mark: which bone leads the way, like the Head. Empty = the model's +Z (and Flip).
 @export var face_bone := ""
-## Move To Mark: which way to face once it's there: the way it walked, or the way the last marker
-## points (its blue Z arrow), plus some extra degrees if you want.
-enum EndFacing { WALK_DIRECTION, MARKER } # same order as EventTrigger.EndFacing
-@export var end_facing := EndFacing.WALK_DIRECTION
-@export var end_turn := 0.0
 ## Wait this many seconds before doing it. The dialogue doesn't wait: it carries on meanwhile.
 @export var delay := 0.0
 
@@ -92,8 +88,6 @@ func _build_trigger() -> EventTrigger:
 			trigger.end_animation = end_animation
 			trigger.flip_facing = flip_facing
 			trigger.face_bone = face_bone
-			trigger.end_facing = int(end_facing) as EventTrigger.EndFacing
-			trigger.end_turn = end_turn
 	return trigger
 #endregion ------------------------
 
@@ -153,16 +147,7 @@ func get_shortcode_parameters() -> Dictionary:
 		"end_animation": {"property": "end_animation", "default": ""},
 		"flip": {"property": "flip_facing", "default": false},
 		"face": {"property": "face_bone", "default": ""},
-		"end_facing": {"property": "end_facing", "default": EndFacing.WALK_DIRECTION, "suggestions": _end_facing_suggestions},
-		"end_turn": {"property": "end_turn", "default": 0.0},
 		"delay": {"property": "delay", "default": 0.0},
-	}
-
-
-func _end_facing_suggestions() -> Dictionary:
-	return {
-		"The way it walked": {"value": EndFacing.WALK_DIRECTION, "text_alt": ["walk"]},
-		"The way the marker points": {"value": EndFacing.MARKER, "text_alt": ["marker"]},
 	}
 
 
@@ -226,14 +211,6 @@ func build_event_editor() -> void:
 	# Only without a face bone: the bone already says which way is the front.
 	add_body_edit("flip_facing", ValueType.BOOL, {"left_text": "Walks backwards (flip facing):"},
 			"trigger_type == Types.MOVE_TO_MARK and face_bone.is_empty()")
-	add_body_line_break("trigger_type == Types.MOVE_TO_MARK")
-	add_body_edit("end_facing", ValueType.FIXED_OPTIONS, {"left_text": "Facing at end:", "options": [
-		{"label": "the way it walked", "value": EndFacing.WALK_DIRECTION},
-		{"label": "the way the marker points", "value": EndFacing.MARKER},
-	]}, "trigger_type == Types.MOVE_TO_MARK")
-	add_body_edit("end_turn", ValueType.NUMBER, {"left_text": "plus a turn of", "right_text": "degrees", "min": -180.0, "max": 180.0, "step": 1.0,
-			"tooltip": "Turns this much further than the marker's blue arrow points.\n90 = to the character's left, -90 = to its right, 180 = the opposite way."},
-			"trigger_type == Types.MOVE_TO_MARK and end_facing == EndFacing.MARKER")
 	add_body_line_break()
 	add_body_edit("delay", ValueType.NUMBER, {"left_text": "Delay:", "right_text": "seconds", "min": 0.0})
 #endregion ------------------------

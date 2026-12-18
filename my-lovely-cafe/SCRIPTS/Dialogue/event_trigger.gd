@@ -50,6 +50,8 @@ enum TriggeredEventType { REVEAL, HIDE, DESTROY, LIGHTING, EMIT_SIGNAL, ANIMATIO
 		notify_property_list_changed() # fill the walk / end dropdowns from this character's tree
 ## Where to walk, in order. Add Element, then drag a Marker3D (or any Node3D) onto it.
 ## The character's origin (its feet, usually) ends up exactly on each marker.
+## At the last one it turns to face the way that marker points: the arrow on move_to_mark.tscn,
+## which is the marker's -Z. Rotate the marker to aim the character.
 @export var path_markers: Array[NodePath] = []
 ## Walking speed in meters per second.
 @export var walk_speed: float = 1.0
@@ -66,17 +68,6 @@ enum TriggeredEventType { REVEAL, HIDE, DESTROY, LIGHTING, EMIT_SIGNAL, ANIMATIO
 	set(value):
 		face_bone = value
 		notify_property_list_changed() # hide / show Flip Facing
-enum EndFacing { WALK_DIRECTION, MARKER }
-## Which way the character faces once it's there.
-## Walk Direction: stays the way it was walking. Marker: turns to face the way the last marker
-## points (its blue Z arrow), so rotate the marker to aim the character.
-@export var end_facing: EndFacing = EndFacing.WALK_DIRECTION:
-	set(value):
-		end_facing = value
-		notify_property_list_changed() # show / hide End Turn
-## Turn this much further than the marker points, in degrees: 90 = to the character's left,
-## -90 = to its right, 180 = the opposite way. 0 = exactly the way the marker points.
-@export_range(-180.0, 180.0, 1.0, "degrees") var end_turn: float = 0.0
 
 const TURN_SPEED := 8.0 # radians per second the walking character turns at (about 1.3 turns a second)
 
@@ -107,11 +98,8 @@ func _validate_property(property: Dictionary) -> void:
 			property.usage &= ~PROPERTY_USAGE_EDITOR # nothing dragged in yet
 		elif property.name == "animation_to_play" and Engine.is_editor_hint():
 			_fill_animation_dropdown(property, animation_tree)
-	elif property.name in ["character_to_move", "path_markers", "walk_speed", "end_facing"]:
+	elif property.name in ["character_to_move", "path_markers", "walk_speed"]:
 		if triggered_event_type != TriggeredEventType.MOVE_TO_MARK:
-			property.usage &= ~PROPERTY_USAGE_EDITOR
-	elif property.name == "end_turn":
-		if triggered_event_type != TriggeredEventType.MOVE_TO_MARK or end_facing != EndFacing.MARKER:
 			property.usage &= ~PROPERTY_USAGE_EDITOR
 	elif property.name == "flip_facing":
 		if triggered_event_type != TriggeredEventType.MOVE_TO_MARK or not face_bone.is_empty():
@@ -348,12 +336,12 @@ func _move_event(from: Node) -> void:
 
 	# reached the last marker: turn the way it points, still walking, so the feet move while turning
 	var last := marks[-1]
-	while end_facing == EndFacing.MARKER and is_instance_valid(last):
+	while is_instance_valid(last):
 		if not is_instance_valid(mover) or not mover.is_inside_tree() \
 				or _read_note(mover, &"trigger_moving") != self:
 			return # the scene changed, or another Move To Mark took over
-		var end_direction := last.global_basis.z.rotated(Vector3.UP, deg_to_rad(end_turn))
-		if _turn_toward(mover, end_direction, front, mover.get_process_delta_time()):
+		# -Z is "forward" in Godot, and where the arrow on move_to_mark.tscn points
+		if _turn_toward(mover, -last.global_basis.z, front, mover.get_process_delta_time()):
 			break # facing the right way
 		await scene.process_frame
 	mover.set_meta(&"trigger_moving", null)

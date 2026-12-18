@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://7mvxuaulctcq" path="res://addons/dialogic/Editor/Events/Fields/field_file.tscn" id="1_file"]
+[ext_resource type="Script" path="res://addons/dialogic_additions/CafeEvents/field_scene_file.gd" id="2_script"]
+
+[node name="Field_SceneFile" instance=ExtResource("1_file")]
+script = ExtResource("2_script")
