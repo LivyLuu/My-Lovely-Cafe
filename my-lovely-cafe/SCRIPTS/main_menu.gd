@@ -89,7 +89,7 @@ func _on_btn_cats_pressed() -> void:
 
 
 func _on_btn_shop_pressed() -> void:
-	treat_store
+	treat_store.show()
 
 func _alley_menu() -> void:
-	alley_menu_main
+	alley_menu_main.show()

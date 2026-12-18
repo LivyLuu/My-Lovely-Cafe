@@ -367,7 +367,6 @@ text = "Misc
 "
 
 [node name="Alley Menu" type="CanvasLayer" parent="." unique_id=60712363]
-visible = false
 
 [node name="Control" type="Control" parent="Alley Menu" unique_id=2044967976]
 custom_minimum_size = Vector2(200, 250)
