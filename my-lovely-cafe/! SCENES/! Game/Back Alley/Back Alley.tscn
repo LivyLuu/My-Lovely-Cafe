@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://c73e8pdrenosw" path="res://! PREFABS/Environment/Outdoor/alley.tscn" id="12_sladx"]
 [ext_resource type="PackedScene" uid="uid://cuxgpxjcippuj" path="res://! PREFABS/Cats/grandpa[CAT].tscn" id="13_h1w4f"]
 [ext_resource type="PackedScene" uid="uid://bcddmwrun5bab" path="res://! PREFABS/Cats/Kyo[CAT].tscn" id="14_jc7lf"]
+[ext_resource type="PackedScene" uid="uid://belmcpao35kfv" path="res://ASSETS/3D/Environment/CAFE_F2.glb" id="15_un2do"]
 [ext_resource type="PackedScene" uid="uid://bn3p0xk3hfxqr" path="res://! PREFABS/Environment/Interior/backroom.tscn" id="17_335j7"]
 [ext_resource type="PackedScene" uid="uid://cglvgtaw54rp" path="res://! PREFABS/Items/Treats/starter_treat.tscn" id="19_un2do"]
 [ext_resource type="Shader" uid="uid://cr15ldcsf7un2" path="res://SCRIPTS/Shaders/rain.gdshader" id="20_rain"]
@@ -20,71 +21,71 @@
 [ext_resource type="Shader" uid="uid://nhigdd1i5du6" path="res://SCRIPTS/Shaders/rain_splash.gdshader" id="21_splash"]
 [ext_resource type="Shader" uid="uid://csuwjlfwcufvm" path="res://SCRIPTS/Shaders/rain_droplet.gdshader" id="22_droplet"]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sgid1"]
-animation = &"Grip"
-
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_un2do"]
 animation = &"Grip"
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_ruh7c"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ruh7c"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_ko6xp"]
 filter_enabled = true
 filters = ["Armature/Skeleton3D:Little_Distal_L", "Armature/Skeleton3D:Little_Intermediate_L", "Armature/Skeleton3D:Little_Metacarpal_L", "Armature/Skeleton3D:Little_Proximal_L", "Armature/Skeleton3D:Middle_Distal_L", "Armature/Skeleton3D:Middle_Intermediate_L", "Armature/Skeleton3D:Middle_Metacarpal_L", "Armature/Skeleton3D:Middle_Proximal_L", "Armature/Skeleton3D:Ring_Distal_L", "Armature/Skeleton3D:Ring_Intermediate_L", "Armature/Skeleton3D:Ring_Metacarpal_L", "Armature/Skeleton3D:Ring_Proximal_L", "Armature/Skeleton3D:Thumb_Distal_L", "Armature/Skeleton3D:Thumb_Metacarpal_L", "Armature/Skeleton3D:Thumb_Proximal_L", "Armature/Skeleton:Little_Distal_L", "Armature/Skeleton:Little_Intermediate_L", "Armature/Skeleton:Little_Proximal_L", "Armature/Skeleton:Middle_Distal_L", "Armature/Skeleton:Middle_Intermediate_L", "Armature/Skeleton:Middle_Proximal_L", "Armature/Skeleton:Ring_Distal_L", "Armature/Skeleton:Ring_Intermediate_L", "Armature/Skeleton:Ring_Proximal_L", "Armature/Skeleton:Thumb_Distal_L", "Armature/Skeleton:Thumb_Proximal_L"]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ko6xp"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u77bx"]
 animation = &"Default pose"
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_u77bx"]
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_ri0jq"]
 filter_enabled = true
 filters = ["Armature/Skeleton3D:Index_Distal_L", "Armature/Skeleton3D:Index_Intermediate_L", "Armature/Skeleton3D:Index_Metacarpal_L", "Armature/Skeleton3D:Index_Proximal_L", "Armature/Skeleton:Index_Distal_L", "Armature/Skeleton:Index_Intermediate_L", "Armature/Skeleton:Index_Proximal_L"]
 
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ri0jq"]
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_vaaum"]
 graph_offset = Vector2(-536, 11)
-nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_sgid1")
+nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_un2do")
 nodes/ClosedHand1/position = Vector2(-600, 300)
-nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_un2do")
+nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_ruh7c")
 nodes/ClosedHand2/position = Vector2(-360, 300)
-nodes/Grip/node = SubResource("AnimationNodeBlend2_ruh7c")
+nodes/Grip/node = SubResource("AnimationNodeBlend2_ko6xp")
 nodes/Grip/position = Vector2(0, 20)
-nodes/OpenHand/node = SubResource("AnimationNodeAnimation_ko6xp")
+nodes/OpenHand/node = SubResource("AnimationNodeAnimation_u77bx")
 nodes/OpenHand/position = Vector2(-600, 100)
-nodes/Trigger/node = SubResource("AnimationNodeBlend2_u77bx")
+nodes/Trigger/node = SubResource("AnimationNodeBlend2_ri0jq")
 nodes/Trigger/position = Vector2(-360, 20)
 node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_vaaum"]
+[sub_resource type="BoxMesh" id="BoxMesh_hhmq8"]
 resource_local_to_scene = true
 material = ExtResource("10_sgid1")
 size = Vector3(0.002, 0.002, 10)
 subdivide_depth = 20
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hhmq8"]
-animation = &"Grip"
-
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_f7rrh"]
 animation = &"Grip"
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_hxoia"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hxoia"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_5xefv"]
 filter_enabled = true
 filters = ["Armature/Skeleton3D:Little_Distal_R", "Armature/Skeleton3D:Little_Intermediate_R", "Armature/Skeleton3D:Little_Metacarpal_R", "Armature/Skeleton3D:Little_Proximal_R", "Armature/Skeleton3D:Middle_Distal_R", "Armature/Skeleton3D:Middle_Intermediate_R", "Armature/Skeleton3D:Middle_Metacarpal_R", "Armature/Skeleton3D:Middle_Proximal_R", "Armature/Skeleton3D:Ring_Distal_R", "Armature/Skeleton3D:Ring_Intermediate_R", "Armature/Skeleton3D:Ring_Metacarpal_R", "Armature/Skeleton3D:Ring_Proximal_R", "Armature/Skeleton3D:Thumb_Distal_R", "Armature/Skeleton3D:Thumb_Metacarpal_R", "Armature/Skeleton3D:Thumb_Proximal_R", "Armature/Skeleton:Little_Distal_R", "Armature/Skeleton:Little_Intermediate_R", "Armature/Skeleton:Little_Proximal_R", "Armature/Skeleton:Middle_Distal_R", "Armature/Skeleton:Middle_Intermediate_R", "Armature/Skeleton:Middle_Proximal_R", "Armature/Skeleton:Ring_Distal_R", "Armature/Skeleton:Ring_Intermediate_R", "Armature/Skeleton:Ring_Proximal_R", "Armature/Skeleton:Thumb_Distal_R", "Armature/Skeleton:Thumb_Proximal_R"]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5xefv"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0v8nj"]
 animation = &"Default pose"
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_0v8nj"]
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_e1wvb"]
 filter_enabled = true
 filters = ["Armature/Skeleton3D:Index_Distal_R", "Armature/Skeleton3D:Index_Intermediate_R", "Armature/Skeleton3D:Index_Metacarpal_R", "Armature/Skeleton3D:Index_Proximal_R", "Armature/Skeleton:Index_Distal_R", "Armature/Skeleton:Index_Intermediate_R", "Armature/Skeleton:Index_Proximal_R"]
 
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_e1wvb"]
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_rlxto"]
 graph_offset = Vector2(-552.664, 107.301)
-nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_hhmq8")
+nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_f7rrh")
 nodes/ClosedHand1/position = Vector2(-600, 300)
-nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_f7rrh")
+nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_hxoia")
 nodes/ClosedHand2/position = Vector2(-360, 300)
-nodes/Grip/node = SubResource("AnimationNodeBlend2_hxoia")
+nodes/Grip/node = SubResource("AnimationNodeBlend2_5xefv")
 nodes/Grip/position = Vector2(0, 40)
-nodes/OpenHand/node = SubResource("AnimationNodeAnimation_5xefv")
+nodes/OpenHand/node = SubResource("AnimationNodeAnimation_0v8nj")
 nodes/OpenHand/position = Vector2(-600, 100)
-nodes/Trigger/node = SubResource("AnimationNodeBlend2_0v8nj")
+nodes/Trigger/node = SubResource("AnimationNodeBlend2_e1wvb")
 nodes/Trigger/position = Vector2(-360, 40)
 node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
 
@@ -101,14 +102,13 @@ sky_material = SubResource("ProceduralSkyMaterial_gwwsu")
 
 [sub_resource type="Environment" id="Environment_r8ipk"]
 background_mode = 2
-background_energy_multiplier = 0.57
+background_energy_multiplier = 2.26
 sky = SubResource("Sky_sladx")
 tonemap_mode = 2
 glow_enabled = true
 glow_strength = 2.0
 
-[sub_resource type="BoxMesh" id="BoxMesh_357oh"]
-size = Vector3(11.795, 18.61, 10.09)
+[sub_resource type="BoxMesh" id="BoxMesh_un2do"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6qld3"]
 emission_shape = 3
@@ -206,7 +206,7 @@ bottom_radius = 0.26
 script = ExtResource("1_357oh")
 
 [node name="XROrigin3D" parent="." unique_id=1179157175 instance=ExtResource("9_6fkgs")]
-transform = Transform3D(-0.53141326, 0, 0.8471127, 0, 1, 0, -0.8471127, 0, -0.53141326, 0.86837506, 0, -18.647053)
+transform = Transform3D(-0.9227804, 0, -0.38532636, 0, 1, 0, 0.38532636, 0, -0.9227804, -9.367898, 0, -19.385576)
 
 [node name="MovementDirect" parent="XROrigin3D/LeftHand" parent_id_path=PackedInt32Array(1179157175, 926970644) index="1" unique_id=381327802]
 enabled = false
@@ -217,18 +217,21 @@ enabled = false
 [node name="mesh_Hand_Nails_low_L" parent="XROrigin3D/LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="0" unique_id=1657581255]
 surface_material_override/0 = null
 
+[node name="MENU" parent="XROrigin3D/LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="4" unique_id=608901803]
+visible = true
+
 [node name="AnimationTree" parent="XROrigin3D/LeftHand/LeftHand" parent_id_path=PackedInt32Array(1179157175, 130582469) index="1"]
-tree_root = SubResource("AnimationNodeBlendTree_ri0jq")
+tree_root = SubResource("AnimationNodeBlendTree_vaaum")
 
 [node name="Laser" parent="XROrigin3D/LeftHand/FunctionPointer" parent_id_path=PackedInt32Array(1179157175, 624210100) index="1" unique_id=57717007]
-mesh = SubResource("BoxMesh_vaaum")
+mesh = SubResource("BoxMesh_hhmq8")
 surface_material_override/0 = null
 
 [node name="mesh_Hand_Nails_low_R" parent="XROrigin3D/RightHand/RightHand/Hand_Nails_low_R/Armature/Skeleton3D" index="0" unique_id=354473272]
 surface_material_override/0 = null
 
 [node name="AnimationTree" parent="XROrigin3D/RightHand/RightHand" parent_id_path=PackedInt32Array(1179157175, 1636239549) index="1"]
-tree_root = SubResource("AnimationNodeBlendTree_e1wvb")
+tree_root = SubResource("AnimationNodeBlendTree_rlxto")
 
 [node name="ALLEY MANAGER" type="Node" parent="." unique_id=1711085010]
 script = ExtResource("4_6fkgs")
@@ -245,7 +248,17 @@ shadow_enabled = true
 environment = SubResource("Environment_r8ipk")
 
 [node name="Street Light" type="OmniLight3D" parent="💡" unique_id=1033601414]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.997175, 3.4614673, -22.0198)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.485729, -0.8230653, -17.421501)
+light_color = Color(1, 0.31666666, 0, 1)
+light_energy = 2.345
+light_indirect_energy = 1.05
+light_volumetric_fog_energy = 1.92
+light_size = 0.102
+omni_range = 5.187
+omni_attenuation = 0.823
+
+[node name="Street Light6" type="OmniLight3D" parent="💡" unique_id=601059219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.028914, -0.8230653, -17.421501)
 light_color = Color(1, 0.31666666, 0, 1)
 light_energy = 2.345
 light_indirect_energy = 1.05
@@ -255,7 +268,27 @@ omni_range = 5.187
 omni_attenuation = 0.823
 
 [node name="Street Light3" type="OmniLight3D" parent="💡" unique_id=1162687005]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.584229, 3.4614673, -22.0198)
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -12.578379, 3.4614673, -17.897886)
+light_color = Color(0.3299999, 0, 0.45, 1)
+light_energy = 2.345
+light_indirect_energy = 1.05
+light_volumetric_fog_energy = 1.92
+light_size = 0.102
+omni_range = 5.187
+omni_attenuation = 0.823
+
+[node name="Street Light7" type="OmniLight3D" parent="💡" unique_id=79827716]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -7.477664, 3.4614673, -17.897886)
+light_color = Color(0.3299999, 0, 0.45, 1)
+light_energy = 2.345
+light_indirect_energy = 1.05
+light_volumetric_fog_energy = 1.92
+light_size = 0.102
+omni_range = 5.187
+omni_attenuation = 0.823
+
+[node name="Street Light5" type="OmniLight3D" parent="💡" unique_id=2143791742]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -10.759336, 3.4614673, -16.282547)
 light_color = Color(0.3299999, 0, 0.45, 1)
 light_energy = 2.345
 light_indirect_energy = 1.05
@@ -265,7 +298,7 @@ omni_range = 5.187
 omni_attenuation = 0.823
 
 [node name="Street Light4" type="OmniLight3D" parent="💡" unique_id=1289350457]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9495325, 3.4614673, -18.435886)
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -9.694545, 3.4614673, -20.633778)
 light_color = Color(0.36871383, 0.12270384, 0.13339323, 1)
 light_energy = 2.345
 light_indirect_energy = 1.05
@@ -275,7 +308,7 @@ omni_range = 5.187
 omni_attenuation = 0.823
 
 [node name="Street Light2" type="OmniLight3D" parent="💡" unique_id=1968952671]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.942699, 1.4295144, -18.51339)
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -11.553248, 1.4295144, -13.996453)
 light_color = Color(0.33, 0.2145, 0, 1)
 light_energy = 2.345
 light_indirect_energy = 1.05
@@ -283,6 +316,10 @@ light_volumetric_fog_energy = 1.92
 light_size = 0.102
 omni_range = 5.187
 omni_attenuation = 1.885
+
+[node name="ALLEY SHADOW" type="MeshInstance3D" parent="💡" unique_id=235240006]
+transform = Transform3D(13.835, 0, 0, 0, 13.835, 0, 0, 0, 13.835, -10.456547, 6.5544324, -30.315472)
+mesh = SubResource("BoxMesh_un2do")
 
 [node name="♫" type="Node" parent="." unique_id=149998679]
 
@@ -299,16 +336,7 @@ area_mask = 0
 
 [node name="Backroom" parent="ENVIRONMENT" unique_id=496128848 instance=ExtResource("17_335j7")]
 
-[node name="Outdoors" parent="ENVIRONMENT" unique_id=789773746 instance=ExtResource("6_5tsti")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4612856, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ENVIRONMENT/Outdoors" unique_id=614218330]
-transform = Transform3D(2.7569058, 0, 0, 0, 1, 0, 0, 0, 1, 7.6411037, 9.229409, -26.255304)
-mesh = SubResource("BoxMesh_357oh")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="ENVIRONMENT/Outdoors" unique_id=1122042814]
-transform = Transform3D(2.7569058, 0, 0, 0, 1, 0, 0, 0, 1, -31.818003, 9.229409, -26.255304)
-mesh = SubResource("BoxMesh_357oh")
+[node name="Outdoors" parent="ENVIRONMENT" unique_id=1610686909 instance=ExtResource("6_5tsti")]
 
 [node name="House" parent="ENVIRONMENT" unique_id=1850824511 instance=ExtResource("7_6qld3")]
 
@@ -353,6 +381,8 @@ transform = Transform3D(13.090668, 0, 0, 0, 1, 0, 0, 0, 8.811659, 2.507021, 0.20
 mesh = SubResource("PlaneMesh_u77bx")
 surface_material_override/0 = SubResource("ShaderMaterial_ri0jq")
 
+[node name="CAFE_F2" parent="ENVIRONMENT" unique_id=35487524 instance=ExtResource("15_un2do")]
+
 [node name="Alley" parent="." unique_id=1607737679 instance=ExtResource("12_sladx")]
 appearance = {
 "Open": {
@@ -362,7 +392,7 @@ appearance = {
 }
 
 [node name="Grandpa [CAT]" parent="." unique_id=1193229934 instance=ExtResource("13_h1w4f")]
-transform = Transform3D(-0.28858075, 0, 0.95745564, 0, 1, 0, -0.95745564, 0, -0.28858075, -0.25541958, 1.1354386, -17.791836)
+transform = Transform3D(-0.8501409, 0, -0.52655536, 0, 1, 0, 0.52655536, 0, -0.8501409, -8.409228, 0.9787464, -17.28417)
 starting_animation = "Sit"
 
 [node name="Kyo [CAT]" parent="." unique_id=1314899035 instance=ExtResource("14_jc7lf")]
@@ -370,14 +400,14 @@ transform = Transform3D(0.5190269, 0, -0.8547579, 0, 1, 0, 0.8547579, 0, 0.51902
 starting_animation = "Sleep"
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=3189813]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2929411, 0, -17.832254)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.760044, 0, -17.044216)
 mesh = SubResource("CylinderMesh_w67h8")
 
 [node name="Starter Treat" parent="." unique_id=303895950 instance=ExtResource("19_un2do")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2818081, 1.0843682, -17.846254)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.771177, 1.0843682, -17.058216)
 
 [node name="Start Treat Highlight UI" parent="." unique_id=490856743 instance=ExtResource("20_ruh7c")]
-transform = Transform3D(0.13, 0, 0, 0, 0.13, 0, 0, 0, 0.13, 1.2804613, 1.0197614, -17.842005)
+transform = Transform3D(0.13, 0, 0, 0, 0.13, 0, 0, 0, 0.13, -9.772524, 1.0197614, -17.053967)
 
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/LeftHand/LeftHand"]

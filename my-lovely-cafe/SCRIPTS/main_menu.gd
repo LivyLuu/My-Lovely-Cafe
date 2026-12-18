@@ -93,3 +93,7 @@ func _on_btn_shop_pressed() -> void:
 
 func _alley_menu() -> void:
 	alley_menu_main.show()
+
+
+func _on_btn_back_to_alley_menu_pressed() -> void:
+	treat_store.hide()

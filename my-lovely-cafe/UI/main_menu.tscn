@@ -464,7 +464,6 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_8ovlg")
 text = "⚙️"
 
 [node name="Treat Store" type="CanvasLayer" parent="." unique_id=1280575809]
-visible = false
 
 [node name="Control" type="Control" parent="Treat Store" unique_id=1617577740]
 custom_minimum_size = Vector2(200, 250)
@@ -1578,7 +1577,7 @@ layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 3
 
-[node name="btn_back_to_main_menu" type="Button" parent="Treat Store/Control" unique_id=228218868]
+[node name="btn_back_to_alley_menu" type="Button" parent="Treat Store/Control" unique_id=228218868]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -1591,3 +1590,4 @@ text = "🢀"
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/btn_exit" to="." method="_on_btn_exit_pressed"]
 [connection signal="pressed" from="Level Select/Control/btn_back_to_main_menu" to="." method="_on_btn_back_to_main_menu_pressed"]
 [connection signal="pressed" from="Alley Menu/Control/MarginContainer/VBoxContainer/btn_shop" to="." method="_on_btn_shop_pressed"]
+[connection signal="pressed" from="Treat Store/Control/btn_back_to_alley_menu" to="." method="_on_btn_back_to_alley_menu_pressed"]

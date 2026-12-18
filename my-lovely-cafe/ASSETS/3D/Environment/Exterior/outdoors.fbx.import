@@ -41,8 +41,8 @@ _subresources={
 "materials": {
 "M_brick": {
 "use_external/enabled": true,
-"use_external/fallback_path": "",
-"use_external/path": ""
+"use_external/fallback_path": "res://ASSETS/M/exterior/M_brick.tres",
+"use_external/path": "uid://v04odwlfcmtv"
 },
 "M_grass.001": {
 "use_external/enabled": true,

@@ -7,6 +7,7 @@
 [ext_resource type="Material" uid="uid://t3s8w6emrc25" path="res://ASSETS/M/M_silver.tres" id="4_2myim"]
 [ext_resource type="Material" uid="uid://nd5xwm3y2ug7" path="res://ASSETS/M/M_cutout.tres" id="4_klpmg"]
 [ext_resource type="Material" uid="uid://dx6dejidsxo3q" path="res://ASSETS/M/M_light.tres" id="5_klpmg"]
+[ext_resource type="Material" uid="uid://bt4jnkoalnvp7" path="res://ASSETS/M/exterior/M_asphalt.tres" id="8_dwvq7"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_xs1b0"]
 _surfaces = [{
@@ -200,41 +201,44 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_m301p")
 
-[node name="Alley" unique_id=1607737679 node_paths=PackedStringArray("appearance_mesh") instance=ExtResource("1_eqkx8")]
+[node name="Alley" unique_id=361837654 node_paths=PackedStringArray("appearance_mesh") instance=ExtResource("1_eqkx8")]
 script = ExtResource("2_2myim")
 look_at_player = false
 appearance_mesh = NodePath("Gate")
 
-[node name="Garbage_003" parent="." index="10" unique_id=148206275]
+[node name="Garbage_003" parent="." index="8" unique_id=2068128881]
 surface_material_override/0 = ExtResource("3_klpmg")
 
-[node name="Garbage_001" type="MeshInstance3D" parent="Garbage_004" parent_id_path=PackedInt32Array(230774470) index="0" unique_id=961816972]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.899163, 0, 0.51451683)
+[node name="Garbage_001" type="MeshInstance3D" parent="Garbage_004" parent_id_path=PackedInt32Array(124077855) index="0" unique_id=961816972]
+transform = Transform3D(-1, 0, 5.9604645e-08, 0, 1, 0, -5.9604645e-08, 0, -1, -19.65987, 0, -35.112846)
 mesh = SubResource("ArrayMesh_mlvm6")
 
-[node name="Garbage_002" type="MeshInstance3D" parent="Garbage_004" parent_id_path=PackedInt32Array(230774470) index="1" unique_id=480222449]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.899163, 0, 0.51451683)
+[node name="Garbage_002" type="MeshInstance3D" parent="Garbage_004" parent_id_path=PackedInt32Array(124077855) index="1" unique_id=480222449]
+transform = Transform3D(-1, 0, 5.9604645e-08, 0, 1, 0, -5.9604645e-08, 0, -1, -19.65987, 0, -35.112846)
 mesh = SubResource("ArrayMesh_v632x")
 
-[node name="Garbage_003" type="MeshInstance3D" parent="Garbage_004" parent_id_path=PackedInt32Array(230774470) index="2" unique_id=947214710]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.899163, 0, 0.51451683)
+[node name="Garbage_003" type="MeshInstance3D" parent="Garbage_004" parent_id_path=PackedInt32Array(124077855) index="2" unique_id=947214710]
+transform = Transform3D(-1, 0, 5.9604645e-08, 0, 1, 0, -5.9604645e-08, 0, -1, -19.65987, 0, -34.143337)
 mesh = SubResource("ArrayMesh_wck8k")
-surface_material_override/0 = ExtResource("3_klpmg")
 
-[node name="Garbage_004" type="MeshInstance3D" parent="Garbage_004" parent_id_path=PackedInt32Array(230774470) index="3" unique_id=1005921726]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.899163, 0, 0.51451683)
+[node name="Garbage_004" type="MeshInstance3D" parent="Garbage_004" parent_id_path=PackedInt32Array(124077855) index="3" unique_id=1005921726]
+transform = Transform3D(-1, 0, 5.9604645e-08, 0, 1, 0, -5.9604645e-08, 0, -1, -19.65987, 0, -35.112846)
 mesh = SubResource("ArrayMesh_hgkq0")
 
-[node name="Trash Can" type="MeshInstance3D" parent="Garbage_004" parent_id_path=PackedInt32Array(230774470) index="4" unique_id=348413210]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.899163, 0, 0.51451683)
+[node name="Trash Can" type="MeshInstance3D" parent="Garbage_004" parent_id_path=PackedInt32Array(124077855) index="4" unique_id=348413210]
+transform = Transform3D(-1, 0, 5.9604645e-08, 0, 1, 0, -5.9604645e-08, 0, -1, -19.65987, 0, -35.58113)
 mesh = SubResource("ArrayMesh_3cpro")
 
-[node name="Gate" parent="." index="12" unique_id=85213570]
+[node name="Gate" parent="." index="10" unique_id=1946525242]
 surface_material_override/0 = ExtResource("4_klpmg")
 
-[node name="Light" parent="." index="13" unique_id=1048972235]
+[node name="Light" parent="." index="11" unique_id=1130678169]
 surface_material_override/0 = ExtResource("4_2myim")
 surface_material_override/1 = ExtResource("5_klpmg")
 
-[node name="Pipe" parent="." index="16" unique_id=357586210]
+[node name="Pipe" parent="." index="12" unique_id=587424068]
 surface_material_override/0 = ExtResource("4_2myim")
+
+[node name="floorplan" parent="." index="15" unique_id=1237899843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0055179596, 0, 0.021112442)
+surface_material_override/0 = ExtResource("8_dwvq7")

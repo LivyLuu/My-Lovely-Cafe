@@ -2,43 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://dp143ufj3ysbm" path="res://ASSETS/3D/Environment/Exterior/outdoors.fbx" id="1_vchio"]
 [ext_resource type="PackedScene" uid="uid://dli75j2fadyfd" path="res://! PREFABS/Environment/sky_orb.tscn" id="2_2ovfw"]
-[ext_resource type="Shader" uid="uid://c2es1mt72lmws" path="res://SCRIPTS/Shaders/anime_atmospheric_double_sided.gdshader" id="2_ktn5f"]
 [ext_resource type="Texture2D" uid="uid://cf8u7vp1bwona" path="res://ASSETS/2D/HDRI/citrus_orchard_road_puresky_4k.hdr" id="3_2ovfw"]
-[ext_resource type="Texture2D" uid="uid://b01il5alajaq5" path="res://ASSETS/2D/T/environment/Buildings/T_brick.png" id="3_qa71k"]
+[ext_resource type="Material" uid="uid://v04odwlfcmtv" path="res://ASSETS/M/exterior/M_brick.tres" id="4_xe7t6"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_62fkj"]
-render_priority = 0
-shader = ExtResource("2_ktn5f")
-shader_parameter/base_color = Color(0.61, 0.7075, 1, 1)
-shader_parameter/albedo_texture = ExtResource("3_qa71k")
-shader_parameter/shade_color = Color(0.35533613, 0.20216924, 0.19225714, 1)
-shader_parameter/shade_threshold = 0.0
-shader_parameter/shade_softness = 0.08
-shader_parameter/rim_color = Color(0.0646, 0.075140014, 0.17, 1)
-shader_parameter/rim_power = 1.0
-shader_parameter/rim_strength = 2.0
-shader_parameter/highlight_strength = 0.0
-shader_parameter/highlight_size = 1.0
-shader_parameter/receive_world_shadows = true
-shader_parameter/use_emission = false
-shader_parameter/emission_color = Color(1, 1, 1, 1)
-shader_parameter/emission_intensity = 1.0
-shader_parameter/unaffected_by_bloom = false
-shader_parameter/bloom_threshold = 1.0
-shader_parameter/use_matcap = false
-shader_parameter/matcap_strength = 1.0
-shader_parameter/matcap_tint = Color(1, 1, 1, 1)
-shader_parameter/use_cubemap = false
-shader_parameter/cubemap_strength = 0.4
-shader_parameter/cubemap_blur = 0.0
-shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
-
-[node name="outdoors" unique_id=1341340549 instance=ExtResource("1_vchio")]
-
-[node name="Outdoors" parent="." index="0" unique_id=1604655239]
-surface_material_override/0 = SubResource("ShaderMaterial_62fkj")
-metadata/_edit_lock_ = true
+[node name="outdoors" unique_id=1610686909 instance=ExtResource("1_vchio")]
 
 [node name="sky_orb" parent="." index="1" unique_id=110645099 instance=ExtResource("2_2ovfw")]
 color = Color(0, 0, 0, 0)
 texture = ExtResource("3_2ovfw")
+
+[node name="Outdoors" parent="." index="6" unique_id=1813953958]
+surface_material_override/0 = ExtResource("4_xe7t6")
