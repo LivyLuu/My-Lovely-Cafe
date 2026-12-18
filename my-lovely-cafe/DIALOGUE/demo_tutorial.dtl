@@ -30,7 +30,7 @@
 [scene_trigger type="hide" nodes="["UI/arrow_checkout"]"]
 "Grandpa Cat": Let's actually try and make something now
 yada yada heres how to do the next thing
-[scene_trigger type="move" character="CATS/Grandpa [CAT]" markers="["Grandpa_path/Marker3D"]" walk_animation="idle" end_animation="Sit" flip="true"]
+[scene_trigger type="move" character="CATS/Grandpa [CAT]" markers="["Grandpa_path/Marker3D"]" walk_animation="walk_001" end_animation="Sit" flip="true"]
 "Grandpa Cat": if you need any help or dont know how to make anything i'll be over here
 [hide_after_line]
 "Grandpa Cat": ask me any time
