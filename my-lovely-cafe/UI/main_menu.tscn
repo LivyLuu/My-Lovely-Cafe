@@ -8,9 +8,13 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tk8dj"]
 
-[node name="Main_Menu" type="CanvasLayer" unique_id=351910339]
+[node name="Main_Menu" type="CanvasLayer" unique_id=351910339 node_paths=PackedStringArray("decor_menu", "level_select", "alley_menu_main", "treat_store")]
 script = ExtResource("1_8ovlg")
 new_game_scene = "uid://dg8kcfxni5bjm"
+decor_menu = NodePath("Decor Menu")
+level_select = NodePath("Level Select")
+alley_menu_main = NodePath("Alley Menu")
+treat_store = NodePath("Treat Store")
 
 [node name="Control" type="Control" parent="." unique_id=935908246]
 custom_minimum_size = Vector2(200, 250)

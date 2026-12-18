@@ -5,17 +5,29 @@ extends CanvasLayer
 
 # get_node_or_null: this script runs on more than one menu, and not every menu has every panel
 # (the hand's in-level menu has no Decor Menu). Missing ones are just null and get skipped.
-@onready var decor_menu := get_node_or_null("Decor Menu")
-@onready var level_select := get_node_or_null("Level Select")
+@export var decor_menu: CanvasLayer
+@export var level_select: CanvasLayer
+@export var alley_menu_main: CanvasLayer
+@export var treat_store: CanvasLayer
+
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return # editing: leave the panels visible so you can work on them
+	
+	# IF ON HIDE THE MENU !
 	if decor_menu:
 		decor_menu.hide()
 	if level_select:
 		level_select.hide()
-	SignalBus.alley_menu_on.connect(alley_menu)
+	if alley_menu_main:
+		alley_menu_main.hide()
+	if treat_store:
+		treat_store.hide()
+
+	# RECIEVE INPUTS TO NOW SHOW MENUS 
+	SignalBus.alley_menu_on.connect(_alley_menu)
+	
 
 func _on_btn_start_pressed() -> void:
 	# check if there are previous saves and play
@@ -77,7 +89,7 @@ func _on_btn_cats_pressed() -> void:
 
 
 func _on_btn_shop_pressed() -> void:
-	$"Treat Store".show()
+	treat_store
 
-func alley_menu() -> void:
-	$"Alley Menu".show()
+func _alley_menu() -> void:
+	alley_menu_main

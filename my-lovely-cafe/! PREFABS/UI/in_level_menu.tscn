@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dr0kox54opcdr"]
 
 [ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="1_1jawr"]
-[ext_resource type="PackedScene" uid="uid://duluqrqsasou6" path="res://UI/in_level_menu.tscn" id="2_1jawr"]
+[ext_resource type="PackedScene" uid="uid://cbohsvo48qf2e" path="res://UI/main_menu.tscn" id="2_1jawr"]
 [ext_resource type="PackedScene" uid="uid://wtpox7m5vu2b" path="res://addons/godot-xr-tools/effects/fade.tscn" id="3_1lkiy"]
 
 [node name="Main Menu" type="Node3D" unique_id=608901803]
