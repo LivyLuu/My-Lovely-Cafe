@@ -5,7 +5,7 @@
 [ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://SCRIPTS/Shaders/new_outline.gdshader" id="2_qa71k"]
 [ext_resource type="Texture2D" uid="uid://cf8u7vp1bwona" path="res://ASSETS/2D/HDRI/citrus_orchard_road_puresky_4k.hdr" id="3_2ovfw"]
 [ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="3_62fkj"]
-[ext_resource type="Texture2D" uid="uid://ci1j2btn52xdx" path="res://ASSETS/2D/T/environment/Buildings/7-eleven_logo.svg.png" id="4_in7dk"]
+[ext_resource type="Texture2D" uid="uid://c74h3igk08hih" path="res://ASSETS/2D/T/environment/Buildings/Shlevin Logo.png" id="4_qa71k"]
 [ext_resource type="Material" uid="uid://v04odwlfcmtv" path="res://ASSETS/M/exterior/M_brick.tres" id="4_xe7t6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_452x0"]
@@ -20,7 +20,7 @@ render_priority = 0
 next_pass = SubResource("ShaderMaterial_452x0")
 shader = ExtResource("3_62fkj")
 shader_parameter/base_color = Color(1, 1, 1, 1)
-shader_parameter/albedo_texture = ExtResource("4_in7dk")
+shader_parameter/albedo_texture = ExtResource("4_qa71k")
 shader_parameter/shade_color = Color(0.5762343, 0.3651351, 0.82597625, 1)
 shader_parameter/shade_threshold = 0.3670000649325
 shader_parameter/shade_softness = 0.18000000785148
@@ -32,7 +32,7 @@ shader_parameter/highlight_size = 1.0
 shader_parameter/receive_world_shadows = false
 shader_parameter/use_emission = true
 shader_parameter/emission_color = Color(1, 1, 1, 1)
-shader_parameter/emission_texture = ExtResource("4_in7dk")
+shader_parameter/emission_texture = ExtResource("4_qa71k")
 shader_parameter/emission_intensity = 1.0
 shader_parameter/unaffected_by_bloom = false
 shader_parameter/bloom_threshold = 1.0
@@ -46,12 +46,12 @@ shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
 
 [node name="outdoors" unique_id=616816287 instance=ExtResource("1_vchio")]
 
-[node name="711_Sign" parent="." index="0" unique_id=1922202681]
+[node name="711_Sign" parent="." index="0" unique_id=1039986594]
 surface_material_override/0 = SubResource("ShaderMaterial_cff3g")
 
 [node name="sky_orb" parent="." index="1" unique_id=110645099 instance=ExtResource("2_2ovfw")]
 color = Color(0, 0, 0, 0)
 texture = ExtResource("3_2ovfw")
 
-[node name="Outdoors" parent="." index="38" unique_id=1897169327]
+[node name="Outdoors" parent="." index="7" unique_id=923546215]
 surface_material_override/0 = ExtResource("4_xe7t6")

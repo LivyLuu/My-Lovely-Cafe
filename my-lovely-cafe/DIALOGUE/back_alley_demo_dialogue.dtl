@@ -4,6 +4,6 @@
 "Grandpa Cat": .[pause=1.0] .[pause=1.0] .
 "Grandpa Cat": What?
 "Grandpa Cat": You think our workforce is going to assemble itself?[pause=2.0] Just think about it!
-[scene_trigger type="move" character="Grandpa [CAT]" markers="["1", "2"]" walk_animation="jump_air" end_animation="Sit" face="Head"]
+[scene_trigger type="move" character="Grandpa [CAT]" markers="["1", "2"]" walk_animation="jump_air" end_animation="Sit" face="Head" while_talking="true"]
 "Grandpa Cat": There's a whole pool of unemployed talent just waiting for us. [pause=2.0]Right behind the 711.
 "Grandpa Cat": Just take that crunchy treat behind you and toss it  at the nearest fella who'll bite

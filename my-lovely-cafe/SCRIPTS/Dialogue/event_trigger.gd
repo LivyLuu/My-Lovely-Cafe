@@ -53,6 +53,9 @@ enum TriggeredEventType { REVEAL, HIDE, DESTROY, LIGHTING, EMIT_SIGNAL, ANIMATIO
 ## At the last one it turns to face the way that marker points: the arrow on move_to_mark.tscn,
 ## which is the marker's -Z. Rotate the marker to aim the character.
 @export var path_markers: Array[NodePath] = []
+## The animation on the way to each of those markers, in the same order. Empty = Walk Animation.
+## Set by the Dialogic Move To Mark event (its dropdown on every marker).
+var marker_animations: Array[String] = []
 ## Walking speed in meters per second.
 @export var walk_speed: float = 1.0
 ## The animation to play while walking: the states in the character's AnimationTree.
@@ -307,9 +310,13 @@ func _move_event(from: Node) -> void:
 		push_warning("EventTrigger: can't find a 3D character to move at '%s'" % character_to_move)
 		return
 	var marks: Array[Node3D] = []
-	for node in _get_nodes(from, path_markers):
-		if node is Node3D:
-			marks.append(node)
+	var walks: Array[String] = [] # the animation on the way to each of them
+	for i in path_markers.size():
+		for node in _get_nodes(from, [path_markers[i]] as Array[NodePath]): # (none, if it can't be found)
+			if node is Node3D:
+				marks.append(node)
+				var own := marker_animations[i] if i < marker_animations.size() else ""
+				walks.append(walk_animation if own.is_empty() else own)
 	if marks.is_empty():
 		push_warning("EventTrigger: Move To Mark has no markers to walk to")
 		return
@@ -320,12 +327,18 @@ func _move_event(from: Node) -> void:
 	if tree:
 		tree.set_meta(&"trigger_in_charge", self) # this walk is in charge of the animation now
 		tree.set_meta(&"trigger_go_back_to", null)
-	_play_state(tree, walk_animation)
+	var playing := walks[0] # the animation this walk last asked for
+	_play_state(tree, playing)
 
 	var scene := mover.get_tree()
 	var speed := maxf(walk_speed, 0.01) # 0 would never get there
 	var front := _front_angle(mover) # worked out once, so a bobbing head doesn't make it wobble
+	var leg := -1 # which marker they are on the way to
 	for mark in marks:
+		leg += 1
+		if walks[leg] != playing and is_instance_valid(tree) and _still_mine(tree, playing):
+			playing = walks[leg] # this marker has its own animation
+			_play_state(tree, playing)
 		while true:
 			if not is_instance_valid(mover) or not mover.is_inside_tree() \
 					or _read_note(mover, &"trigger_moving") != self:
@@ -355,14 +368,17 @@ func _move_event(from: Node) -> void:
 	mover.set_meta(&"trigger_moving", null)
 	if not is_instance_valid(tree):
 		return
-	# Play the end animation, unless something else changed the animation on the way and kept it:
-	# another trigger that's still busy with it, or one that finished and left a different animation on.
-	var in_charge = _read_note(tree, &"trigger_in_charge")
-	var playback := tree.get("parameters/playback") as AnimationNodeStateMachinePlayback
-	if in_charge == self or (in_charge == null and String(playback.get_current_node()) == walk_animation):
+	if _still_mine(tree, playing):
 		_play_state(tree, end_animation)
 	if _read_note(tree, &"trigger_in_charge") == self:
 		tree.set_meta(&"trigger_in_charge", null) # done: let go of the animation
+
+# May this walk still change the animation? Not if something else changed it on the way and kept it:
+# another trigger that's still busy with it, or one that finished and left a different animation on.
+func _still_mine(tree: AnimationTree, playing: String) -> bool:
+	var in_charge = _read_note(tree, &"trigger_in_charge")
+	var playback := tree.get("parameters/playback") as AnimationNodeStateMachinePlayback
+	return in_charge == self or (in_charge == null and String(playback.get_current_node()) == playing)
 
 # Plays a state in the AnimationTree, and takes charge of the tree, so an older Animation trigger
 # stops managing it. An empty name does nothing.

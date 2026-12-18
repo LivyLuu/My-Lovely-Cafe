@@ -29,6 +29,9 @@ enum Types { REVEAL, HIDE, DESTROY, EMIT_SIGNAL, ANIMATION, MOVE_TO_MARK }
 ## Move To Mark: where to walk, in order (Marker3Ds or any Node3D). At the last one the character
 ## turns to face the way it points (the arrow on move_to_mark.tscn).
 @export var markers: Array = []
+## Move To Mark: the animation on the way to each of those markers, in the same order.
+## Empty = the walk animation.
+@export var marker_animations: Array = []
 ## Move To Mark: walking speed in meters per second.
 @export var walk_speed := 1.0
 ## Move To Mark: the animation while walking, and the one once it arrives (empty = keep walking anim).
@@ -100,7 +103,11 @@ func _build_trigger() -> EventTrigger:
 		Types.MOVE_TO_MARK:
 			trigger.triggered_event_type = EventTrigger.TriggeredEventType.MOVE_TO_MARK
 			trigger.character_to_move = Helpers.path_for(tree, character, event_name)
-			trigger.path_markers = Helpers.paths_for(tree, markers, event_name)
+			for i in markers.size():
+				# one at a time, so a marker that can't be found doesn't shift the other ones' animations
+				for path in Helpers.paths_for(tree, [markers[i]], event_name):
+					trigger.path_markers.append(path)
+					trigger.marker_animations.append(str(marker_animations[i]) if i < marker_animations.size() else "")
 			trigger.walk_speed = walk_speed
 			trigger.walk_animation = walk_animation
 			trigger.end_animation = end_animation
@@ -160,6 +167,7 @@ func get_shortcode_parameters() -> Dictionary:
 		"loop": {"property": "loop_animation", "default": false},
 		"character": {"property": "character", "default": ""},
 		"markers": {"property": "markers", "default": []},
+		"marker_animations": {"property": "marker_animations", "default": []},
 		"speed": {"property": "walk_speed", "default": 1.0},
 		"walk_animation": {"property": "walk_animation", "default": ""},
 		"end_animation": {"property": "end_animation", "default": ""},
@@ -184,6 +192,7 @@ func _type_suggestions() -> Dictionary:
 
 #region --------- EDITOR ---------
 const NODE_LIST_FIELD := "res://addons/dialogic_additions/CafeEvents/field_node_list.tscn"
+const MARKER_LIST_FIELD := "res://addons/dialogic_additions/CafeEvents/field_marker_list.tscn"
 const NODE_PICK_FIELD := "res://addons/dialogic_additions/CafeEvents/field_node_pick.tscn"
 const WHILE_TALKING_CHECKBOX := "res://addons/dialogic_additions/CafeEvents/field_move_while_talking.tscn"
 
@@ -213,7 +222,7 @@ func build_event_editor() -> void:
 	add_body_edit("nodes", ValueType.CUSTOM, {"path": NODE_LIST_FIELD, "left_text": "Nodes (drag in, or type names/paths):"},
 			"trigger_type <= Types.DESTROY")
 	add_body_edit("loop_animation", ValueType.BOOL, {"left_text": "Keep looping:"}, "trigger_type == Types.ANIMATION")
-	add_body_edit("markers", ValueType.CUSTOM, {"path": NODE_LIST_FIELD, "left_text": "Markers, in order (drag in):"},
+	add_body_edit("markers", ValueType.CUSTOM, {"path": MARKER_LIST_FIELD, "left_text": "Markers, in order (drag in):"},
 			"trigger_type == Types.MOVE_TO_MARK")
 	add_body_line_break("trigger_type == Types.MOVE_TO_MARK")
 	add_body_edit("walk_speed", ValueType.NUMBER, {"left_text": "Speed:", "right_text": "m/s", "min": 0.01},
