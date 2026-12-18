@@ -66,6 +66,17 @@ enum TriggeredEventType { REVEAL, HIDE, DESTROY, LIGHTING, EMIT_SIGNAL, ANIMATIO
 	set(value):
 		face_bone = value
 		notify_property_list_changed() # hide / show Flip Facing
+enum EndFacing { WALK_DIRECTION, MARKER }
+## Which way the character faces once it's there.
+## Walk Direction: stays the way it was walking. Marker: turns to face the way the last marker
+## points (its blue Z arrow), so rotate the marker to aim the character.
+@export var end_facing: EndFacing = EndFacing.WALK_DIRECTION:
+	set(value):
+		end_facing = value
+		notify_property_list_changed() # show / hide End Turn
+## Turn this much further than the marker points, in degrees: 90 = to the character's left,
+## -90 = to its right, 180 = the opposite way. 0 = exactly the way the marker points.
+@export_range(-180.0, 180.0, 1.0, "degrees") var end_turn: float = 0.0
 
 const TURN_SPEED := 8.0 # radians per second the walking character turns at (about 1.3 turns a second)
 
@@ -96,8 +107,11 @@ func _validate_property(property: Dictionary) -> void:
 			property.usage &= ~PROPERTY_USAGE_EDITOR # nothing dragged in yet
 		elif property.name == "animation_to_play" and Engine.is_editor_hint():
 			_fill_animation_dropdown(property, animation_tree)
-	elif property.name in ["character_to_move", "path_markers", "walk_speed"]:
+	elif property.name in ["character_to_move", "path_markers", "walk_speed", "end_facing"]:
 		if triggered_event_type != TriggeredEventType.MOVE_TO_MARK:
+			property.usage &= ~PROPERTY_USAGE_EDITOR
+	elif property.name == "end_turn":
+		if triggered_event_type != TriggeredEventType.MOVE_TO_MARK or end_facing != EndFacing.MARKER:
 			property.usage &= ~PROPERTY_USAGE_EDITOR
 	elif property.name == "flip_facing":
 		if triggered_event_type != TriggeredEventType.MOVE_TO_MARK or not face_bone.is_empty():
@@ -332,7 +346,16 @@ func _move_event(from: Node) -> void:
 			_turn_toward(mover, to_mark, front, delta)
 			await scene.process_frame
 
-	# reached the last marker
+	# reached the last marker: turn the way it points, still walking, so the feet move while turning
+	var last := marks[-1]
+	while end_facing == EndFacing.MARKER and is_instance_valid(last):
+		if not is_instance_valid(mover) or not mover.is_inside_tree() \
+				or _read_note(mover, &"trigger_moving") != self:
+			return # the scene changed, or another Move To Mark took over
+		var end_direction := last.global_basis.z.rotated(Vector3.UP, deg_to_rad(end_turn))
+		if _turn_toward(mover, end_direction, front, mover.get_process_delta_time()):
+			break # facing the right way
+		await scene.process_frame
 	mover.set_meta(&"trigger_moving", null)
 	if not is_instance_valid(tree):
 		return
@@ -364,13 +387,16 @@ func _play_state(tree: AnimationTree, state: String) -> void:
 
 # Turns the character left/right toward where it's walking, a bit each frame so it looks smooth.
 # `front` is where its front is, as an angle from its own +Z (see _front_angle).
-func _turn_toward(mover: Node3D, direction: Vector3, front: float, delta: float) -> void:
+# Gives back true once it's facing that way.
+func _turn_toward(mover: Node3D, direction: Vector3, front: float, delta: float) -> bool:
 	var flat := Vector3(direction.x, 0.0, direction.z)
 	if flat.length_squared() < 0.000001:
-		return # going straight up or down: there's no way to face
+		return true # straight up or down: there's no way to face
+	var goal := atan2(flat.x, flat.z) - front
 	var turned := mover.global_rotation
-	turned.y = rotate_toward(turned.y, atan2(flat.x, flat.z) - front, TURN_SPEED * delta)
+	turned.y = rotate_toward(turned.y, goal, TURN_SPEED * delta)
 	mover.global_rotation = turned
+	return absf(angle_difference(turned.y, goal)) < 0.001
 
 
 # Which way the character's front is, as an angle around "up" from its own +Z.

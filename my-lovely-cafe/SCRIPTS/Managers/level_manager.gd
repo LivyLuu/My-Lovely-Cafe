@@ -105,7 +105,6 @@ func get_spawn_point() -> Node3D:
 	return null
 #when customer reaches x point they change from entering to ordering
 func _on_customer_order_result(correct: bool, payment: int) -> void:
-	$"../UI/OrderBubble".show()
 	register_order_result(correct, payment)
 	current_customer = null
 	spawn_timer = randf_range(spawn_interval_range.x, spawn_interval_range.y)
@@ -137,7 +136,6 @@ func _sell_items() -> void:
 	SignalBus.sell_items_checkout.emit()
 
 func customer_dismissed() -> void:
-	$"../UI/OrderBubble".hide()
 	print("level manager sees that cash is collected and customer is dismissed !")
 	
 	pass

@@ -1,7 +1,21 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://broqcdaxk6kg"]
 
 [ext_resource type="PackedScene" uid="uid://b57tpb5uwmsr7" path="res://! PREFABS/dialogue_box_dialogic.tscn" id="1_base"]
-[ext_resource type="Script" path="res://SCRIPTS/Dialogue/dialogic_box.gd" id="2_box"]
+[ext_resource type="Script" uid="uid://dwk0bb4joldwo" path="res://SCRIPTS/Dialogue/dialogic_box.gd" id="2_box"]
 
 [node name="DialogicTimelineBox" unique_id=1846203401 instance=ExtResource("1_base")]
 script = ExtResource("2_box")
+timeline_name = ""
+start_on_ready = false
+voice_names = Dictionary[String, String]({
+"Grandpa Cat": "Grandfather Cat"
+})
+choice_spacing = 0.22
+first_choice_height = -0.55
+side_choice_distance = 2.2
+
+[node name="Root" parent="." index="0" unique_id=1284395170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45586693, 0)
+
+[node name="LookAtModifier3D" parent="Root/Skeleton3D" parent_id_path=PackedInt32Array(824067537) index="1" unique_id=582853098]
+use_angle_limitation = false

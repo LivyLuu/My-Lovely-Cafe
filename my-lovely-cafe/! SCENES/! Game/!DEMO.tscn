@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dq40b6xbvapk3" path="res://SCRIPTS/!start.gd" id="1_8shl1"]
 [ext_resource type="PackedScene" uid="uid://briqqlmnhff5l" path="res://! SCENES/! Game/!Start.tscn" id="1_j8ey5"]
 [ext_resource type="PackedScene" uid="uid://dk2tj0w6kn1ta" path="res://! PREFABS/💡.tscn" id="2_046o8"]
-[ext_resource type="PackedScene" path="res://! PREFABS/dialogic_timeline_box.tscn" id="3_046o8"]
+[ext_resource type="PackedScene" uid="uid://broqcdaxk6kg" path="res://! PREFABS/dialogic_timeline_box.tscn" id="3_046o8"]
 [ext_resource type="PackedScene" uid="uid://uexyammaps33" path="res://! SCENES/! Game/xr_origin.tscn" id="3_o2bab"]
 [ext_resource type="Script" uid="uid://d2uuto752ydm6" path="res://SCRIPTS/resources/menu_items.gd" id="3_xxbfb"]
 [ext_resource type="Material" path="res://addons/godot-xr-tools/materials/pointer.tres" id="4_yq4uu"]
@@ -40,7 +40,7 @@
 [ext_resource type="PackedScene" uid="uid://butuv7qsjfqys" path="res://! PREFABS/Environment/open_sign.tscn" id="38_iuylv"]
 [ext_resource type="PackedScene" uid="uid://dymxj6268wc0q" path="res://! PREFABS/Environment/chair.tscn" id="39_y2q7l"]
 [ext_resource type="PackedScene" uid="uid://dmmq2dlb365xk" path="res://! SCENES/Props/temp_water_cup.tscn" id="41_xxbfb"]
-[ext_resource type="PackedScene" uid="uid://b4q07s3a5sd2v" path="res://! PREFABS/UI/teleport_target.tscn" id="43_1rbtn"]
+[ext_resource type="PackedScene" uid="uid://b4q07s3a5sd2v" path="res://! PREFABS/UI/move_to_mark.tscn" id="43_1rbtn"]
 [ext_resource type="Script" uid="uid://sk4w2ucitp8b" path="res://SCRIPTS/helpers/tutorial.gd" id="45_bjn3d"]
 [ext_resource type="PackedScene" uid="uid://c0nv50tnke0sw" path="res://! PREFABS/Customer/cash_monay.tscn" id="46_n6j2y"]
 
@@ -316,12 +316,6 @@ transform = Transform3D(0.33262214, 0, -0.94306016, 0, 1, 0, 0.94306016, 0, 0.33
 transform = Transform3D(0.5045316, 0, -0.021745995, 0, 0.505, 0, 0.021745995, 0, 0.5045316, 0.022294998, 0.73116183, -0.06626129)
 timeline_name = "res://DIALOGUE/demo_tutorial.dtl"
 start_on_ready = true
-voice_names = Dictionary[String, String]({
-"Grandpa Cat": "Grandfather Cat"
-})
-choice_spacing = 0.22
-first_choice_height = -0.55
-side_choice_distance = 2.2
 dialogue_entrance = &"fade_in_bottom"
 replay_entrance_after_beat = true
 next_scene = ExtResource("1_j8ey5")
@@ -337,11 +331,6 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.40
 [node name="GlassCup" parent="." unique_id=512982795 groups=["water"] instance=ExtResource("41_xxbfb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.940358, 1.047766, -7.375271)
 
-[node name="Grandpa_path" type="Node" parent="." unique_id=1133569432]
-
-[node name="Marker3D" type="Marker3D" parent="Grandpa_path" unique_id=1040929399]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.938331, 1.0408729, -9.653604)
-
 [node name="TUTORIAL" type="Node" parent="." unique_id=784939317 node_paths=PackedStringArray("level_manager")]
 script = ExtResource("45_bjn3d")
 level_manager = NodePath("../LEVELMANAGER")
@@ -353,6 +342,10 @@ visible = false
 
 [node name="TeleportTarget" parent="." unique_id=1631097785 instance=ExtResource("43_1rbtn")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.93042505, 0.006088257, 2.9951522)
+arrow_on = false
+
+[node name="GrandpaPath" parent="." unique_id=2071068223 instance=ExtResource("43_1rbtn")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -5.939681, 1.0477662, -9.64419)
 arrow_on = false
 
 [editable path="XROrigin3D"]

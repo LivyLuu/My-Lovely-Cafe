@@ -23,19 +23,19 @@
 [scene_trigger type="destroy" nodes="["UI/SFX_Button_Highlight"]"]
 [scene_trigger type="animation" target="CATS/Grandpa [CAT]" animation="Sit" loop="true"]
 "Grandpa Cat": Cool you can push a button
+[scene_trigger nodes="["UI/arrow_checkout"]"]
 [hide_after_line]
 "Grandpa Cat": Now we know you're not completely incompetent
-[scene_trigger nodes="["UI/arrow_checkout"]"]
 [wait_for_item item="STATIONS/Cash Register" wait_for="button_pressed"]
 [scene_trigger type="hide" nodes="["UI/arrow_checkout"]"]
+[scene_trigger type="signal" signal="end_day"]
 "Grandpa Cat": Let's actually try and make something now
 yada yada heres how to do the next thing
-[scene_trigger type="move" character="CATS/Grandpa [CAT]" markers="["Grandpa_path/Marker3D"]" walk_animation="walk_001" end_animation="Sit" flip="true"]
+[scene_trigger type="move" character="CATS/Grandpa [CAT]" markers="["GrandpaPath"]" walk_animation="walk_001" end_animation="Sit" flip="true" face="Head" end_facing="marker"]
 "Grandpa Cat": if you need any help or dont know how to make anything i'll be over here
 [hide_after_line]
 "Grandpa Cat": ask me any time
 [scene_trigger type="animation" target="CATS/Grandpa [CAT]" animation="Sleep" loop="true"]
-[scene_trigger type="signal" signal="end_day"]
 [beat]
 [scene_trigger type="animation" target="CATS/Grandpa [CAT]" animation="Sit" loop="true"]
 "Grandpa Cat": actually just kidding
