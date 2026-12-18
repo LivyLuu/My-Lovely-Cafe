@@ -107,6 +107,26 @@ static func animation_suggestions(filter: String, node_text: String) -> Dictiona
 	return result
 
 
+## Dropdown for the face bone field: the bones of the named character's skeleton.
+static func bone_suggestions(filter: String, node_text: String) -> Dictionary:
+	var result := {}
+	var scene := _edited_scene()
+	if scene == null or node_text.strip_edges().is_empty():
+		return result
+	var node := scene.get_node_or_null(NodePath(node_text))
+	if node == null:
+		node = scene.find_child(node_text, true, false)
+	if node == null:
+		return result
+	for skeleton: Skeleton3D in node.find_children("*", "Skeleton3D", true, false):
+		for bone in skeleton.get_bone_count():
+			var bone_name := skeleton.get_bone_name(bone)
+			if filter.is_empty() or filter.to_lower() in bone_name.to_lower():
+				result[bone_name] = {"value": bone_name, "editor_icon": ["BoneAttachment3D", "EditorIcons"]}
+		break # the character's own skeleton, not ones in things it carries
+	return result
+
+
 ## Drag and drop: is this nodes dragged from the Scene dock? It sends
 ## {"type": "nodes", "nodes": [full paths]}, the same thing a NodePath slot in the Inspector takes.
 static func is_dragged_nodes(data: Variant) -> bool:

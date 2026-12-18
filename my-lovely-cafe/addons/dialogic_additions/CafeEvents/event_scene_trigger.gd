@@ -34,6 +34,8 @@ enum Types { REVEAL, HIDE, DESTROY, EMIT_SIGNAL, ANIMATION, MOVE_TO_MARK }
 @export var end_animation := ""
 ## Move To Mark: turn this on if the character walks backwards.
 @export var flip_facing := false
+## Move To Mark: which bone leads the way, like the Head. Empty = the model's +Z (and Flip).
+@export var face_bone := ""
 ## Wait this many seconds before doing it. The dialogue doesn't wait: it carries on meanwhile.
 @export var delay := 0.0
 
@@ -84,6 +86,7 @@ func _build_trigger() -> EventTrigger:
 			trigger.walk_animation = walk_animation
 			trigger.end_animation = end_animation
 			trigger.flip_facing = flip_facing
+			trigger.face_bone = face_bone
 	return trigger
 #endregion ------------------------
 
@@ -142,6 +145,7 @@ func get_shortcode_parameters() -> Dictionary:
 		"walk_animation": {"property": "walk_animation", "default": ""},
 		"end_animation": {"property": "end_animation", "default": ""},
 		"flip": {"property": "flip_facing", "default": false},
+		"face": {"property": "face_bone", "default": ""},
 		"delay": {"property": "delay", "default": 0.0},
 	}
 
@@ -199,7 +203,13 @@ func build_event_editor() -> void:
 	add_body_edit("end_animation", ValueType.DYNAMIC_OPTIONS, {"left_text": "Then:", "placeholder": "(keep walking anim)",
 			"mode": 3, "suggestions_func": func(filter: String) -> Dictionary: return Helpers.animation_suggestions(filter, character)},
 			"trigger_type == Types.MOVE_TO_MARK")
-	add_body_edit("flip_facing", ValueType.BOOL, {"left_text": "Walks backwards (flip facing):"}, "trigger_type == Types.MOVE_TO_MARK")
+	add_body_edit("face_bone", ValueType.DYNAMIC_OPTIONS, {"left_text": "Face with:", "placeholder": "(model's front)",
+			"mode": 3, "suggestions_func": func(filter: String) -> Dictionary: return Helpers.bone_suggestions(filter, character),
+			"tooltip": "The bone that should lead the way, like the Head. The character turns so it points where it walks."},
+			"trigger_type == Types.MOVE_TO_MARK")
+	# Only without a face bone: the bone already says which way is the front.
+	add_body_edit("flip_facing", ValueType.BOOL, {"left_text": "Walks backwards (flip facing):"},
+			"trigger_type == Types.MOVE_TO_MARK and face_bone.is_empty()")
 	add_body_line_break()
 	add_body_edit("delay", ValueType.NUMBER, {"left_text": "Delay:", "right_text": "seconds", "min": 0.0})
 #endregion ------------------------

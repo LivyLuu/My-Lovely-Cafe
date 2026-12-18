@@ -58,7 +58,14 @@ enum TriggeredEventType { REVEAL, HIDE, DESTROY, LIGHTING, EMIT_SIGNAL, ANIMATIO
 ## The animation to play once it reaches the last marker. Empty = keep the walk animation.
 @export var end_animation: String = ""
 ## The character turns to face where it's walking. Turn this on if it walks backwards.
+## (Not needed when Face Bone is set: the bone decides which way is the front.)
 @export var flip_facing: bool = false
+## Which part of the character leads the way, like its Head bone. The character turns so this
+## bone points where it's walking, whichever way the model was made. Empty = the model's +Z.
+@export var face_bone: String = "":
+	set(value):
+		face_bone = value
+		notify_property_list_changed() # hide / show Flip Facing
 
 const TURN_SPEED := 8.0 # radians per second the walking character turns at (about 1.3 turns a second)
 
@@ -89,9 +96,19 @@ func _validate_property(property: Dictionary) -> void:
 			property.usage &= ~PROPERTY_USAGE_EDITOR # nothing dragged in yet
 		elif property.name == "animation_to_play" and Engine.is_editor_hint():
 			_fill_animation_dropdown(property, animation_tree)
-	elif property.name in ["character_to_move", "path_markers", "walk_speed", "flip_facing"]:
+	elif property.name in ["character_to_move", "path_markers", "walk_speed"]:
 		if triggered_event_type != TriggeredEventType.MOVE_TO_MARK:
 			property.usage &= ~PROPERTY_USAGE_EDITOR
+	elif property.name == "flip_facing":
+		if triggered_event_type != TriggeredEventType.MOVE_TO_MARK or not face_bone.is_empty():
+			property.usage &= ~PROPERTY_USAGE_EDITOR # the face bone already says which way is the front
+	elif property.name == "face_bone":
+		if triggered_event_type != TriggeredEventType.MOVE_TO_MARK or character_to_move.is_empty():
+			property.usage &= ~PROPERTY_USAGE_EDITOR # no character dragged in yet
+		elif Engine.is_editor_hint():
+			# a dropdown of the character's bones that also lets you clear it or type your own
+			property.hint = PROPERTY_HINT_ENUM_SUGGESTION
+			property.hint_string = ",".join(_bone_choices(character_to_move))
 	elif property.name in ["walk_animation", "end_animation"]:
 		if triggered_event_type != TriggeredEventType.MOVE_TO_MARK or character_to_move.is_empty():
 			property.usage &= ~PROPERTY_USAGE_EDITOR # no character dragged in yet
@@ -297,6 +314,7 @@ func _move_event(from: Node) -> void:
 
 	var scene := mover.get_tree()
 	var speed := maxf(walk_speed, 0.01) # 0 would never get there
+	var front := _front_angle(mover) # worked out once, so a bobbing head doesn't make it wobble
 	for mark in marks:
 		while true:
 			if not is_instance_valid(mover) or not mover.is_inside_tree() \
@@ -311,7 +329,7 @@ func _move_event(from: Node) -> void:
 				mover.global_position = mark.global_position # arrived: on to the next marker
 				break
 			mover.global_position += to_mark.normalized() * step
-			_turn_toward(mover, to_mark, delta)
+			_turn_toward(mover, to_mark, front, delta)
 			await scene.process_frame
 
 	# reached the last marker
@@ -345,17 +363,49 @@ func _play_state(tree: AnimationTree, state: String) -> void:
 		playback.start(state)
 
 # Turns the character left/right toward where it's walking, a bit each frame so it looks smooth.
-# +Z counts as the front, which is how imported .glb/.fbx characters face. flip_facing is for ones
-# that face the other way.
-func _turn_toward(mover: Node3D, direction: Vector3, delta: float) -> void:
+# `front` is where its front is, as an angle from its own +Z (see _front_angle).
+func _turn_toward(mover: Node3D, direction: Vector3, front: float, delta: float) -> void:
 	var flat := Vector3(direction.x, 0.0, direction.z)
 	if flat.length_squared() < 0.000001:
 		return # going straight up or down: there's no way to face
-	if flip_facing:
-		flat = -flat
 	var turned := mover.global_rotation
-	turned.y = rotate_toward(turned.y, atan2(flat.x, flat.z), TURN_SPEED * delta)
+	turned.y = rotate_toward(turned.y, atan2(flat.x, flat.z) - front, TURN_SPEED * delta)
 	mover.global_rotation = turned
+
+
+# Which way the character's front is, as an angle around "up" from its own +Z.
+# With a Face Bone: the direction from the character's middle to that bone (its resting spot, so
+# an animation moving the head doesn't change it). Without one: +Z, which is how imported
+# .glb/.fbx characters face, or the opposite way if Flip Facing is on.
+func _front_angle(mover: Node3D) -> float:
+	if not face_bone.is_empty():
+		for skeleton: Skeleton3D in mover.find_children("*", "Skeleton3D", true, false):
+			var bone := skeleton.find_bone(face_bone)
+			if bone < 0:
+				continue
+			var bone_at := skeleton.global_transform * skeleton.get_bone_global_rest(bone).origin
+			var in_character := mover.global_transform.affine_inverse() * bone_at # as the character sees it
+			if Vector2(in_character.x, in_character.z).length() > 0.001:
+				return atan2(in_character.x, in_character.z)
+			push_warning("EventTrigger: %s's %s bone is right above its middle, so it can't tell which way is the front. Pick a bone further forward, like the nose." % [mover.name, face_bone])
+			break
+		push_warning("EventTrigger: %s has no bone called '%s', so facing its +Z instead" % [mover.name, face_bone])
+	return PI if flip_facing else 0.0
+
+
+# Editor only: the bones of the character at `path`, for the Face Bone dropdown.
+func _bone_choices(path: NodePath) -> PackedStringArray:
+	var names := PackedStringArray()
+	var dialogue := _find_my_dialogue()
+	if dialogue == null or path.is_empty():
+		return names
+	var character := _find_node(dialogue, path)
+	if character:
+		for skeleton: Skeleton3D in character.find_children("*", "Skeleton3D", true, false):
+			for bone in skeleton.get_bone_count():
+				names.append(skeleton.get_bone_name(bone))
+			break
+	return names
 #endregion ------------------------
 
 
