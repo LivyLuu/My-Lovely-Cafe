@@ -46,6 +46,7 @@ var _choice_buttons: Array[Node3D] = []
 var _hidden_by_wait := false # true while a [wait] has the box hidden
 var _full_line := "" # the current line without tags, so an appended part ([n+]) can add onto it
 var _hide_after_next_line := -1.0 # seconds, set by a "Hide Box After Line" event (-1 = off)
+var _pauses: Array[Dictionary] = [] # the [pause=1] tags in the current line: where, and how long
 
 
 # The Events list belongs to the normal box: here the timeline replaces it, so hide it.
@@ -158,12 +159,50 @@ func _on_about_to_show_text(info: Dictionary) -> void:
 # Dialogic has the line ready: type it out with the normal box's typing (voice blips included).
 func _on_text_started(info: Dictionary) -> void:
 	var line := _tag_regex.sub(String(info.get("text", "")), "", true)
+	var starts_at := 0
 	if info.get("append", false):
+		starts_at = _full_line.length()
 		line = _full_line + line # an [n+] part adds onto the line already showing
 	_full_line = line
+	_pauses = _find_pauses(starts_at)
 	_type_line(line)
 	if _line_typed:
 		_on_line_typed.call_deferred() # nothing to type (no label): tell Dialogic right away
+
+
+# Dialogic cuts [pause=1] out of the text, but remembers where it was and for how long.
+func _find_pauses(starts_at: int) -> Array[Dictionary]:
+	var found: Array[Dictionary] = []
+	for effect: Dictionary in Dialogic.Text.parsed_text_effect_info:
+		if effect["execution_info"]["callable"].get_method() != &"effect_pause":
+			continue # some other tag, like [speed]
+		var value := String(effect["value"]).trim_suffix("!")
+		found.append({
+			"at": starts_at + int(effect["index"]), # how many letters come before the pause
+			"seconds": float(value) if value else 0.5, # a plain [pause] is half a second
+		})
+	return found
+
+
+# Types like the normal box, but stops for a moment at each [pause].
+func _type_line(line: String) -> void:
+	super(line)
+	if _pauses.is_empty() or dialogue_label == null:
+		return
+	_typing.kill() # swap the normal typing for one with the pauses in it
+	_typing = create_tween()
+	var from := 0
+	for pause in _pauses:
+		_type_part(line, from, pause.at)
+		_typing.tween_interval(pause.seconds)
+		from = pause.at
+	_type_part(line, from, line.length())
+	_typing.finished.connect(_on_line_typed)
+
+
+func _type_part(line: String, from: int, to: int) -> void:
+	if to > from:
+		_typing.tween_method(_reveal_up_to.bind(line), from, to, (to - from) / characters_per_second)
 
 
 # Our typing finished (on its own, or sped up). Dialogic is waiting to hear this: its own 2D text

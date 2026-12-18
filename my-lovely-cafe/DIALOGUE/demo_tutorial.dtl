@@ -55,7 +55,7 @@ yada yada heres how to do the next thing
 - Let's close up. | [side="true"]
 "Grandpa Cat": Great.
 [time_of_day light="💡" time="midday" transition="3.0" wait="0.2"]
-"Grandpa Cat": My, my... look at the hour.[pause=1] Where ever has the time gone?
+"Grandpa Cat": My, my... look at the hour.[pause=1.0] Where ever has the time gone?
 "Grandpa Cat": Let's go get some employees shall we?
 "Grandpa Cat": See that spot behind you? Click on it whenever you're ready to close up.
 [scene_trigger nodes="["STATIONS/teleport"]"]
