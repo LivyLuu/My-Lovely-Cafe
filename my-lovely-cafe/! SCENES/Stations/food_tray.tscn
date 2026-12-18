@@ -6,5 +6,5 @@
 [node name="food_tray" unique_id=1961634695 instance=ExtResource("1_cgs6w")]
 transform = Transform3D(1.145, 0, 0, 0, 1.145, 0, 0, 0, 1.145, 0, 0, 0)
 
-[node name="Cube" parent="." index="0" unique_id=1139190293]
+[node name="Cube" parent="." index="0" unique_id=852085126]
 surface_material_override/0 = ExtResource("2_lw7yw")

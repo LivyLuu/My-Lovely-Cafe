@@ -54,7 +54,7 @@ yada yada heres how to do the next thing
 	[wait_for_item item="STATIONS/Cash Register" wait_for="button_pressed"]
 - Let's close up. | [side="true"]
 "Grandpa Cat": Great.
-[time_of_day light="💡" time="night" wait="0.2"]
+[time_of_day light="💡" time="midday" transition="3.0" wait="0.2"]
 "Grandpa Cat": My, my... look at the hour.[pause=1] Where ever has the time gone?
 "Grandpa Cat": See that space behind you? Go ahead and give it a click when you're ready to close up.
 [scene_trigger nodes="["STATIONS/teleport"]"]

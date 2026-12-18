@@ -135,6 +135,7 @@ disabled = true
 
 [node name="SnapZone2" parent="." index="7" unique_id=26238234 instance=ExtResource("2_00h6v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0999582, 0.4502964, 0)
+visible = false
 grab_distance = 0.1
 snap_require = "k_cup_combined"
 

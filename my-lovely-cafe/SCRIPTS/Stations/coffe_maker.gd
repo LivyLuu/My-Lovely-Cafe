@@ -13,6 +13,7 @@ func _on_ready() -> void:
 	coffee_maker_open = false
 	lid_button.show()
 	k_cup_snap_zone.hide()
+	$SnapZone2.hide()
 
 func _on_button_button_pressed(_button: Variant) -> void:
 	if not snap_zone.has_snapped_object():
@@ -52,11 +53,12 @@ func _open_coffee_maker() -> void:
 	lid_button.hide()
 	k_cup_snap_zone.show()
 	pop_up_lid.set_blend_shape_value(pop_up_lid.find_blend_shape_by_name("Pop Top"), 1.0)
-
+	$SnapZone2.show()
+	
 func _close_coffee_maker() -> void:
 	coffee_maker_open = false
 	lid_button.show()
-
+	$SnapZone2.hide()
 
 func _on_top_button_button_pressed(button: Variant) -> void:
 	if not coffee_maker_open:
