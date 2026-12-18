@@ -110,6 +110,9 @@ func _on_customer_order_result(correct: bool, payment: int) -> void:
 	spawn_timer = randf_range(spawn_interval_range.x, spawn_interval_range.y)
 func _end_day() -> void:
 	day_active = false
+	# Whoever is still here goes home, so nobody from this day is left asking for the old menu
+	if is_instance_valid(current_customer):
+		current_customer.go_home()
 	end_level()
 	
 func register_order_result(correct: bool, payment: int) -> void:

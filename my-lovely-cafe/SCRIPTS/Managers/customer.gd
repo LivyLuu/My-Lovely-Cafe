@@ -20,6 +20,7 @@ var customer_plans_to_walk: Array[Node3D] = []
 var current_index: int = 0
 var current_tile
 var waiting_for_sale: bool = false
+var walk_tween: Tween   # the walk to the next tile, so leaving can stop it
 var item_profit: int = 0
 
 @export var sink_depth: float = 2.5   # meters to drop below the floor
@@ -79,9 +80,9 @@ func _advance() -> void:
  
 	_face_toward(next_tile.global_position)
  
-	var tween := create_tween()
-	tween.tween_property(self, "global_position", next_tile.global_position, duration)
-	await tween.finished
+	walk_tween = create_tween()
+	walk_tween.tween_property(self, "global_position", next_tile.global_position, duration)
+	await walk_tween.finished
  
 	current_tile = next_tile
 	current_index += 1
@@ -97,6 +98,8 @@ func _advance() -> void:
 	_advance()
 
 func _on_item_ready_to_sell(item: MenuItem) -> void:
+	if state == State.LEAVING_HAPPY or state == State.LEAVING_UPSET:
+		return   # already on the way out
 	print("customer sees ", item.display_name, " on the counter")
 	served_item = item
 	waiting_for_sale = true
@@ -144,6 +147,19 @@ func _leave_happy():
 	#update GameManager total_money to desired_item.
 	#add points + 1 to customers served
 	SignalBus.item_profit_being_totalled.emit(desired_item.price)
+	_sink_and_leave()
+
+# The day is over: leave without buying anything. Called by the level manager.
+func go_home() -> void:
+	if state == State.LEAVING_HAPPY or state == State.LEAVING_UPSET:
+		return   # already leaving
+	state = State.LEAVING_UPSET
+	waiting_for_sale = false
+	_sink_and_leave()
+
+func _sink_and_leave() -> void:
+	if walk_tween:
+		walk_tween.kill()   # stop walking, or the walk and the sinking would pull against each other
 	$Customer/Skeleton3D/Collider.collision_layer = 0   # don't bump cups or the player on the way down
 	SignalBus.customer_exiting.emit()
 	var tween := create_tween()
