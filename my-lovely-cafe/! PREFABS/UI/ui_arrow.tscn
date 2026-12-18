@@ -19,7 +19,7 @@ frame_3/texture = ExtResource("3_5yqi4")
 frame_3/duration = 0.3
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qsax4"]
-albedo_color = Color(1, 1, 1, 0)
+transparency = 1
 albedo_texture = SubResource("AnimatedTexture_5oyrw")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_umiwu"]

@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dhmc7wmref8bc" path="res://! PREFABS/World_music.tscn" id="11_j1ex7"]
 [ext_resource type="Texture2D" uid="uid://db7leb75txeb2" path="res://ASSETS/2D/speech_bubble.png" id="12_gld0i"]
 [ext_resource type="Texture2D" uid="uid://dtli0hxctnp15" path="res://ASSETS/2D/coffee_ico.png" id="13_eioiw"]
-[ext_resource type="PackedScene" uid="uid://dlalda2fnrej1" path="res://UI/ui_arrow.tscn" id="14_altur"]
+[ext_resource type="PackedScene" uid="uid://dlalda2fnrej1" path="res://! PREFABS/UI/ui_arrow.tscn" id="14_altur"]
 [ext_resource type="PackedScene" uid="uid://bonlrqxudpgmw" path="res://! PREFABS/UI/mission_highlight.tscn" id="15_1juhy"]
 [ext_resource type="PackedScene" uid="uid://ct5gasyu8xbcn" path="res://ASSETS/UI/sfx_click_point.tscn" id="16_50lpt"]
 [ext_resource type="PackedScene" uid="uid://2eunpo7spxvw" path="res://! PREFABS/Environment/outdoors.tscn" id="17_5qmii"]

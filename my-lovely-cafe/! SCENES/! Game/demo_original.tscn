@@ -20,7 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://bn56reoabl3gf" path="res://! PREFABS/Environment/house.tscn" id="16_kt41t"]
 [ext_resource type="PackedScene" uid="uid://dw8id1l0s3lnn" path="res://! PREFABS/Environment/counter.tscn" id="17_fad2j"]
 [ext_resource type="Script" uid="uid://b0827lr2sis" path="res://SCRIPTS/Dialogue/dialogue_event.gd" id="19_i0oun"]
-[ext_resource type="PackedScene" uid="uid://dlalda2fnrej1" path="res://UI/ui_arrow.tscn" id="19_o2bab"]
+[ext_resource type="PackedScene" uid="uid://dlalda2fnrej1" path="res://! PREFABS/UI/ui_arrow.tscn" id="19_o2bab"]
 [ext_resource type="Script" uid="uid://ceuedwpotbi47" path="res://SCRIPTS/Dialogue/text_event.gd" id="20_d16h2"]
 [ext_resource type="PackedScene" uid="uid://c6demegil2q8k" path="res://! PREFABS/stations/trash_can.tscn" id="21_4oqna"]
 [ext_resource type="PackedScene" uid="uid://dblrvafjtw1lh" path="res://! SCENES/Stations/coffe_maker.tscn" id="21_8o4tc"]
