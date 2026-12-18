@@ -142,6 +142,14 @@ func play(from: Node) -> void:
 		TriggeredEventType.ANIMATION: _animation_event(from) # not awaited: the dialogue carries on
 		TriggeredEventType.MOVE_TO_MARK: _move_event(from) # not awaited: the dialogue carries on while they walk
 
+# The same, but you can await it: for a Move To Mark it only comes back once the character has reached
+# the last marker (or can't get there, because it or the scene is gone). The rest is done right away.
+func play_and_wait(from: Node) -> void:
+	if triggered_event_type == TriggeredEventType.MOVE_TO_MARK:
+		await _move_event(from)
+	else:
+		play(from)
+
 func _reveal_event(from: Node) -> void:
 	for node in _get_nodes(from, nodes_to_reveal):
 		if node.has_method("show"): # a plain Node (like a folder in the tree) can't show or hide

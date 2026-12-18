@@ -5,7 +5,8 @@ extends DialogicEvent
 ## animation, or walk a character along markers. The same as the EventTrigger in the normal
 ## dialogue box (it hands the work to an EventTrigger), but written in a Dialogic timeline.
 ## Nodes are named instead of dragged in: a path from the scene's root, or just a name.
-## The dialogue carries straight on: it doesn't wait for an animation or a walk to finish.
+## The dialogue carries straight on, except for Move To Mark: that one waits until the character gets
+## there, unless "Move while talking" is ticked.
 
 const Helpers := preload("cafe_dialogic_helpers.gd")
 
@@ -37,14 +38,24 @@ enum Types { REVEAL, HIDE, DESTROY, EMIT_SIGNAL, ANIMATION, MOVE_TO_MARK }
 @export var flip_facing := false
 ## Move To Mark: which bone leads the way, like the Head. Empty = the model's +Z (and Flip).
 @export var face_bone := ""
-## Wait this many seconds before doing it. The dialogue doesn't wait: it carries on meanwhile.
+## Move To Mark: on = the dialogue carries on while the character walks.
+## Off = it waits until the character has reached the last marker.
+@export var move_while_talking := false
+## Wait this many seconds before doing it. The dialogue carries on meanwhile (except for a
+## Move To Mark without "Move while talking", which the dialogue waits for).
 @export var delay := 0.0
 
 
 #region --------- EXECUTE ---------
 func _execute() -> void:
 	var trigger := _build_trigger()
-	if delay > 0.0:
+	if trigger_type == Types.MOVE_TO_MARK and not move_while_talking:
+		if delay > 0.0:
+			await dialogic.get_tree().create_timer(delay).timeout
+		await trigger.play_and_wait(dialogic.get_tree().root)
+		if not _still_playing():
+			return # something else ended the dialogue while they were walking
+	elif delay > 0.0:
 		_play_later(trigger) # not awaited: like the normal box, the dialogue carries straight on
 	else:
 		trigger.play(dialogic.get_tree().root)
@@ -54,6 +65,13 @@ func _execute() -> void:
 func _play_later(trigger: EventTrigger) -> void:
 	await dialogic.get_tree().create_timer(delay).timeout
 	trigger.play(dialogic.get_tree().root)
+
+
+# Is the dialogue still at this event?
+func _still_playing() -> bool:
+	var index := dialogic.current_event_idx
+	var events := dialogic.current_timeline_events
+	return index >= 0 and index < events.size() and events[index] == self
 
 
 # An EventTrigger set up like this event. The paths it gets are full paths ("/root/..."), so it
@@ -147,6 +165,7 @@ func get_shortcode_parameters() -> Dictionary:
 		"end_animation": {"property": "end_animation", "default": ""},
 		"flip": {"property": "flip_facing", "default": false},
 		"face": {"property": "face_bone", "default": ""},
+		"while_talking": {"property": "move_while_talking", "default": false},
 		"delay": {"property": "delay", "default": 0.0},
 	}
 
@@ -166,6 +185,7 @@ func _type_suggestions() -> Dictionary:
 #region --------- EDITOR ---------
 const NODE_LIST_FIELD := "res://addons/dialogic_additions/CafeEvents/field_node_list.tscn"
 const NODE_PICK_FIELD := "res://addons/dialogic_additions/CafeEvents/field_node_pick.tscn"
+const WHILE_TALKING_CHECKBOX := "res://addons/dialogic_additions/CafeEvents/field_move_while_talking.tscn"
 
 
 func build_event_editor() -> void:
@@ -201,7 +221,7 @@ func build_event_editor() -> void:
 	add_body_edit("walk_animation", ValueType.DYNAMIC_OPTIONS, {"left_text": "Walk animation:", "placeholder": "(none)",
 			"mode": 3, "suggestions_func": func(filter: String) -> Dictionary: return Helpers.animation_suggestions(filter, character)},
 			"trigger_type == Types.MOVE_TO_MARK")
-	add_body_edit("end_animation", ValueType.DYNAMIC_OPTIONS, {"left_text": "Then:", "placeholder": "(keep walking anim)",
+	add_body_edit("end_animation", ValueType.DYNAMIC_OPTIONS, {"left_text": "Then:", "placeholder": "(end animation)",
 			"mode": 3, "suggestions_func": func(filter: String) -> Dictionary: return Helpers.animation_suggestions(filter, character)},
 			"trigger_type == Types.MOVE_TO_MARK")
 	add_body_edit("face_bone", ValueType.DYNAMIC_OPTIONS, {"left_text": "Face with:", "placeholder": "(pick the head bone)",
@@ -212,5 +232,8 @@ func build_event_editor() -> void:
 	add_body_edit("flip_facing", ValueType.BOOL, {"left_text": "Walks backwards (flip facing):"},
 			"trigger_type == Types.MOVE_TO_MARK and face_bone.is_empty()")
 	add_body_line_break()
+	add_body_edit("move_while_talking", ValueType.CUSTOM, {"path": WHILE_TALKING_CHECKBOX,
+			"tooltip": "On: the dialogue carries on while the character walks.\nOff: it waits until the character gets there."},
+			"trigger_type == Types.MOVE_TO_MARK")
 	add_body_edit("delay", ValueType.NUMBER, {"left_text": "Delay:", "right_text": "seconds", "min": 0.0})
 #endregion ------------------------
