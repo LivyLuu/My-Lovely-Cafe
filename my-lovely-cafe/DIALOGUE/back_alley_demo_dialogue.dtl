@@ -1,9 +1,9 @@
 [beat length="4.0"]
 "Grandpa Cat": Every successful business starts with a strong recruitment strategy.
-"Grandpa Cat": I've got just the candidates. No references, no background checks, no questions.
+"Grandpa Cat": I've got just the candidates.[pause=1.0] No references,[pause=1.0] no background checks,[pause=1.0] no questions.
 "Grandpa Cat": .[pause=1.0] .[pause=1.0] .
 "Grandpa Cat": What?
 "Grandpa Cat": You think our workforce is going to assemble itself?[pause=2.0] Just think about it!
-[scene_trigger type="move" character="Grandpa [CAT]" markers="["1", "2"]" walk_animation="jump_air" end_animation="Sit" face="Head" while_talking="true"]
-"Grandpa Cat": There's a whole pool of unemployed talent just waiting for us. [pause=2.0]Right behind the 711.
+[scene_trigger type="move" character="Grandpa [CAT]" markers="["1", "2"]" marker_animations="["walk_001", "jump_air"]" walk_animation="jump_air" end_animation="Sit" face="Head" while_talking="true"]
+"Grandpa Cat": There's a whole pool of unemployed talent just waiting for us. [pause=2.0]Right behind the Shlevin.
 "Grandpa Cat": Just take that crunchy treat behind you and toss it  at the nearest fella who'll bite
