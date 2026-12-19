@@ -13,7 +13,6 @@
 [ext_resource type="Material" path="res://addons/godot-xr-tools/materials/pointer.tres" id="10_sgid1"]
 [ext_resource type="PackedScene" uid="uid://c73e8pdrenosw" path="res://! PREFABS/Environment/Outdoor/alley.tscn" id="12_sladx"]
 [ext_resource type="PackedScene" uid="uid://cuxgpxjcippuj" path="res://! PREFABS/Cats/grandpa[CAT].tscn" id="13_h1w4f"]
-[ext_resource type="PackedScene" uid="uid://bcddmwrun5bab" path="res://! PREFABS/Cats/Kyo[CAT].tscn" id="14_jc7lf"]
 [ext_resource type="PackedScene" uid="uid://belmcpao35kfv" path="res://ASSETS/3D/Environment/CAFE_F2.glb" id="15_un2do"]
 [ext_resource type="PackedScene" uid="uid://broqcdaxk6kg" path="res://! PREFABS/MAIN_DIALOGUE_MANAGER.tscn" id="16_ko6xp"]
 [ext_resource type="PackedScene" uid="uid://bn3p0xk3hfxqr" path="res://! PREFABS/Environment/Interior/backroom.tscn" id="17_335j7"]
@@ -218,11 +217,20 @@ bottom_radius = 0.26
 [sub_resource type="BoxShape3D" id="BoxShape3D_ppey8"]
 size = Vector3(3.2889404, 21.10707, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_u77bx"]
+size = Vector3(5.203064, 9.136055, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ri0jq"]
+size = Vector3(6.789154, 9.136055, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ko6xp"]
+size = Vector3(17.24929, 25.662632, 1)
+
 [node name="!Start" type="Node3D" unique_id=1824626723]
 script = ExtResource("1_357oh")
 
 [node name="XROrigin3D" parent="." unique_id=1179157175 instance=ExtResource("9_6fkgs")]
-transform = Transform3D(-0.4312513, 0, -0.9022319, 0, 1, 0, 0.9022319, 0, -0.4312513, -9.77171, 0, -17.884315)
+transform = Transform3D(-0.9519746, 0, -0.30617726, 0, 1, 0, 0.30617726, 0, -0.9519746, -9.241645, 0, -19.452646)
 
 [node name="MovementSprint" parent="XROrigin3D/LeftHand" parent_id_path=PackedInt32Array(1179157175, 926970644) index="3" unique_id=1819208029]
 enabled = false
@@ -417,10 +425,6 @@ transform = Transform3D(0.50475824, 0, -0.015624598, 0, 0.505, 0, 0.015624598, 0
 timeline_name = "back_alley_demo_dialogue"
 start_on_ready = true
 
-[node name="Kyo [CAT]" parent="." unique_id=1314899035 instance=ExtResource("14_jc7lf")]
-transform = Transform3D(0.5190269, 0, -0.8547579, 0, 1, 0, 0.8547579, 0, 0.5190269, 3.7476234, 0.011207221, -19.02548)
-starting_animation = "Sleep"
-
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=3189813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.760044, 0, -17.044216)
 mesh = SubResource("CylinderMesh_w67h8")
@@ -446,6 +450,22 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PLAYER BOUNDARIES" unique_id=2056295425]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.796936, 10.053535, -21.418608)
 shape = SubResource("BoxShape3D_ppey8")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="PLAYER BOUNDARIES" unique_id=1464176877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.753998, 4.0680275, -9.329876)
+shape = SubResource("BoxShape3D_u77bx")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="PLAYER BOUNDARIES" unique_id=1151394785]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15.885378, 4.0680275, -13.499212)
+shape = SubResource("BoxShape3D_ri0jq")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="PLAYER BOUNDARIES" unique_id=25832928]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.7353048, 4.0680275, -18.50439)
+shape = SubResource("BoxShape3D_ri0jq")
+
+[node name="ROOF" type="CollisionShape3D" parent="PLAYER BOUNDARIES" unique_id=473417421]
+transform = Transform3D(1.9106855e-15, -1, 4.371139e-08, -4.371139e-08, -4.371139e-08, -1, 1, 0, -4.371139e-08, -5.5279837, 6.8543067, -15.691757)
+shape = SubResource("BoxShape3D_ko6xp")
 
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/LeftHand/LeftHand"]
