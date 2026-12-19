@@ -11,4 +11,5 @@ id_name = &"grandfather_cat"
 display_name = "Grandfather Cat"
 portrait = ExtResource("1_2rlln")
 voice = ExtResource("3_ksxqm")
+personality = 1
 metadata/_custom_type_script = "uid://0udydmoqas0c"

@@ -6,3 +6,6 @@ class_name CharacterData
 @export var display_name: String
 @export var portrait: Texture2D
 @export var voice: AudioStreamMP3
+enum PersonalityType { CUTE, GRUMPY, SHY }
+
+@export var personality: PersonalityType = PersonalityType.CUTE
