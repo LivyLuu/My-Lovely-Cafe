@@ -2,6 +2,25 @@
 class_name CatControl
 extends Node3D
 
+@export_group("Data") #color: #6d97a7
+
+@export var character_data: Resource
+
+enum StartingState { ENTERING, IDLE, INTERESTED, COLLECTED }
+@export var starting_state: StartingState = StartingState.ENTERING:
+	set(value):
+		starting_state = value
+		if not is_node_ready():
+			return # still loading: the @onready lights don't exist yet
+		match starting_state:
+			StartingState.ENTERING: _entering()
+			StartingState.IDLE: _idle()
+			StartingState.INTERESTED: _interested()
+			StartingState.COLLECTED: _collected()
+		starting_state_changed.emit(starting_state)
+signal starting_state_changed(new_starting_state: StartingState)
+@export var is_collectable: bool = false
+
 @export_group("Main") #color: #6d97a7
 const SPEED = 4.0
 
@@ -239,3 +258,22 @@ func _apply_appearance(after_animation: bool) -> void:
 			var from_animation := mesh.get_blend_shape_value(i)
 			mesh.set_blend_shape_value(i, lerpf(mine, 1.0, from_animation))
 #endregion ------------------------
+
+func _entering() -> void:
+	# follow Marker 3D path
+	# set vision box settings to small 
+	pass
+	
+func _idle() -> void:
+	# choose random animation and direction
+	
+	pass
+func _interested() -> void:
+	# set vision box settings to large
+	# move at X speed 
+	pass
+func _collected() -> void:
+	pass
+			
+# if is collectable 
+#  set state from dropdown "entering" "idle" "interested" "collected"!

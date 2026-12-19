@@ -1,6 +1,11 @@
 extends Node
+class_name AlleyManager
 
-@export var cats_collectable: bool = true
+@export var gate_open: bool = true
+@export var shadow_cats: bool = true
+@export var collectable_cats: Array[CharacterData] = []
+
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

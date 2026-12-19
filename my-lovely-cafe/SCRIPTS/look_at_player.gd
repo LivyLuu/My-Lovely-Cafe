@@ -2,6 +2,8 @@
 extends Node3D
 
 #drag and drop for other npcs
+
+
 @export var vision_area: Area3D 
 @export var look_at_modifier: LookAtModifier3D
 

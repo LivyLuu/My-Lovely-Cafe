@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://cpugr4shlni4x"]
+
+[ext_resource type="Texture2D" uid="uid://ckca2d1ga8q6q" path="res://ASSETS/2D/Characters/ico_grandpa_cat.png" id="1_2rlln"]
+[ext_resource type="Script" uid="uid://0udydmoqas0c" path="res://SCRIPTS/resources/character_data.gd" id="2_ppnro"]
+[ext_resource type="AudioStream" uid="uid://ckxoumax8b0xu" path="res://ASSETS/Audio/Cat Talk/Grandpa.mp3" id="3_ksxqm"]
+
+[resource]
+script = ExtResource("2_ppnro")
+unlocked = true
+id_name = &"grandfather_cat"
+display_name = "Grandfather Cat"
+portrait = ExtResource("1_2rlln")
+voice = ExtResource("3_ksxqm")
+metadata/_custom_type_script = "uid://0udydmoqas0c"

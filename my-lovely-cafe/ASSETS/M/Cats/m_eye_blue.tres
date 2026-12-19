@@ -5,15 +5,15 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_6odjd")
-shader_parameter/base_color = Color(0.40800002, 0.5406, 0.85, 1)
+shader_parameter/base_color = Color(0.21419998, 0.61614, 0.63, 1)
 shader_parameter/shade_color = Color(0.55, 0.5, 0.68, 1)
 shader_parameter/shade_threshold = 0.0
 shader_parameter/shade_softness = 0.08
 shader_parameter/rim_color = Color(0.34, 0.07480001, 0.07480001, 1)
 shader_parameter/rim_power = 8.0
 shader_parameter/rim_strength = 0.5
-shader_parameter/highlight_strength = 0.8650000410875
-shader_parameter/highlight_size = 13.6510006009225
+shader_parameter/highlight_strength = 0.0
+shader_parameter/highlight_size = 128.0
 shader_parameter/receive_world_shadows = false
 shader_parameter/use_emission = false
 shader_parameter/emission_color = Color(1, 1, 1, 1)

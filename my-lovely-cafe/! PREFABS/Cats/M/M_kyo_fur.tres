@@ -1,5 +1,20 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://dwin6eqlfhy8v"]
 
+[ext_resource type="Shader" uid="uid://cplyyrvw23m1p" path="res://SCRIPTS/Shaders/!TEST LATER/fur_indie_downloaded.gdshader" id="1_77do3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fxb58"]
+render_priority = 0
+shader = ExtResource("1_77do3")
+shader_parameter/fur_length = 0.5
+shader_parameter/current_layer = 0.0
+shader_parameter/fur_color = Color(0.7, 0.5, 0.3, 1)
+shader_parameter/texture_strength = 0.5
+shader_parameter/max_fur_distance = 20.0
+shader_parameter/fade_start_distance = 15.0
+shader_parameter/wind_strength = 0.0
+shader_parameter/wind_speed = 0.1
+
 [resource]
+next_pass = SubResource("ShaderMaterial_fxb58")
 albedo_color = Color(0.91, 0.48958007, 0.14560002, 1)
 uv1_scale = Vector3(4, 4, 1)
