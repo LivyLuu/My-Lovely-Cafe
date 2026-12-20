@@ -9,7 +9,7 @@ class_name FurLook
 
 const MAX_LAYERS := 24
 # Used by FinalFur to know which of its own sliders a Fur Look replaces.
-const SETTING_NAMES := ["fur_layers", "fur_length", "gravity", "comb_direction", "strand_density", "fur_density", "min_strand_height", "clumping", "clump_size", "tip_softness", "silhouette_softness", "strand_detail", "fluff_amount", "fluff_size", "bump_strength", "use_surface_texture", "pattern_texture", "pattern_tiling", "height_map", "region_lengths", "fur_tint", "match_base", "root_tint", "root_shade", "tip_shade", "strand_variation", "softness", "rim_color", "rim_strength", "smooth_normals", "hide_base_mesh", "solid_core", "lod_distance", "fade_distance"]
+const SETTING_NAMES := ["fur_layers", "fur_length", "gravity", "comb_direction", "strand_density", "fur_density", "min_strand_height", "clumping", "clump_size", "tip_softness", "silhouette_softness", "strand_detail", "fluff_amount", "fluff_size", "bump_strength", "use_surface_texture", "image_texture", "height_map", "region_lengths", "fur_tint", "match_base", "root_tint", "root_shade", "tip_shade", "strand_variation", "softness", "rim_color", "rim_strength", "smooth_normals", "hide_base_mesh", "solid_core", "lod_distance", "fade_distance"]
 
 ## Makes a copy of this preset, saved next to it under a name you pick. Edit the copy freely: this one is untouched.
 @export_tool_button("New Fur Variant", "Duplicate") var new_variant_button: Callable = _on_new_variant_pressed
@@ -102,19 +102,17 @@ const SETTING_NAMES := ["fur_layers", "fur_length", "gravity", "comb_direction",
 @export_group("Color")
 ## On = reuse the albedo texture and color of the material on this surface.
 ## Off = ignore them and color the coat with Fur Tint alone (for a plain white coat, say).
+## Not used when an Image Texture is set below.
 @export var use_surface_texture: bool = true:
 	set(value):
 		use_surface_texture = value
 		emit_changed()
-## Overrides the surface texture when set.
-@export var pattern_texture: Texture2D:
+## A picture painted on the model's UV layout, like the texture you would put on the model itself. The fur
+## takes its colors from it, in exactly the same spots, and they are not tinted.
+## Parts of the picture that are transparent get the Fur Tint instead.
+@export var image_texture: Texture2D:
 	set(value):
-		pattern_texture = value
-		emit_changed()
-## Only used when Pattern Texture is set. Otherwise the surface material's UV scale is used.
-@export var pattern_tiling: Vector2 = Vector2(4.0, 4.0):
-	set(value):
-		pattern_tiling = value
+		image_texture = value
 		emit_changed()
 ## Extra surfaces (separate materials in Blender) that grow fur too, each with its own length.
 ## Key = the surface's name or material name (e.g. "Chest Fur") or its number (0, 1, 2... in the mesh's

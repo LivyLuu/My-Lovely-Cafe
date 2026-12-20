@@ -101,13 +101,13 @@ ground_bottom_color = Color(0, 0, 0, 1)
 ground_horizon_color = Color(0.01974909, 0.085855834, 0.14539912, 1)
 use_debanding = false
 
-[sub_resource type="Sky" id="Sky_sladx"]
+[sub_resource type="Sky" id="Sky_dypw7"]
 sky_material = SubResource("ProceduralSkyMaterial_gwwsu")
 
 [sub_resource type="Environment" id="Environment_r8ipk"]
 background_mode = 2
 background_energy_multiplier = 2.26
-sky = SubResource("Sky_sladx")
+sky = SubResource("Sky_dypw7")
 tonemap_mode = 2
 glow_enabled = true
 glow_strength = 2.0

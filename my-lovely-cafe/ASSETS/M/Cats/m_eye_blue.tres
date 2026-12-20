@@ -5,7 +5,7 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_6odjd")
-shader_parameter/base_color = Color(0.21419998, 0.61614, 0.63, 1)
+shader_parameter/base_color = Color(0.29160002, 0.7754399, 0.81, 1)
 shader_parameter/shade_color = Color(0.55, 0.5, 0.68, 1)
 shader_parameter/shade_threshold = 0.0
 shader_parameter/shade_softness = 0.08

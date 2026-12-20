@@ -21,6 +21,9 @@ render_mode blend_mix, depth_draw_never, cull_back, diffuse_lambert_wrap, specul
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_enable, hint_default_white;
 uniform vec2 albedo_tiling = vec2(1.0);
 uniform vec4 fur_tint : source_color = vec4(1.0);
+// 1 = albedo_tex is a picture painted on the model's UVs: its colours are used as they are, and fur_tint
+// only fills in where the picture is transparent. 0 = fur_tint tints the texture.
+uniform float use_image : hint_range(0.0, 1.0) = 0.0;
 
 uniform float fur_length = 0.001;
 uniform float gravity : hint_range(0.0, 1.0) = 0.3;
@@ -155,7 +158,8 @@ void fragment() {
 	float t = shell_t;
 
 	// Sample first: derivatives (texture + fwidth) must happen before any discard.
-	vec3 tex = texture(albedo_tex, UV * albedo_tiling).rgb * fur_tint.rgb;
+	vec4 texel = texture(albedo_tex, UV * albedo_tiling);
+	vec3 tex = use_image > 0.5 ? mix(fur_tint.rgb, texel.rgb, texel.a) : texel.rgb * fur_tint.rgb;
 	vec2 cell_uv = UV * strand_density;
 	float px = max(fwidth(cell_uv.x), fwidth(cell_uv.y)); // strand cells per screen pixel
 

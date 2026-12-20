@@ -130,19 +130,17 @@ const FAR_NODE := "FurShellsFar"
 @export_group("Color")
 ## On = reuse the albedo texture and color of the material on this surface.
 ## Off = ignore them and color the coat with Fur Tint alone (for a plain white coat, say).
+## Not used when an Image Texture is set below.
 @export var use_surface_texture: bool = true:
 	set(value):
 		use_surface_texture = value
 		_queue_rebuild()
-## Overrides the surface texture when set.
-@export var pattern_texture: Texture2D:
+## A picture painted on the model's UV layout, like the texture you would put on the model itself. The fur
+## takes its colors from it, in exactly the same spots, and they are not tinted.
+## Parts of the picture that are transparent get the Fur Tint instead.
+@export var image_texture: Texture2D:
 	set(value):
-		pattern_texture = value
-		_queue_rebuild()
-## Only used when Pattern Texture is set. Otherwise the surface material's UV scale is used.
-@export var pattern_tiling: Vector2 = Vector2(4.0, 4.0):
-	set(value):
-		pattern_tiling = value
+		image_texture = value
 		_queue_rebuild()
 ## Extra surfaces (separate materials in Blender) that grow fur too, each with its own length.
 ## Key = the surface's name or material name (e.g. "Chest Fur") or its number (0, 1, 2... in the mesh's
@@ -762,11 +760,14 @@ func _apply_base_visibility(hidden: bool) -> void:
 
 # `s` is either this node or an assigned FurLook: both have the same fur settings.
 func _make_material(s, length_local: float, body_size: float) -> ShaderMaterial:
-	var texture: Texture2D = s.pattern_texture
-	var tiling: Vector2 = s.pattern_tiling
+	# The colors come from the Image Texture (as it is, on the model's own UVs), or else from the surface's
+	# material, or else from Fur Tint alone.
+	var texture: Texture2D = s.image_texture
+	var has_image := texture != null
+	var tiling := Vector2.ONE
 	var tint: Color = s.fur_tint
 	var base := get_active_material(surface_index) as BaseMaterial3D
-	if texture == null and base != null and s.use_surface_texture:
+	if not has_image and base != null and s.use_surface_texture:
 		texture = base.albedo_texture
 		tiling = Vector2(base.uv1_scale.x, base.uv1_scale.y)
 		tint *= base.albedo_color
@@ -775,6 +776,7 @@ func _make_material(s, length_local: float, body_size: float) -> ShaderMaterial:
 	material.shader = FUR_SHADER
 	material.set_shader_parameter("albedo_tex", texture)
 	material.set_shader_parameter("albedo_tiling", tiling)
+	material.set_shader_parameter("use_image", 1.0 if has_image else 0.0)
 	material.set_shader_parameter("fur_tint", tint)
 	material.set_shader_parameter("height_map", s.height_map)
 	material.set_shader_parameter("use_height_map", 1.0 if s.height_map != null else 0.0)
