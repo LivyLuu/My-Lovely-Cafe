@@ -2,4 +2,29 @@
 
 [ext_resource type="PackedScene" uid="uid://d1is1mk8ulrp6" path="res://ASSETS/3D/Environment/Interior/Backroom.fbx" id="1_byaen"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_byaen"]
+size = Vector3(11.47287, 3.7677345, 0.14257813)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_urjt2"]
+size = Vector3(6.2984467, 3.7677345, 0.14257813)
+
 [node name="Backroom" unique_id=496128848 instance=ExtResource("1_byaen")]
+
+[node name="PLAYER BOUNDARIES" type="RigidBody3D" parent="." index="14" unique_id=1229468014]
+freeze = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PLAYER BOUNDARIES" index="0" unique_id=2028721249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6314511, 1.9271488, -16.53752)
+shape = SubResource("BoxShape3D_byaen")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="PLAYER BOUNDARIES" index="1" unique_id=157671290]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.409792, 1.9271488, -13.436672)
+shape = SubResource("BoxShape3D_urjt2")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="PLAYER BOUNDARIES" index="2" unique_id=747593822]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.0367718, 1.9271488, -13.436672)
+shape = SubResource("BoxShape3D_urjt2")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="PLAYER BOUNDARIES" index="3" unique_id=504872525]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.0367718, 1.9271488, -13.436672)
+shape = SubResource("BoxShape3D_urjt2")

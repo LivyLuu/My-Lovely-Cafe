@@ -44,6 +44,15 @@ shader_parameter/cubemap_strength = 0.4
 shader_parameter/cubemap_blur = 0.0
 shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_qa71k"]
+size = Vector3(11.8085785, 20.653276, 38.721924)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_62fkj"]
+size = Vector3(11.8085785, 20.653276, 24.673523)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_in7dk"]
+size = Vector3(4.2034225, 2.8796778, 0.9041748)
+
 [node name="outdoors" unique_id=616816287 instance=ExtResource("1_vchio")]
 
 [node name="711_Sign" parent="." index="0" unique_id=1039986594]
@@ -55,3 +64,26 @@ texture = ExtResource("3_2ovfw")
 
 [node name="Outdoors" parent="." index="7" unique_id=923546215]
 surface_material_override/0 = ExtResource("4_xe7t6")
+
+[node name="COLLISSION" type="RigidBody3D" parent="." index="9" unique_id=1280126655]
+freeze = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="COLLISSION" index="0" unique_id=1402866624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4635968, 10.36992, -40.097794)
+shape = SubResource("BoxShape3D_qa71k")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="COLLISSION" index="1" unique_id=1623647987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.179276, 10.36992, -40.097794)
+shape = SubResource("BoxShape3D_qa71k")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="COLLISSION" index="2" unique_id=179836444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.077797, 10.36992, -36.036324)
+shape = SubResource("BoxShape3D_qa71k")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="COLLISSION" index="3" unique_id=1702156063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.679962, 10.36992, 1.7299728)
+shape = SubResource("BoxShape3D_62fkj")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="COLLISSION" index="4" unique_id=1558700288]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.6372318, 1.3879838, -18.669773)
+shape = SubResource("BoxShape3D_in7dk")

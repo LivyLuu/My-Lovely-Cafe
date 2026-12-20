@@ -462,6 +462,7 @@ arrow_on = false
 [node name="PLAYER BOUNDARIES" type="RigidBody3D" parent="." unique_id=995521193]
 collision_layer = 524288
 collision_mask = 0
+freeze = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PLAYER BOUNDARIES" unique_id=2056295425]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.796936, 10.053535, -21.418608)
@@ -493,6 +494,32 @@ font_size = 24
 
 [node name="Pinki [CAT]" parent="." unique_id=81972877 instance=ExtResource("24_ri0jq")]
 transform = Transform3D(0.9997442, 0.022617538, 0, -0.022617538, 0.9997442, 0, 0, 0, 1, -9.827623, 0.01120734, -24.265896)
+appearance = {
+"Blink": {
+"override": true,
+"value": -0.2
+},
+"Ear Fluff [ON]": {
+"override": true,
+"value": 1.0
+},
+"Eye Star [BIG]": {
+"override": true,
+"value": 1.0
+},
+"Eye Star [OFF]": {
+"override": false,
+"value": 0.0
+},
+"Nose Foreward": {
+"override": true,
+"value": 0.1
+},
+"Pupil Size": {
+"override": false,
+"value": 0.0
+}
+}
 
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/LeftHand/LeftHand"]

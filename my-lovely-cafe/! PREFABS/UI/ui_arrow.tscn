@@ -21,6 +21,8 @@ frame_3/duration = 0.3
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qsax4"]
 transparency = 1
 albedo_texture = SubResource("AnimatedTexture_5oyrw")
+emission_enabled = true
+emission = Color(0.76, 0.1368, 0.50033313, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_umiwu"]
 transparency = 1
