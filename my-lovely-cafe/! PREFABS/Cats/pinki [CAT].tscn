@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://ctsuggo81eup7" path="res://SCRIPTS/Shaders/fur_look.gd" id="6_efu4j"]
 [ext_resource type="Texture2D" uid="uid://cd7aw03brfsnu" path="res://ASSETS/2D/T/cat/Height_Pinki.png" id="6_vmvpd"]
 [ext_resource type="Texture2D" uid="uid://dsx1a84aa1hq8" path="res://ASSETS/2D/T/cat/T_Pinki.png" id="7_vmvpd"]
-[ext_resource type="Shader" uid="uid://d2ve254v1rkcv" path="res://SCRIPTS/Shaders/environment/darkness_alley.gdshader" id="9_qjyjb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fxb58"]
 render_priority = 0
@@ -62,37 +61,6 @@ solid_core = 0.4
 [sub_resource type="BoxShape3D" id="BoxShape3D_sbpan"]
 size = Vector3(2.3764496, 1, 1.7376862)
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dqng4"]
-sky_top_color = Color(0.05229719, 0.11843046, 0.23613003, 1)
-sky_horizon_color = Color(0.020295221, 0.03466887, 0.11643007, 1)
-sky_curve = 0.52233005
-ground_bottom_color = Color(0, 0, 0, 1)
-ground_horizon_color = Color(0.01974909, 0.085855834, 0.14539912, 1)
-use_debanding = false
-
-[sub_resource type="Sky" id="Sky_sladx"]
-sky_material = SubResource("ProceduralSkyMaterial_dqng4")
-
-[sub_resource type="Environment" id="Environment_c1nkr"]
-background_mode = 2
-background_energy_multiplier = 2.26
-sky = SubResource("Sky_sladx")
-tonemap_mode = 2
-glow_enabled = true
-glow_strength = 2.0
-
-[sub_resource type="BoxMesh" id="BoxMesh_tvh66"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_rqam3"]
-render_priority = 0
-shader = ExtResource("9_qjyjb")
-shader_parameter/hole_depth = 7.60000011324912
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_i1bt8"]
-render_priority = 0
-shader = ExtResource("9_qjyjb")
-shader_parameter/hole_depth = 10.0
-
 [node name="Pinki [CAT]" type="Node3D" unique_id=81972877 node_paths=PackedStringArray("animation_tree", "appearance_mesh")]
 script = ExtResource("1_35joq")
 is_collectable = true
@@ -129,32 +97,32 @@ appearance = {
 [node name="KittyCar" parent="." unique_id=488587772 instance=ExtResource("2_2tfuu")]
 
 [node name="Skeleton3D" parent="KittyCar/Armature" parent_id_path=PackedInt32Array(488587772, 602904574) index="0" unique_id=1095325391]
-bones/0/position = Vector3(0.0023657235, 0.2221423, -0.094453774)
-bones/3/rotation = Quaternion(-0.49004018, -5.68917e-08, -3.532893e-08, 0.8716999)
-bones/7/rotation = Quaternion(0.017221063, -0.4122674, -0.32316348, 0.85164803)
+bones/0/position = Vector3(0.0023657233, 0.21365671, -0.094453774)
+bones/3/rotation = Quaternion(-0.4721081, -5.76024e-08, -3.4157885e-08, 0.8815407)
+bones/7/rotation = Quaternion(0.07214204, -0.3905544, -0.34909356, 0.84876174)
 bones/8/rotation = Quaternion(-0.1326766, 0.22837369, 0.27374804, 0.9248267)
-bones/9/rotation = Quaternion(0.021022294, 0.38710028, 0.32735905, 0.8617119)
+bones/9/rotation = Quaternion(0.08835486, 0.27915928, 0.3641715, 0.88410556)
 bones/10/rotation = Quaternion(-0.1326767, -0.22837369, -0.27374786, 0.92482674)
-bones/11/rotation = Quaternion(0.21819374, 0.23151928, 0.07900021, 0.9447482)
-bones/15/rotation = Quaternion(0.25277996, 0.25144404, -0.07211155, 0.9314925)
-bones/18/rotation = Quaternion(0.23004675, 0.25926107, 0.039169446, 0.9371916)
-bones/22/rotation = Quaternion(0.15499493, 0.22495912, 0.18062782, 0.9448511)
-bones/25/rotation = Quaternion(-0.35996246, -0.5983738, -0.45603192, 0.5517344)
-bones/29/rotation = Quaternion(0.31534362, 0.70271456, 0.5306176, -0.35383)
-bones/33/rotation = Quaternion(-0.35900414, 0.59806275, 0.4559236, 0.5527847)
-bones/37/rotation = Quaternion(-0.3165266, 0.70187503, 0.53247637, 0.35164097)
-bones/41/position = Vector3(0.07766224, 0.09348631, 0.011970772)
-bones/44/position = Vector3(-0.08338228, 0.09348629, 0.0119707575)
-bones/47/rotation = Quaternion(0.99811095, 3.625515e-05, -0.01431095, 0.05974875)
-bones/48/rotation = Quaternion(0.23142676, -8.7846456e-05, -0.0004981809, 0.9728523)
-bones/49/rotation = Quaternion(0.32570335, 5.5337516e-08, -1.9658586e-08, 0.945472)
-bones/51/rotation = Quaternion(0.34292138, 1.0592874e-07, 7.934018e-08, 0.93936414)
-bones/52/rotation = Quaternion(0.2988254, 6.5255406e-08, 1.1504738e-07, 0.9543079)
-bones/53/rotation = Quaternion(0.48371145, -2.6942477e-08, 2.166201e-07, 0.87522763)
-bones/54/rotation = Quaternion(0.44450757, -1.3500603e-07, 1.17640504e-07, 0.89577514)
-bones/55/rotation = Quaternion(0.35070428, -1.2802323e-07, -1.0358461e-09, 0.9364863)
-bones/56/position = Vector3(0.08356614, -0.034943566, -0.051449623)
-bones/59/position = Vector3(-0.092238545, -0.034833148, -0.046413742)
+bones/11/rotation = Quaternion(0.22273348, 0.21046045, 0.04863874, 0.9506475)
+bones/15/rotation = Quaternion(0.26506165, 0.2133369, -0.121605024, 0.9324387)
+bones/18/rotation = Quaternion(0.22255486, 0.2837949, 0.07397797, 0.9297619)
+bones/22/rotation = Quaternion(0.15205614, 0.24220814, 0.20990849, 0.9349613)
+bones/25/rotation = Quaternion(-0.37141997, -0.5954876, -0.47288096, 0.53275263)
+bones/29/rotation = Quaternion(0.32087192, 0.7012033, 0.535329, -0.34464183)
+bones/33/rotation = Quaternion(-0.3672854, 0.59422123, 0.47242588, 0.53741646)
+bones/37/rotation = Quaternion(-0.3259623, 0.6973826, 0.54330146, 0.33500707)
+bones/41/position = Vector3(0.07766224, 0.095889784, 0.0027057678)
+bones/44/position = Vector3(-0.08338228, 0.095889755, 0.002705764)
+bones/47/rotation = Quaternion(0.9998347, -0.0009779022, -0.014349221, -0.011123176)
+bones/48/rotation = Quaternion(0.2688773, -0.0001070472, -0.0004944107, 0.96317434)
+bones/49/rotation = Quaternion(0.2652634, 5.6469894e-08, -1.61199e-08, 0.96417606)
+bones/51/rotation = Quaternion(0.40686494, 1.111464e-07, 7.184874e-08, 0.9134884)
+bones/52/rotation = Quaternion(0.38229626, 7.520309e-08, 1.08805615e-07, 0.9240399)
+bones/53/rotation = Quaternion(0.5207934, -1.762977e-08, 2.1757604e-07, 0.85368276)
+bones/54/rotation = Quaternion(0.5290672, -1.2299422e-07, 1.3014738e-07, 0.84857994)
+bones/55/rotation = Quaternion(0.44758523, -1.2741748e-07, 1.2481936e-08, 0.8942413)
+bones/56/position = Vector3(0.08335391, -0.035268415, -0.05885127)
+bones/59/position = Vector3(-0.09245077, -0.03515799, -0.053815387)
 
 [node name="CatBase" parent="KittyCar/Armature/Skeleton3D" index="0" unique_id=773986822]
 "blend_shapes/Nose Foreward" = 0.1
@@ -165,106 +133,10 @@ surface_material_override/5 = ExtResource("4_efu4j")
 fur_look = SubResource("Resource_vmvpd")
 
 [node name="PokeSpots" parent="KittyCar/Armature/Skeleton3D" index="5" unique_id=629618568]
-transform = Transform3D(1.0000001, 1.1010627e-08, -6.4101044e-09, 3.4787405e-08, 0.95746756, -0.28854406, 6.8817734e-09, 0.2885439, 0.9574666, -0.0005399629, 0.29876733, 0.1908974)
+transform = Transform3D(1.0000001, 1.0739235e-08, -6.855039e-09, 3.4787433e-08, 0.9448652, -0.32746214, 6.8817627e-09, 0.32746196, 0.9448643, -0.00053996313, 0.29028174, 0.1908974)
 
 [node name="CollisionShape3D" parent="KittyCar/Armature/VisionArea" parent_id_path=PackedInt32Array(488587772, 1580930395) index="0" unique_id=407491054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06012249, 0.4872601, 0.8808701)
 shape = SubResource("BoxShape3D_sbpan")
-
-[node name="💡" type="Node" parent="." unique_id=1600984884]
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="💡" unique_id=1772790522]
-transform = Transform3D(-0.74557614, -0.36207867, 0.5594776, 0.15864986, 0.7189542, 0.6767091, -0.64726055, 0.59329903, -0.47859126, -5.78261, 1.7456923, -4.2149963)
-light_color = Color(0.16883388, 0.13550991, 0.3474771, 1)
-light_energy = 0.788
-shadow_enabled = true
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="💡" unique_id=877399168]
-environment = SubResource("Environment_c1nkr")
-
-[node name="Street Light" type="OmniLight3D" parent="💡" unique_id=1307316154]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.485729, -0.8230653, -17.421501)
-light_color = Color(1, 0.31666666, 0, 1)
-light_energy = 2.345
-light_indirect_energy = 1.05
-light_volumetric_fog_energy = 1.92
-light_size = 0.102
-omni_range = 5.187
-omni_attenuation = 0.823
-
-[node name="Street Light6" type="OmniLight3D" parent="💡" unique_id=531646116]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.028914, -0.8230653, -17.421501)
-light_color = Color(1, 0.31666666, 0, 1)
-light_energy = 2.345
-light_indirect_energy = 1.05
-light_volumetric_fog_energy = 1.92
-light_size = 0.102
-omni_range = 5.187
-omni_attenuation = 0.823
-
-[node name="Street Light3" type="OmniLight3D" parent="💡" unique_id=1429313018]
-transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -12.578379, 3.4614673, -17.897886)
-light_color = Color(0.3299999, 0, 0.45, 1)
-light_energy = 2.345
-light_indirect_energy = 1.05
-light_volumetric_fog_energy = 1.92
-light_size = 0.102
-omni_range = 5.187
-omni_attenuation = 0.823
-
-[node name="Street Light7" type="OmniLight3D" parent="💡" unique_id=1990522971]
-transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -7.477664, 3.4614673, -17.897886)
-light_color = Color(0.3299999, 0, 0.45, 1)
-light_energy = 2.345
-light_indirect_energy = 1.05
-light_volumetric_fog_energy = 1.92
-light_size = 0.102
-omni_range = 5.187
-omni_attenuation = 0.823
-
-[node name="Street Light5" type="OmniLight3D" parent="💡" unique_id=1706997584]
-transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -10.759336, 3.4614673, -16.282547)
-light_color = Color(0.3299999, 0, 0.45, 1)
-light_energy = 2.345
-light_indirect_energy = 1.05
-light_volumetric_fog_energy = 1.92
-light_size = 0.102
-omni_range = 5.187
-omni_attenuation = 0.823
-
-[node name="Street Light4" type="OmniLight3D" parent="💡" unique_id=1051266843]
-transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -9.694545, 3.4614673, -20.633778)
-light_color = Color(0.36871383, 0.12270384, 0.13339323, 1)
-light_energy = 2.345
-light_indirect_energy = 1.05
-light_volumetric_fog_energy = 1.92
-light_size = 0.102
-omni_range = 5.187
-omni_attenuation = 0.823
-
-[node name="Street Light2" type="OmniLight3D" parent="💡" unique_id=1689966564]
-transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -11.553248, 1.4295144, -13.996453)
-light_color = Color(0.33, 0.2145, 0, 1)
-light_energy = 2.345
-light_indirect_energy = 1.05
-light_volumetric_fog_energy = 1.92
-light_size = 0.102
-omni_range = 5.187
-omni_attenuation = 1.885
-
-[node name="ALLEY SHADOW" type="MeshInstance3D" parent="💡" unique_id=1273644970]
-transform = Transform3D(13.835, 0, 0, 0, 13.835, 0, 0, 0, 13.835, -24.329988, 6.5544324, -16.425493)
-mesh = SubResource("BoxMesh_tvh66")
-surface_material_override/0 = SubResource("ShaderMaterial_rqam3")
-
-[node name="ALLEY SHADOW2" type="MeshInstance3D" parent="💡" unique_id=652819070]
-transform = Transform3D(13.835, 0, 0, 0, 13.835, 0, 0, 0, 13.835, -10.456547, 6.5544324, -33.531155)
-mesh = SubResource("BoxMesh_tvh66")
-surface_material_override/0 = SubResource("ShaderMaterial_i1bt8")
-metadata/_edit_lock_ = true
-
-[node name="SpotLight3D" type="SpotLight3D" parent="💡" unique_id=2032746762]
-transform = Transform3D(1, 0, 0, 0, 0.81002116, 0.5864007, 0, -0.5864007, 0.81002116, -9.786438, 2.8236637, -21.27388)
-light_color = Color(0.88, 0.90800005, 1, 1)
 
 [editable path="KittyCar"]
