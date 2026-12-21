@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://d13ftaexbtbw5" path="res://SCRIPTS/StateMachine/state_machine.gd" id="1_f7o4j"]
 [ext_resource type="Script" uid="uid://b7wiufgh30xvj" path="res://SCRIPTS/StateMachine/idle_state.gd" id="2_y3078"]
 
-[node name="StateMachine[CAT]" type="Node" unique_id=1751357338]
+[node name="StateMachine[CAT]" type="Node" unique_id=1751357338 node_paths=PackedStringArray("starting_state")]
 script = ExtResource("1_f7o4j")
+starting_state = NodePath("Idle")
 
 [node name="Entering" type="Node" parent="." unique_id=1650242554]
 

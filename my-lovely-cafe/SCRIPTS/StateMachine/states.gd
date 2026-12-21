@@ -1,4 +1,4 @@
-class_name State
+class_name CatState
 extends Node
 
 signal state_finished(next_state: String) # "switch to this state", by its node name

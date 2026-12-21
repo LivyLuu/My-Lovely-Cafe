@@ -1,4 +1,4 @@
-extends State
+extends CatState
 
 @export var animations: Array[String] = ["idle", "Sit", "Sleep"]
 @export var min_seconds := 3.0
