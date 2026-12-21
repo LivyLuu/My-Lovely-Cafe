@@ -6,5 +6,15 @@
 [node name="StateMachine[CAT]" type="Node" unique_id=1751357338]
 script = ExtResource("1_f7o4j")
 
-[node name="IdleState" type="Node" parent="." unique_id=812848307]
+[node name="Entering" type="Node" parent="." unique_id=1650242554]
+
+[node name="Idle" type="Node" parent="." unique_id=812848307]
 script = ExtResource("2_y3078")
+
+[node name="Interested" type="Node" parent="." unique_id=1446977945]
+
+[node name="Eating" type="Node" parent="." unique_id=1046148317]
+
+[node name="Following" type="Node" parent="." unique_id=510789594]
+
+[node name="Collected" type="Node" parent="." unique_id=1209247183]
