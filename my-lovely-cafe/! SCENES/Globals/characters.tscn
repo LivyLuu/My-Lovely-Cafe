@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://k27044e6hque" path="res://SCRIPTS/Managers/characters.gd" id="1_t2ai0"]
 [ext_resource type="Script" uid="uid://0udydmoqas0c" path="res://SCRIPTS/resources/character_data.gd" id="2_4i8mg"]
 [ext_resource type="Resource" uid="uid://cpugr4shlni4x" path="res://RESOURCES/CharacterData/GrandpaData.tres" id="3_fln6s"]
+[ext_resource type="Resource" uid="uid://cs08tbvv4awv1" path="res://RESOURCES/CharacterData/PinkiData.tres" id="4_wwp6f"]
 
 [sub_resource type="Resource" id="Resource_fln6s"]
 script = ExtResource("2_4i8mg")
@@ -13,4 +14,4 @@ metadata/_custom_type_script = "uid://0udydmoqas0c"
 
 [node name="Characters" type="Node" unique_id=1825367966]
 script = ExtResource("1_t2ai0")
-characters = Array[ExtResource("2_4i8mg")]([SubResource("Resource_fln6s"), ExtResource("3_fln6s")])
+characters = Array[ExtResource("2_4i8mg")]([SubResource("Resource_fln6s"), ExtResource("3_fln6s"), ExtResource("4_wwp6f")])

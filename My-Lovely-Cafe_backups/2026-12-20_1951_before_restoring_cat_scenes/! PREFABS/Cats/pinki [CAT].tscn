@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bih0piribhtgi"]
+
+[ext_resource type="Script" uid="uid://bdditubgdiwl6" path="res://SCRIPTS/Managers/cat_control.gd" id="1_35joq"]
+[ext_resource type="PackedScene" uid="uid://42fwdc24y2a8" path="res://! PREFABS/Cats/base[CAT].tscn" id="2_2tfuu"]
+[ext_resource type="PackedScene" uid="uid://bbupo87ky46e" path="res://! PREFABS/Cats/state_machine[cat].tscn" id="4_35joq"]
+[ext_resource type="Resource" uid="uid://bho3ek2y7kxwv" path="res://ASSETS/M/Cats/FUR/PINKI_Fur.tres" id="6_v3jg8"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1286981525 node_paths=PackedStringArray("animation_tree", "appearance_mesh")]
+script = ExtResource("1_35joq")
+starting_state = 1
+is_collectable = true
+animation_tree = NodePath("CAT/AnimationTree")
+starting_animation = "idle"
+appearance_mesh = NodePath("CAT/Skeleton3D/CatBase")
+
+[node name="CAT" parent="." unique_id=1076802494 instance=ExtResource("2_2tfuu")]
+
+[node name="CatBase" parent="CAT/Skeleton3D" parent_id_path=PackedInt32Array(1076802494, 1286135831) index="0" unique_id=1935910482]
+fur_look = ExtResource("6_v3jg8")
+
+[node name="StateMachine[CAT]" parent="." unique_id=1751357338 instance=ExtResource("4_35joq")]
+
+[editable path="CAT"]

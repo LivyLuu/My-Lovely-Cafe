@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FurLook" format=3 uid="uid://bho3ek2y7kxwv"]
+
+[ext_resource type="Texture2D" uid="uid://cd7aw03brfsnu" path="res://ASSETS/2D/T/cat/Height_Pinki.png" id="1_mvy4n"]
+[ext_resource type="Texture2D" uid="uid://dsx1a84aa1hq8" path="res://ASSETS/2D/T/cat/T_Pinki.png" id="2_gp686"]
+[ext_resource type="Script" uid="uid://ctsuggo81eup7" path="res://SCRIPTS/Shaders/fur_look.gd" id="3_js1hv"]
+
+[resource]
+resource_name = "white long fur - hidden base"
+script = ExtResource("3_js1hv")
+fur_layers = 15
+fur_length = 0.15
+gravity = 0.63
+strand_density = 40.0
+fur_density = 1.0
+min_strand_height = 0.51
+clumping = 0.15
+clump_size = 24.0
+tip_softness = 1.0
+silhouette_softness = 0.45
+strand_detail = 0.5
+fluff_amount = 0.15
+fluff_size = 0.02
+bump_strength = 0.04
+use_surface_texture = false
+image_texture = ExtResource("2_gp686")
+height_map = ExtResource("1_mvy4n")
+fur_tint = Color(0.98, 0.60760003, 0.8062133, 1)
+match_base = 0.0
+root_tint = Color(0.97, 0.86, 0.93, 1)
+root_shade = 0.95
+tip_shade = 1.12
+strand_variation = 0.08
+softness = 0.9
+rim_color = Color(1, 0.88, 0.94, 1)
+rim_strength = 0.23
+smooth_normals = 1.0
+solid_core = 0.4

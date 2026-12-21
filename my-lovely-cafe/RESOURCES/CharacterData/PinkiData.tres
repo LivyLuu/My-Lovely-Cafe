@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://cs08tbvv4awv1"]
+
+[ext_resource type="Script" uid="uid://0udydmoqas0c" path="res://SCRIPTS/resources/character_data.gd" id="2_2rbyx"]
+[ext_resource type="AudioStream" uid="uid://ckxoumax8b0xu" path="res://ASSETS/Audio/Cat Talk/Grandpa.mp3" id="3_jd5qv"]
+
+[resource]
+script = ExtResource("2_2rbyx")
+id_name = &"pinki_cat"
+display_name = "Pinki"
+voice = ExtResource("3_jd5qv")
+metadata/_custom_type_script = "uid://0udydmoqas0c"

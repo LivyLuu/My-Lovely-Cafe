@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bdditubgdiwl6" path="res://SCRIPTS/Managers/cat_control.gd" id="1_35joq"]
 [ext_resource type="PackedScene" uid="uid://42fwdc24y2a8" path="res://! PREFABS/Cats/base[CAT].tscn" id="2_2tfuu"]
+[ext_resource type="Resource" uid="uid://cs08tbvv4awv1" path="res://RESOURCES/CharacterData/PinkiData.tres" id="2_qjyjb"]
 [ext_resource type="Shader" uid="uid://cplyyrvw23m1p" path="res://SCRIPTS/Shaders/!TEST LATER/fur_indie_downloaded.gdshader" id="3_efu4j"]
 [ext_resource type="Material" uid="uid://b4erf2x64iu61" path="res://ASSETS/M/Cats/m_eye_blue.tres" id="4_2tfuu"]
 [ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="5_vmvpd"]
@@ -89,6 +90,7 @@ size = Vector3(2.3764496, 1, 1.7376862)
 
 [node name="Pinki [CAT]" type="Node3D" unique_id=81972877 node_paths=PackedStringArray("animation_tree", "appearance_mesh")]
 script = ExtResource("1_35joq")
+character_data = ExtResource("2_qjyjb")
 is_collectable = true
 animation_tree = NodePath("KittyCar/AnimationTree")
 starting_animation = "idle"
@@ -127,32 +129,32 @@ appearance = {
 [node name="KittyCar" parent="." unique_id=488587772 instance=ExtResource("2_2tfuu")]
 
 [node name="Skeleton3D" parent="KittyCar/Armature" parent_id_path=PackedInt32Array(488587772, 1616195651) index="0" unique_id=1093881213]
-bones/0/position = Vector3(0.0023657233, 0.21194345, -0.094453774)
-bones/3/rotation = Quaternion(-0.46784663, -5.776664e-08, -3.387939e-08, 0.8838097)
-bones/7/rotation = Quaternion(0.0840616, -0.3856105, -0.35454708, 0.8476643)
+bones/0/position = Vector3(0.0023657233, 0.21942005, -0.094453774)
+bones/3/rotation = Quaternion(-0.48432413, -5.712172e-08, -3.4955796e-08, 0.8748888)
+bones/7/rotation = Quaternion(0.035244655, -0.40533432, -0.3318178, 0.85109276)
 bones/8/rotation = Quaternion(-0.1326766, 0.22837369, 0.27374804, 0.9248267)
-bones/9/rotation = Quaternion(0.10307484, 0.25453368, 0.37144768, 0.8869132)
+bones/9/rotation = Quaternion(0.043186106, 0.3524084, 0.3401064, 0.87078756)
 bones/10/rotation = Quaternion(-0.1326767, -0.22837369, -0.27374786, 0.92482674)
-bones/11/rotation = Quaternion(0.22371112, 0.20568177, 0.041799076, 0.9517885)
-bones/15/rotation = Quaternion(0.2679922, 0.20358066, -0.13402092, 0.93208027)
-bones/18/rotation = Quaternion(0.22055067, 0.2900414, 0.08294316, 0.9275526)
-bones/22/rotation = Quaternion(0.15131968, 0.24631701, 0.21692127, 0.9324031)
-bones/25/rotation = Quaternion(-0.37425607, -0.59468824, -0.4770608, 0.52791226)
-bones/29/rotation = Quaternion(0.3217767, 0.7009454, 0.5360967, -0.3431264)
-bones/33/rotation = Quaternion(-0.3693845, 0.59317416, 0.47663364, 0.5334041)
-bones/37/rotation = Quaternion(-0.3281986, 0.6962542, 0.54585433, 0.33099678)
-bones/41/position = Vector3(0.07766224, 0.09625964, 0.0012800163)
-bones/44/position = Vector3(-0.08338228, 0.09625962, 0.0012799967)
-bones/47/rotation = Quaternion(0.9994756, -0.0012330896, -0.014347486, -0.029001772)
-bones/48/rotation = Quaternion(0.27724707, -0.000111344685, -0.0004934607, 0.96079856)
-bones/49/rotation = Quaternion(0.24983843, 5.6720037e-08, -1.5216422e-08, 0.9682876)
-bones/51/rotation = Quaternion(0.42269847, 1.1237978e-07, 6.990386e-08, 0.90627044)
-bones/52/rotation = Quaternion(0.40350765, 7.769271e-08, 1.0704208e-07, 0.9149763)
-bones/53/rotation = Quaternion(0.53021336, -1.521971e-08, 2.1775793e-07, 0.8478643)
-bones/54/rotation = Quaternion(0.5502372, -1.1968282e-07, 1.331989e-07, 0.83500844)
-bones/55/rotation = Quaternion(0.47194427, -1.2702719e-07, 1.5972075e-08, 0.88162845)
-bones/56/position = Vector3(0.08332719, -0.035309322, -0.059783343)
-bones/59/position = Vector3(-0.092477486, -0.035198897, -0.054747447)
+bones/11/rotation = Quaternion(0.21968456, 0.2247964, 0.06926805, 0.94678783)
+bones/15/rotation = Quaternion(0.256824, 0.23935328, -0.087990835, 0.93220663)
+bones/18/rotation = Quaternion(0.22769588, 0.26717147, 0.05032382, 0.9350089)
+bones/22/rotation = Quaternion(0.15407558, 0.23051122, 0.19002502, 0.94181526)
+bones/25/rotation = Quaternion(-0.363665, -0.5975, -0.4614704, 0.54569846)
+bones/29/rotation = Quaternion(0.3171154, 0.70224214, 0.5321315, -0.35089844)
+bones/33/rotation = Quaternion(-0.3616718, 0.5968745, 0.46122283, 0.5479124)
+bones/37/rotation = Quaternion(-0.31957468, 0.70047045, 0.5359827, 0.34631738)
+bones/41/position = Vector3(0.07766224, 0.094261296, 0.008983348)
+bones/44/position = Vector3(-0.08338228, 0.09426127, 0.008983338)
+bones/47/rotation = Quaternion(0.9992093, -0.00028848898, -0.014331038, 0.03708611)
+bones/48/rotation = Quaternion(0.24345492, -9.400821e-05, -0.00049705483, 0.9699121)
+bones/49/rotation = Quaternion(0.306493, 5.5724225e-08, -1.853411e-08, 0.951873)
+bones/51/rotation = Quaternion(0.363575, 1.0765441e-07, 7.698238e-08, 0.9315649)
+bones/52/rotation = Quaternion(0.32582107, 6.849811e-08, 1.1314668e-07, 0.9454314)
+bones/53/rotation = Quaternion(0.49568775, -2.3964487e-08, 2.1696968e-07, 0.8685008)
+bones/54/rotation = Quaternion(0.47205448, -1.312955e-07, 1.2176791e-07, 0.8815695)
+bones/55/rotation = Quaternion(0.38217837, -1.27985e-07, 3.2948817e-09, 0.92408866)
+bones/56/position = Vector3(0.08349768, -0.03504836, -0.053837106)
+bones/59/position = Vector3(-0.092306994, -0.034937933, -0.04880122)
 
 [node name="CatBase" parent="KittyCar/Armature/Skeleton3D" index="0" unique_id=1945535684]
 "blend_shapes/Nose Foreward" = 0.1
@@ -164,7 +166,7 @@ surface_material_override/6 = SubResource("ShaderMaterial_qjyjb")
 fur_look = SubResource("Resource_vmvpd")
 
 [node name="PokeSpots" parent="KittyCar/Armature/Skeleton3D" index="5" unique_id=629618568]
-transform = Transform3D(1.0000001, 1.0672558e-08, -6.9584303e-09, 3.478742e-08, 0.94165933, -0.33657008, 6.88177e-09, 0.33656988, 0.9416584, -0.00053996313, 0.28856847, 0.1908974)
+transform = Transform3D(1.0000001, 1.0925767e-08, -6.5536625e-09, 3.478742e-08, 0.95360833, -0.30105305, 6.88177e-09, 0.30105287, 0.9536073, -0.00053996313, 0.29604506, 0.1908974)
 
 [node name="CollisionShape3D" parent="KittyCar/Armature/VisionArea" parent_id_path=PackedInt32Array(488587772, 1580930395) index="0" unique_id=407491054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06012249, 0.4872601, 0.8808701)

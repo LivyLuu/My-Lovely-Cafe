@@ -2,11 +2,13 @@
 class_name CatControl
 extends Node3D
 
+
+### ON READY IF NOT COLLECTABLE DESTTROY STATE MCHINE
 @export_group("Data") #color: #6d97a7
 
 @export var character_data: Resource
 
-enum StartingState { ENTERING, IDLE, INTERESTED, COLLECTED }
+enum StartingState { ENTERING, IDLE, INTERESTED, EATING, FOLLOWING, COLLECTED }
 @export var starting_state: StartingState = StartingState.ENTERING:
 	set(value):
 		starting_state = value
@@ -72,7 +74,7 @@ func _ready() -> void:
 	state_machine = tree.get("parameters/playback")
 	if not Engine.is_editor_hint(): # only when the game runs, not while you're editing
 		_play_starting_animation(tree)
-	
+	if Engine.is_editor_hint(): return
 		
 
 	# Connect a custom signal or an autoload SignalBus signal
@@ -266,6 +268,8 @@ func _entering() -> void:
 	
 func _idle() -> void:
 	# choose random animation and direction
+	#state_machine.travel(idle_animations.pick_random())
+	#_time_left = randf_range(3.0, 8.0)
 	
 	pass
 func _interested() -> void:

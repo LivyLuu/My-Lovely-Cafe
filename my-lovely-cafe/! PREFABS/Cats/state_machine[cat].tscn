@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bbupo87ky46e"]
+
+[ext_resource type="Script" uid="uid://d13ftaexbtbw5" path="res://SCRIPTS/state_machine.gd" id="1_f7o4j"]
+[ext_resource type="Script" uid="uid://b7wiufgh30xvj" path="res://SCRIPTS/StateMachine/idle_state.gd" id="2_y3078"]
+
+[node name="StateMachine[CAT]" type="Node" unique_id=1751357338]
+script = ExtResource("1_f7o4j")
+
+[node name="IdleState" type="Node" parent="." unique_id=812848307]
+script = ExtResource("2_y3078")
