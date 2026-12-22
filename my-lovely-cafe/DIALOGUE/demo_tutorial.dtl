@@ -48,7 +48,7 @@ yada yada heres how to do the next thing
 "Grandpa Cat": Livy has only made so many items to sell and im assuming you don't find pouring water that entertaining
 - Yes! I love pouring water! | [side="true"]
 	"Grandpa Cat": *Sigh*
-	[scene_trigger nodes="["UI/arrow_to_sink"]"]
+	[scene_trigger nodes="["UI/Arrow To sink"]"]
 	[scene_trigger nodes="["UI/SFX_Highlight_Sink_pour"]"]
 	[hide_after_line]
 	"Grandpa Cat": I'm sure you can figure it out
