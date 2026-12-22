@@ -39,7 +39,6 @@
 [ext_resource type="PackedScene" uid="uid://bvipfwgqmmc47" path="res://ASSETS/3D/Props/recipt_printer.tscn" id="32_ch8y4"]
 [ext_resource type="PackedScene" uid="uid://butuv7qsjfqys" path="res://! PREFABS/Environment/open_sign.tscn" id="38_iuylv"]
 [ext_resource type="PackedScene" uid="uid://dymxj6268wc0q" path="res://! PREFABS/Environment/chair.tscn" id="39_y2q7l"]
-[ext_resource type="PackedScene" uid="uid://dmmq2dlb365xk" path="res://! SCENES/Props/temp_water_cup.tscn" id="41_xxbfb"]
 [ext_resource type="PackedScene" uid="uid://b4q07s3a5sd2v" path="res://! PREFABS/UI/move_to_mark.tscn" id="43_1rbtn"]
 [ext_resource type="FontFile" uid="uid://c5ty7yd64bcg4" path="res://ASSETS/UI/font/Fredoka-VariableFont_wdth,wght.ttf" id="44_4oqna"]
 [ext_resource type="Script" uid="uid://sk4w2ucitp8b" path="res://SCRIPTS/helpers/tutorial.gd" id="45_bjn3d"]
@@ -143,7 +142,7 @@ coffee_maker = NodePath("../STATIONS/Coffee Maker")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.771964, 0, -6.530297)
 
 [node name="XROrigin3D" parent="." unique_id=1179157175 instance=ExtResource("3_o2bab")]
-transform = Transform3D(-0.07856353, 0, -0.9969092, 0, 1, 0, 0.9969092, 0, -0.07856353, -6.9913673, 0, -8.005217)
+transform = Transform3D(-0.07856353, 0, -0.9969092, 0, 1, 0, 0.9969092, 0, -0.07856353, -7.263738, 0, -8.204614)
 
 [node name="XRCamera3D" parent="XROrigin3D" index="0" unique_id=701675855]
 current = true
@@ -243,16 +242,16 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.9
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0386143, 0.0060883164, -9.132404)
 
 [node name="Coffee Maker" parent="STATIONS" unique_id=1722126130 instance=ExtResource("21_8o4tc")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.497393, 1.0493252, -9.772242)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.112091, 0.87979615, -7.886956)
 
 [node name="CollisionShape3D" parent="STATIONS/Coffee Maker/SnapZone2" parent_id_path=PackedInt32Array(1722126130, 26238234) index="0"]
 shape = SubResource("SphereShape3D_qp6d1")
 
 [node name="Checkout Station" parent="STATIONS" unique_id=2032981734 instance=ExtResource("22_e7q08")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.932703, 1.2473011, -8.283484)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.927023, 1.097192, -8.500245)
 
 [node name="Cash Register" parent="STATIONS" unique_id=1353885578 instance=ExtResource("23_2u1hu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3888125, 1.0492336, -7.861854)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3888125, 0.8625097, -7.861854)
 
 [node name="Coffee Bean JAR" parent="STATIONS" unique_id=1193514878 instance=ExtResource("26_o2bab")]
 transform = Transform3D(-0.99727213, 0, 0.07381268, 0, 1, 0, -0.07381268, 0, -0.99727213, -7.307091, 1.0529943, -9.760078)
@@ -280,16 +279,16 @@ player_body_imported = NodePath("../../../XROrigin3D/PlayerBody")
 [node name="PROPS" type="Node" parent="." unique_id=390270501]
 
 [node name="GlassCup" parent="PROPS" unique_id=1911124857 instance=ExtResource("24_ucpmq")]
-transform = Transform3D(0.9999854, -0.0048197648, 0.0024411702, 0.0047877417, 0.9999046, 0.012956168, -0.0025033916, -0.012944288, 0.99991304, -6.879753, 1.0414723, -9.583355)
+transform = Transform3D(0.9999854, -0.004819765, 0.0024411702, -0.004787743, -0.9999047, -0.012956257, 0.0025033918, 0.012944374, -0.99991304, -8.067112, 0.9588295, -7.6033797)
 
 [node name="GlassCup2" parent="PROPS" unique_id=1249351289 instance=ExtResource("24_ucpmq")]
-transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -7.9905653, 1.1996955, -8.707147)
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -8.068872, 1.0052054, -7.457647)
 
 [node name="GlassCup3" parent="PROPS" unique_id=1798922772 instance=ExtResource("24_ucpmq")]
-transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -8.122908, 1.1996955, -8.707147)
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -8.201216, 1.0052054, -7.457647)
 
 [node name="GlassCup4" parent="PROPS" unique_id=1608591009 instance=ExtResource("24_ucpmq")]
-transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -8.122908, 1.1996955, -8.850415)
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -8.201216, 1.0052054, -7.6009154)
 
 [node name="CUSTOMERPATH" type="Node" parent="." unique_id=716826471]
 
@@ -316,7 +315,7 @@ transform = Transform3D(0.69049114, 0, 0.72334087, 0, 1, 0, -0.72334087, 0, 0.69
 [node name="CATS" type="Node" parent="." unique_id=1911788030]
 
 [node name="Grandpa [CAT]" parent="CATS" unique_id=81972877 instance=ExtResource("30_e35sm")]
-transform = Transform3D(0.044194907, 0, -0.999023, 0, 1, 0, 0.999023, 0, 0.044194907, -5.9277816, 1.310136, -8.248768)
+transform = Transform3D(-0.008290105, 0, -0.9999657, 0, 1, 0, 0.9999657, 0, -0.008290105, -5.900853, 1.310136, -8.248768)
 
 [node name="DIALOGUE" parent="CATS/Grandpa [CAT]" unique_id=1846203401 node_paths=PackedStringArray("left_controller", "right_controller") instance=ExtResource("3_046o8")]
 transform = Transform3D(0.5045316, 0, -0.021745995, 0, 0.505, 0, 0.021745995, 0, 0.5045316, 0.022294998, 0.73116183, -0.06626129)
@@ -329,13 +328,10 @@ left_controller = NodePath("../../../XROrigin3D/LeftHand")
 right_controller = NodePath("../../../XROrigin3D/RightHand")
 
 [node name="Recipt Printer" parent="." unique_id=353612907 instance=ExtResource("32_ch8y4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9294367, 1.259681, -8.826567)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9294367, 1.0987256, -9.054301)
 
 [node name="open_sign" parent="." unique_id=1656319326 instance=ExtResource("38_iuylv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.40237546, 0.9497088, 2.9828763)
-
-[node name="GlassCup" parent="." unique_id=512982795 groups=["water"] instance=ExtResource("41_xxbfb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.940358, 1.047766, -7.375271)
 
 [node name="TUTORIAL" type="Node" parent="." unique_id=784939317 node_paths=PackedStringArray("level_manager")]
 script = ExtResource("45_bjn3d")
@@ -362,7 +358,7 @@ font = ExtResource("44_4oqna")
 font_size = 24
 
 [node name="Mock up kitchen" parent="." unique_id=1956975970 instance=ExtResource("45_n6j2y")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.321676, 0.15487623, -8.369614)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.322, 0, -8.37)
 
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/LeftHand/LeftHand"]
