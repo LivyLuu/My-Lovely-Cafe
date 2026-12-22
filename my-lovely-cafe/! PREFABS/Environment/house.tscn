@@ -189,11 +189,11 @@ mesh = SubResource("QuadMesh_gibcr")
 surface_material_override/0 = SubResource("ShaderMaterial_ojswb")
 
 [node name="HandZone" parent="Sink/Nob/HandHoldButton" index="1" unique_id=902611473]
-transform = Transform3D(1.0000004, 4.3711413e-08, 4.3711413e-08, -4.3711413e-08, -4.3711413e-08, 1.0000004, 4.3711413e-08, -1.0000004, -4.3711406e-08, 0.05575943, -0.9769807, 0.26778412)
+transform = Transform3D(1.0000004, 4.3711413e-08, 4.3711413e-08, -4.3711413e-08, -4.3711413e-08, 1.0000004, 4.3711413e-08, -1.0000004, -4.3711406e-08, 0.055759434, -0.6438819, 0.36876982)
 monitorable = true
 
 [node name="CollisionShape3D" parent="Sink/Nob/HandHoldButton/HandZone" index="0" unique_id=1302958841]
-transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, -0.04601288, -0.17297554, 0.5942726)
+transform = Transform3D(1.43, -4.2617298e-08, -1.2700945e-14, 4.2617298e-08, 1.43, -1.0795792e-14, 1.2700945e-14, 1.0795792e-14, 1.43, -0.04601288, -0.17297173, 0.5942726)
 shape = SubResource("BoxShape3D_726mk")
 
 [node name="Nob2" parent="Sink" unique_id=629060248 instance=ExtResource("9_mwebj")]
@@ -210,11 +210,11 @@ mesh = SubResource("QuadMesh_5yvcn")
 surface_material_override/0 = SubResource("ShaderMaterial_57iqo")
 
 [node name="HandZone" parent="Sink/Nob2/HandHoldButton" index="1" unique_id=902611473]
-transform = Transform3D(1.0000004, 4.3711413e-08, 4.3711413e-08, -4.3711413e-08, -4.3711413e-08, 1.0000004, 4.3711413e-08, -1.0000004, -4.3711406e-08, 0.05575943, -0.9769807, 0.26778412)
+transform = Transform3D(1.0000004, 4.3711413e-08, 4.3711413e-08, -4.3711413e-08, -4.3711413e-08, 1.0000004, 4.3711413e-08, -1.0000004, -4.3711406e-08, 0.055759437, -0.69999826, 0.33095083)
 monitorable = true
 
 [node name="CollisionShape3D" parent="Sink/Nob2/HandHoldButton/HandZone" index="0" unique_id=1302958841]
-transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, -0.04601288, -0.17297554, 0.5942726)
+transform = Transform3D(1.505, 0, 0, 0, 1.505, 0, 0, 0, 1.505, -0.04601288, -0.17297554, 0.5942726)
 shape = SubResource("BoxShape3D_hvj6b")
 
 [node name="WaterCollision" type="Area3D" parent="Sink" unique_id=25378782]
@@ -235,11 +235,10 @@ collision_mask = 4
 transform = Transform3D(-8.622072e-07, 0, 19.725, 0, 19.725, 0, -19.725, 0, -8.622072e-07, 0.116197586, -0.06408346, 0.025237083)
 shape = SubResource("BoxShape3D_lsyty")
 
-[node name="WATER POUR" type="Node3D" parent="Sink" unique_id=927974486 node_paths=PackedStringArray("pour_zone", "pour_timer")]
+[node name="WATER POUR" type="Node3D" parent="Sink" unique_id=927974486 node_paths=PackedStringArray("pour_timer")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, -0.21, 1.45)
 visible = false
 script = ExtResource("12_gibcr")
-pour_zone = NodePath("")
 pour_timer = NodePath("Timer")
 fill_with_resource = ExtResource("13_ojswb")
 
