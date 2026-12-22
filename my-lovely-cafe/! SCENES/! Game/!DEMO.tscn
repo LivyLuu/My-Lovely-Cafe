@@ -37,6 +37,7 @@
 [ext_resource type="PackedScene" uid="uid://c6w2gprg28abo" path="res://! SCENES/Stations/radio.tscn" id="29_0p3n4"]
 [ext_resource type="PackedScene" uid="uid://cuxgpxjcippuj" path="res://! PREFABS/Cats/grandpa[CAT].tscn" id="30_e35sm"]
 [ext_resource type="PackedScene" uid="uid://bvipfwgqmmc47" path="res://ASSETS/3D/Props/recipt_printer.tscn" id="32_ch8y4"]
+[ext_resource type="PackedScene" uid="uid://bd4l2f6bfajli" path="res://! PREFABS/Environment/Interior/cake_display.tscn" id="37_bjn3d"]
 [ext_resource type="PackedScene" uid="uid://butuv7qsjfqys" path="res://! PREFABS/Environment/open_sign.tscn" id="38_iuylv"]
 [ext_resource type="PackedScene" uid="uid://dymxj6268wc0q" path="res://! PREFABS/Environment/chair.tscn" id="39_y2q7l"]
 [ext_resource type="PackedScene" uid="uid://b4q07s3a5sd2v" path="res://! PREFABS/UI/move_to_mark.tscn" id="43_1rbtn"]
@@ -266,7 +267,7 @@ transform = Transform3D(0.91266304, 0, 0.40871277, 0, 1, 0, -0.40871277, 0, 0.91
 visible = false
 
 [node name="tips_jar" parent="STATIONS" unique_id=1803464345 instance=ExtResource("28_bjn3d")]
-transform = Transform3D(0.9943119, 0, 0.106507026, 0, 1, 0, -0.106507026, 0, 0.9943119, -5.9325647, 1.2533765, -7.721217)
+transform = Transform3D(0.9943119, 0, 0.106507026, 0, 1, 0, -0.106507026, 0, 0.9943119, -5.9325647, 1.0987171, -7.721217)
 
 [node name="teleport" parent="STATIONS" unique_id=1471535046 instance=ExtResource("28_7t36e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.108089, 0.008818328, -4.431837)
@@ -315,7 +316,7 @@ transform = Transform3D(0.69049114, 0, 0.72334087, 0, 1, 0, -0.72334087, 0, 0.69
 [node name="CATS" type="Node" parent="." unique_id=1911788030]
 
 [node name="Grandpa [CAT]" parent="CATS" unique_id=81972877 instance=ExtResource("30_e35sm")]
-transform = Transform3D(-0.008290105, 0, -0.9999657, 0, 1, 0, 0.9999657, 0, -0.008290105, -5.900853, 1.310136, -8.248768)
+transform = Transform3D(-0.008290105, 0, -0.9999657, 0, 1, 0, 0.9999657, 0, -0.008290105, -5.8282814, 1.1183695, -8.248768)
 
 [node name="DIALOGUE" parent="CATS/Grandpa [CAT]" unique_id=1846203401 node_paths=PackedStringArray("left_controller", "right_controller") instance=ExtResource("3_046o8")]
 transform = Transform3D(0.5045316, 0, -0.021745995, 0, 0.505, 0, 0.021745995, 0, 0.5045316, 0.022294998, 0.73116183, -0.06626129)
@@ -326,6 +327,9 @@ replay_entrance_after_beat = true
 next_scene = ExtResource("1_j8ey5")
 left_controller = NodePath("../../../XROrigin3D/LeftHand")
 right_controller = NodePath("../../../XROrigin3D/RightHand")
+
+[node name="Cake Display" parent="CATS" unique_id=456803605 instance=ExtResource("37_bjn3d")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.1427746, 0, -7.1604514)
 
 [node name="Recipt Printer" parent="." unique_id=353612907 instance=ExtResource("32_ch8y4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9294367, 1.0987256, -9.054301)
