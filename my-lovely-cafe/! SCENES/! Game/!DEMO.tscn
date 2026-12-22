@@ -249,7 +249,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.1
 shape = SubResource("SphereShape3D_qp6d1")
 
 [node name="Checkout Station" parent="STATIONS" unique_id=2032981734 instance=ExtResource("22_e7q08")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.927023, 1.097192, -8.500245)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.927023, 1.097192, -8.536998)
 
 [node name="Cash Register" parent="STATIONS" unique_id=1353885578 instance=ExtResource("23_2u1hu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3888125, 0.8625097, -7.861854)
@@ -332,7 +332,7 @@ right_controller = NodePath("../../../XROrigin3D/RightHand")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.1427746, 0, -7.1604514)
 
 [node name="Recipt Printer" parent="." unique_id=353612907 instance=ExtResource("32_ch8y4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9294367, 1.0987256, -9.054301)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9294367, 1.0987256, -9.120099)
 
 [node name="open_sign" parent="." unique_id=1656319326 instance=ExtResource("38_iuylv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.40237546, 0.9497088, 2.9828763)

@@ -37,7 +37,40 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"M_Ceiling": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/House/m_floor.tres",
+"use_external/path": "uid://cp3e8pg7dda8r"
+},
+"M_Counter_Brown": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/House/M_chairs.tres",
+"use_external/path": "uid://3jdjv6swtvcd"
+},
+"M_glass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/M_glass.tres",
+"use_external/path": "uid://cv06e24tpqrvt"
+},
+"M_silver": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/M_silver.tres",
+"use_external/path": "uid://t3s8w6emrc25"
+},
+"M_wallpaper": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/M_wallpaper.tres",
+"use_external/path": "uid://btkuj3tljt67l"
+},
+"M_white": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/M_white.tres",
+"use_external/path": "uid://csh1cue87v48p"
+}
+}
+}
 fbx/importer=0
 fbx/allow_geometry_helper_nodes=false
 fbx/embedded_image_handling=1
