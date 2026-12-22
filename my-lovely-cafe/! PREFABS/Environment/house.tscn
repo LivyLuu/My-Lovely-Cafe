@@ -7,6 +7,13 @@
 [ext_resource type="PackedScene" uid="uid://dxpl67yhv5mty" path="res://mock_up_kitchen.tscn" id="5_7vkro"]
 [ext_resource type="PackedScene" uid="uid://bd4l2f6bfajli" path="res://! PREFABS/Environment/Interior/cake_display.tscn" id="6_tqca6"]
 [ext_resource type="PackedScene" uid="uid://bl4y2vyn8p3nb" path="res://! PREFABS/Environment/invisible_floor.tscn" id="7_6417i"]
+[ext_resource type="Shader" uid="uid://degyrnpylgcx5" path="res://SCRIPTS/Shaders/water_surface.gdshader" id="8_vguj8"]
+[ext_resource type="PackedScene" uid="uid://8u57p2xihq1h" path="res://ASSETS/3D/Environment/Stations/Nob.fbx" id="9_mwebj"]
+[ext_resource type="PackedScene" uid="uid://crnpig0w2w8e4" path="res://! PREFABS/UI/hand_hold_button.tscn" id="10_lsyty"]
+[ext_resource type="Shader" uid="uid://bsa8v2301j4wa" path="res://SCRIPTS/Shaders/hold_ring.gdshader" id="11_mk7u0"]
+[ext_resource type="Script" uid="uid://dvpyhsll3bsvi" path="res://SCRIPTS/Managers/sink.gd" id="12_gibcr"]
+[ext_resource type="Resource" uid="uid://ne7xb7k4v2tl" path="res://RESOURCES/water.tres" id="13_ojswb"]
+[ext_resource type="Shader" uid="uid://c7tj7pybqon4n" path="res://SCRIPTS/Shaders/pour_effect.gdshader" id="14_726mk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xgmc0"]
 size = Vector3(0.61276245, 0.22790527, 0.060058594)
@@ -20,10 +27,108 @@ size = Vector3(0.1540184, 0.22790527, 0.060058594)
 [sub_resource type="BoxShape3D" id="BoxShape3D_5extc"]
 size = Vector3(156.42798, 0.30488586, 137.60156)
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_x2fqi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_alqo1"]
+render_priority = 0
+shader = ExtResource("8_vguj8")
+shader_parameter/shallow_color = Color(0.45, 0.78, 0.82, 0.55)
+shader_parameter/deep_color = Color(0.12, 0.4, 0.55, 0.85)
+shader_parameter/shade_color = Color(0.25, 0.4, 0.6, 1)
+shader_parameter/depth_bands = 3
+shader_parameter/fresnel_power = 2.64000010165
+shader_parameter/wave_speed = 0.9790000465025
+shader_parameter/wave_scale = 1.3890000627176202
+shader_parameter/wave_height = 0.01
+shader_parameter/ripple_positions = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/ripple_start_times = PackedFloat32Array(0, 0, 0, 0, 0, 0)
+shader_parameter/ripple_speed = 1.5
+shader_parameter/ripple_wavelength = 0.3
+shader_parameter/ripple_amplitude = 0.03
+shader_parameter/ripple_lifetime = 3.0
+shader_parameter/ring_highlight_color = Color(2.5027991e-06, 0.86975795, 0.89837414, 1)
+shader_parameter/ring_threshold = 0.6
+shader_parameter/sparkle_enabled = true
+shader_parameter/sparkle_color = Color(1, 1, 1, 1)
+shader_parameter/sparkle_density = 78.726003691985
+shader_parameter/sparkle_speed = 4.2210002004975
+shader_parameter/sparkle_chance = 0.99899998086064
+shader_parameter/rim_enabled = true
+shader_parameter/rim_color = Color(0.37, 0.76900005, 1, 1)
+shader_parameter/rim_power = 3.0
+shader_parameter/rim_strength = 0.6
+
+[sub_resource type="QuadMesh" id="QuadMesh_gibcr"]
+resource_local_to_scene = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ojswb"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("11_mk7u0")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/value = 0.2
+shader_parameter/fade = 0.05
+shader_parameter/radius = 0.8
+shader_parameter/width = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_726mk"]
+resource_local_to_scene = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_5yvcn"]
+resource_local_to_scene = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_57iqo"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("11_mk7u0")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/value = 0.2
+shader_parameter/fade = 0.05
+shader_parameter/radius = 0.8
+shader_parameter/width = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hvj6b"]
+resource_local_to_scene = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mwebj"]
+size = Vector3(0.446279, 0.18170166, 0.96274996)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lsyty"]
+size = Vector3(0.0060343742, 0.02163887, 0.0064086914)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5yvcn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hvj6b"]
+render_priority = 5
+shader = ExtResource("14_726mk")
+shader_parameter/liquid_color = Color(0.4575, 0.70124996, 0.75, 0.8509804)
+shader_parameter/flow_speed = 3.0
+shader_parameter/wobble_amount = 0.004
+shader_parameter/wobble_freq = 6.0
+shader_parameter/is_splash = false
+shader_parameter/ring_frequency = 14.0
+shader_parameter/ring_speed = 8.0
+shader_parameter/splash_fade_radius = 0.5
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ok55b"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3sqld"]
+render_priority = 0
+shader = ExtResource("14_726mk")
+shader_parameter/liquid_color = Color(0.8040414, 0.9149916, 0.93721855, 0.8509804)
+shader_parameter/flow_speed = 3.0
+shader_parameter/wobble_amount = 0.004
+shader_parameter/wobble_freq = 6.0
+shader_parameter/is_splash = true
+shader_parameter/ring_frequency = 14.0
+shader_parameter/ring_speed = 8.0
+shader_parameter/splash_fade_radius = 0.5
+
 [node name="CAFE" type="Node3D" unique_id=770336884]
 script = ExtResource("1_061x7")
 
 [node name="CAFE_F1" parent="." unique_id=2000550782 instance=ExtResource("2_3436j")]
+visible = false
 
 [node name="COLLIDERS" type="RigidBody3D" parent="." unique_id=538177755]
 mass = 1.925
@@ -62,3 +167,101 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.3
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.1427746, 0, -7.1604514)
 
 [node name="InvisibleFloor" parent="." unique_id=802506138 instance=ExtResource("7_6417i")]
+
+[node name="Sink" type="Node" parent="." unique_id=888137241]
+
+[node name="WaterMesh" type="MeshInstance3D" parent="Sink" unique_id=1070626162]
+transform = Transform3D(0.1793557, 0, 0.24142395, 0, 1, 0, -0.14627893, 0, 0.296015, -7.8342066, 0.8164004, -6.7316)
+mesh = SubResource("PlaneMesh_x2fqi")
+surface_material_override/0 = SubResource("ShaderMaterial_alqo1")
+
+[node name="Nob" parent="Sink" unique_id=838037283 instance=ExtResource("9_mwebj")]
+transform = Transform3D(0.8032335, 0, 0.59566426, 0, 1, 0, -0.59566426, 0, 0.8032335, -8.188761, 0.9088415, -6.809823)
+
+[node name="HandHoldButton" parent="Sink/Nob" unique_id=1748203165 instance=ExtResource("10_lsyty")]
+transform = Transform3D(-6.3381513e-09, 0, 0.145, 0, 0.145, 0, -0.145, 0, -6.3381513e-09, -0.048026085, 0.117373824, 0.0046977997)
+require_trigger = true
+zone_depth = 1.0
+
+[node name="Visualise" parent="Sink/Nob/HandHoldButton" index="0" unique_id=1854247195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.450581e-09, 0, 0.12236084)
+mesh = SubResource("QuadMesh_gibcr")
+surface_material_override/0 = SubResource("ShaderMaterial_ojswb")
+
+[node name="HandZone" parent="Sink/Nob/HandHoldButton" index="1" unique_id=902611473]
+transform = Transform3D(1.0000004, 4.3711413e-08, 4.3711413e-08, -4.3711413e-08, -4.3711413e-08, 1.0000004, 4.3711413e-08, -1.0000004, -4.3711406e-08, 0.05575943, -0.9769807, 0.26778412)
+monitorable = true
+
+[node name="CollisionShape3D" parent="Sink/Nob/HandHoldButton/HandZone" index="0" unique_id=1302958841]
+transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, -0.04601288, -0.17297554, 0.5942726)
+shape = SubResource("BoxShape3D_726mk")
+
+[node name="Nob2" parent="Sink" unique_id=629060248 instance=ExtResource("9_mwebj")]
+transform = Transform3D(0.81889164, 0, 0.5739481, 0, 1, 0, -0.5739481, 0, 0.81889164, -7.9118457, 0.9088415, -6.422318)
+
+[node name="HandHoldButton" parent="Sink/Nob2" unique_id=653431103 instance=ExtResource("10_lsyty")]
+transform = Transform3D(-6.3381513e-09, 0, 0.145, 0, 0.145, 0, -0.145, 0, -6.3381513e-09, -0.048026085, 0.117373824, 0.0046977997)
+require_trigger = true
+zone_depth = 1.0
+
+[node name="Visualise" parent="Sink/Nob2/HandHoldButton" index="0" unique_id=1854247195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.450581e-09, 0, 0.12236084)
+mesh = SubResource("QuadMesh_5yvcn")
+surface_material_override/0 = SubResource("ShaderMaterial_57iqo")
+
+[node name="HandZone" parent="Sink/Nob2/HandHoldButton" index="1" unique_id=902611473]
+transform = Transform3D(1.0000004, 4.3711413e-08, 4.3711413e-08, -4.3711413e-08, -4.3711413e-08, 1.0000004, 4.3711413e-08, -1.0000004, -4.3711406e-08, 0.05575943, -0.9769807, 0.26778412)
+monitorable = true
+
+[node name="CollisionShape3D" parent="Sink/Nob2/HandHoldButton/HandZone" index="0" unique_id=1302958841]
+transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, -0.04601288, -0.17297554, 0.5942726)
+shape = SubResource("BoxShape3D_hvj6b")
+
+[node name="WaterCollision" type="Area3D" parent="Sink" unique_id=25378782]
+transform = Transform3D(0.8106859, 0, 0.58548135, 0, 1, 0, -0.58548135, 0, 0.8106859, -7.8729596, 0.8147442, -6.744135)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sink/WaterCollision" unique_id=1048041928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.027338982, -0.07180786, 0.012765884)
+shape = SubResource("BoxShape3D_mwebj")
+
+[node name="Area3D" type="Area3D" parent="Sink" unique_id=664217138]
+transform = Transform3D(0.8106859, 0, 0.58548135, 0, 1, 0, -0.58548135, 0, 0.8106859, -8.0441065, 0.95754504, -6.6393156)
+collision_layer = 0
+collision_mask = 4
+
+[node name="WaterCollider" type="CollisionShape3D" parent="Sink/Area3D" unique_id=1390162119]
+transform = Transform3D(-8.622072e-07, 0, 19.725, 0, 19.725, 0, -19.725, 0, -8.622072e-07, 0.116197586, -0.06408346, 0.025237083)
+shape = SubResource("BoxShape3D_lsyty")
+
+[node name="WATER POUR" type="Node3D" parent="Sink" unique_id=927974486 node_paths=PackedStringArray("pour_zone", "pour_timer")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, -0.21, 1.45)
+visible = false
+script = ExtResource("12_gibcr")
+pour_zone = NodePath("")
+pour_timer = NodePath("Timer")
+fill_with_resource = ExtResource("13_ojswb")
+
+[node name="Pour" type="MeshInstance3D" parent="Sink/WATER POUR" unique_id=787975284]
+transform = Transform3D(0.02167148, 0, 0, 0, 0.21002387, 0, 0, 0, 0.024783084, -8.093073, 1.0651131, -8.111378)
+mesh = SubResource("CylinderMesh_5yvcn")
+surface_material_override/0 = SubResource("ShaderMaterial_hvj6b")
+
+[node name="Splash" type="MeshInstance3D" parent="Sink/WATER POUR" unique_id=89085947]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -8.08872, 0.9263638, -8.111895)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ok55b")
+surface_material_override/0 = SubResource("ShaderMaterial_3sqld")
+
+[node name="Timer" type="Timer" parent="Sink/WATER POUR" unique_id=1525131588]
+wait_time = 4.0
+one_shot = true
+
+[connection signal="pressed" from="Sink/Nob/HandHoldButton" to="Sink/WATER POUR" method="_on_hand_hold_button_pressed"]
+[connection signal="pressed" from="Sink/Nob2/HandHoldButton" to="Sink/WATER POUR" method="_on_hand_hold_button_pressed"]
+[connection signal="body_entered" from="Sink/Area3D" to="Sink/WATER POUR" method="_on_area_3d_body_entered"]
+[connection signal="timeout" from="Sink/WATER POUR/Timer" to="Sink/WATER POUR" method="_on_timer_timeout"]
+
+[editable path="Sink/Nob/HandHoldButton"]
+[editable path="Sink/Nob2/HandHoldButton"]
