@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://d3gve6c7wpcyo" path="res://ASSETS/3D/Environment/cafe_f1_glb.tscn" id="2_3436j"]
 [ext_resource type="PackedScene" uid="uid://0ybfwogfdcuf" path="res://! PREFABS/Environment/god_rays.tscn" id="3_061x7"]
 [ext_resource type="PackedScene" uid="uid://c64k870db04ym" path="res://ASSETS/3D/Environment/Interior/Misc/curtains.tscn" id="3_3436j"]
+[ext_resource type="PackedScene" uid="uid://dxpl67yhv5mty" path="res://mock_up_kitchen.tscn" id="5_7vkro"]
+[ext_resource type="PackedScene" uid="uid://bd4l2f6bfajli" path="res://! PREFABS/Environment/Interior/cake_display.tscn" id="6_tqca6"]
+[ext_resource type="PackedScene" uid="uid://bl4y2vyn8p3nb" path="res://! PREFABS/Environment/invisible_floor.tscn" id="7_6417i"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xgmc0"]
 size = Vector3(0.61276245, 0.22790527, 0.060058594)
@@ -45,11 +48,17 @@ shape = SubResource("BoxShape3D_5extc")
 
 [node name="FURNITURE" type="Node" parent="." unique_id=235941663]
 
-[node name="Curtains2" parent="FURNITURE" unique_id=870592930 instance=ExtResource("3_3436j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.265055, 0, -4.241091)
-
 [node name="Curtains3" parent="FURNITURE" unique_id=714979308 instance=ExtResource("3_3436j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.265055, 0, -8.173019)
+transform = Transform3D(0.57, 0, 0, 0, 0.725, 0, 0, 0, 0.665, -8.3251915, -0.02594018, -8.609215)
+visible = false
 
-[node name="God Rays" parent="." unique_id=1758112270 instance=ExtResource("3_061x7")]
-transform = Transform3D(-0.80881906, 0, -0.43370628, 0, 1.3250309, 0, -0.3893105, 0, 0.9010543, -7.619454, 1.3764306, -4.0849457)
+[node name="God Rays" parent="FURNITURE" unique_id=1758112270 instance=ExtResource("3_061x7")]
+transform = Transform3D(-0.80881906, 0, -0.43370628, 0, 1.3250309, 0, -0.3893105, 0, 0.9010543, -7.3762903, 1.178702, -5.175751)
+
+[node name="Mock up kitchen" parent="." unique_id=1956975970 instance=ExtResource("5_7vkro")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.322, 0, -8.37)
+
+[node name="Cake Display" parent="." unique_id=456803605 instance=ExtResource("6_tqca6")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.1427746, 0, -7.1604514)
+
+[node name="InvisibleFloor" parent="." unique_id=802506138 instance=ExtResource("7_6417i")]

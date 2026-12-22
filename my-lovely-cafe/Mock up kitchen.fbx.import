@@ -39,6 +39,11 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"Light": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/M_light.tres",
+"use_external/path": "uid://dx6dejidsxo3q"
+},
 "M_Ceiling": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://ASSETS/M/House/m_floor.tres",
@@ -48,6 +53,11 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://ASSETS/M/House/M_chairs.tres",
 "use_external/path": "uid://3jdjv6swtvcd"
+},
+"M_Floor": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/House/m_floor.tres",
+"use_external/path": "uid://cp3e8pg7dda8r"
 },
 "M_glass": {
 "use_external/enabled": true,
