@@ -345,16 +345,26 @@ visible = false
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.93042505, 0.006088257, 2.9951522)
 arrow_on = false
 
-[node name="GrandpaPath" parent="." unique_id=2071068223 instance=ExtResource("43_1rbtn")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -5.939681, 1.0477662, -9.64419)
-arrow_on = false
-
 [node name="Total Cash" type="Label3D" parent="." unique_id=1207868236]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.652794, 1.3686609, -7.066309)
 visible = false
 text = "$1.00"
 font = ExtResource("44_4oqna")
 font_size = 24
+
+[node name="GRANDPA PATH" type="Node" parent="." unique_id=1939318828]
+
+[node name="GrandpaPath" parent="GRANDPA PATH" unique_id=2071068223 instance=ExtResource("43_1rbtn")]
+transform = Transform3D(1, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, 1, -5.9735775, 1.1248757, -8.888012)
+arrow_on = false
+
+[node name="GrandpaPath2" parent="GRANDPA PATH" unique_id=186603585 instance=ExtResource("43_1rbtn")]
+transform = Transform3D(-0.49999988, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, -0.49999988, -7.217763, 1.7545474, -9.226004)
+arrow_on = false
+
+[node name="GrandpaPath3" parent="GRANDPA PATH" unique_id=226708762 instance=ExtResource("43_1rbtn")]
+transform = Transform3D(-0.25881916, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.25881916, -8.146819, 0.850204, -8.708388)
+arrow_on = false
 
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/LeftHand/LeftHand"]

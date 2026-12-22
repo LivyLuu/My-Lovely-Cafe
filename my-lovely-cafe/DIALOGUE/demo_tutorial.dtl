@@ -37,7 +37,7 @@
 [scene_trigger type="signal" signal="end_day"]
 "Grandpa Cat": Let's actually try and make something now
 yada yada heres how to do the next thing
-[scene_trigger type="move" character="CATS/Grandpa [CAT]" markers="["GrandpaPath"]" walk_animation="walk_001" end_animation="Sit" flip="true" face="Head"]
+[scene_trigger type="move" character="CATS/Grandpa [CAT]" markers="["GRANDPA PATH/GrandpaPath", "GRANDPA PATH/GrandpaPath2", "GRANDPA PATH/GrandpaPath3"]" marker_animations="["walk_001", "jump_air", "jump_air"]" walk_animation="walk_001" end_animation="Sit" flip="true" face="Head"]
 "Grandpa Cat": if you need any help or dont know how to make anything i'll be over here
 [hide_after_line]
 "Grandpa Cat": ask me any time
