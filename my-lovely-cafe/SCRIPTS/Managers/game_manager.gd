@@ -10,7 +10,7 @@ signal money_changed(new_total: int)
 @export var levels: Array[PackedScene] = []
 #endregion ------------------------------
 
-
+signal current_menu()
 var total_money: int = 0
 var current_level: int = 1
 var highest_level_unlocked: int = 1

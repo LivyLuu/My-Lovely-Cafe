@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cbx3feidt5rg6" path="res://SCRIPTS/main_menu.gd" id="1_8ovlg"]
 [ext_resource type="FontFile" uid="uid://dp742py3g2on2" path="res://ASSETS/UI/font/static/Fredoka_Condensed-Bold.ttf" id="2_tk8dj"]
+[ext_resource type="Texture2D" uid="uid://dtli0hxctnp15" path="res://ASSETS/2D/coffee_ico.png" id="3_d8nwk"]
+[ext_resource type="Texture2D" uid="uid://calk54kjm87qk" path="res://ASSETS/2D/ico_water.png" id="4_4cwpn"]
+[ext_resource type="Texture2D" uid="uid://bfw3buni3ovxm" path="res://ASSETS/UI/ico/Recipes/click to make coffee.png" id="6_8ctay"]
+[ext_resource type="Texture2D" uid="uid://cx0tvawmllfji" path="res://ASSETS/UI/ico/Recipes/coffee and cup.png" id="6_ev3b6"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8ovlg"]
 
@@ -9,13 +13,15 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tk8dj"]
 
-[node name="Main_Menu" type="CanvasLayer" unique_id=351910339 node_paths=PackedStringArray("decor_menu", "level_select", "alley_menu_main", "treat_store")]
+[node name="Main_Menu" type="CanvasLayer" unique_id=351910339 node_paths=PackedStringArray("decor_menu", "level_select", "alley_menu_main", "treat_store", "in_game_menu", "recipe_menu")]
 script = ExtResource("1_8ovlg")
 new_game_scene = "uid://dg8kcfxni5bjm"
 decor_menu = NodePath("Decor Menu")
 level_select = NodePath("Level Select")
 alley_menu_main = NodePath("Alley Menu")
 treat_store = NodePath("Treat Store")
+in_game_menu = NodePath("In Game Menu")
+recipe_menu = NodePath("Recipes")
 
 [node name="Control" type="Control" parent="." unique_id=935908246]
 custom_minimum_size = Vector2(200, 250)
@@ -220,6 +226,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_8ovlg")
 text = "⚙️"
 
 [node name="Recipes" type="CanvasLayer" parent="." unique_id=1866608444]
+visible = false
 
 [node name="Control" type="Control" parent="Recipes" unique_id=344268553]
 custom_minimum_size = Vector2(200, 250)
@@ -285,7 +292,7 @@ layout_mode = 2
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 12
 tab_alignment = 1
-current_tab = 2
+current_tab = 1
 
 [node name="All" type="TabBar" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=795029929]
 visible = false
@@ -550,7 +557,6 @@ size_flags_horizontal = 10
 size_flags_vertical = 3
 
 [node name="Drinks" type="TabBar" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=686719458]
-visible = false
 custom_minimum_size = Vector2(0, 168.14)
 layout_mode = 2
 metadata/_tab_index = 1
@@ -583,7 +589,7 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1481887018]
+[node name="Coffee" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1481887018]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -592,11 +598,22 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=1033920683]
+[node name="btn_coffee_recipe" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer/Coffee" unique_id=1033920683]
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 
-[node name="MarginContainer2" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1548062149]
+[node name="TextureRect" type="TextureRect" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer/Coffee/btn_coffee_recipe" unique_id=1695162063]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_d8nwk")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Water" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1548062149]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -605,9 +622,19 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer2" unique_id=1669645933]
+[node name="btn_water_recipe" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer/Water" unique_id=1669645933]
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer/Water/btn_water_recipe" unique_id=865379994]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_4cwpn")
+expand_mode = 2
 
 [node name="MarginContainer3" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1782922988]
 layout_mode = 2
@@ -811,7 +838,53 @@ layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 3
 
+[node name="RecipeDisplay" type="ColorRect" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks" unique_id=212290590]
+visible = false
+custom_minimum_size = Vector2(193.8, 169.045)
+layout_mode = 0
+offset_right = 193.8
+offset_bottom = 169.045
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.29, 0.174, 0.18753333, 0.7647059)
+
+[node name="MarginContainer" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks" unique_id=1178504949]
+visible = false
+layout_mode = 1
+offset_top = -2.0
+offset_right = 544.0
+offset_bottom = 494.0
+scale = Vector2(0.32, 0.32)
+mouse_filter = 0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/MarginContainer" unique_id=966414418]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="TextureButton2" type="TextureButton" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/MarginContainer/HBoxContainer3" unique_id=1901878212]
+clip_contents = true
+layout_mode = 2
+mouse_filter = 2
+button_mask = 0
+texture_normal = ExtResource("6_ev3b6")
+stretch_mode = 5
+
+[node name="TextureButton" type="TextureButton" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/MarginContainer/HBoxContainer3" unique_id=524670427]
+clip_contents = true
+layout_mode = 2
+mouse_filter = 2
+button_mask = 0
+texture_normal = ExtResource("6_8ctay")
+stretch_mode = 5
+
 [node name="Food" type="TabBar" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=323950519]
+visible = false
 custom_minimum_size = Vector2(0, 168.14)
 layout_mode = 2
 metadata/_tab_index = 2
@@ -2318,6 +2391,7 @@ text = "🢀"
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/btn_level_select" to="." method="_on_btn_level_select_pressed"]
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/btn_new_game" to="." method="_on_btn_new_game_pressed"]
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/btn_exit" to="." method="_on_btn_exit_pressed"]
+[connection signal="pressed" from="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer/Coffee/btn_coffee_recipe" to="." method="_on_btn_coffee_recipe_pressed"]
 [connection signal="pressed" from="Recipes/Control/btn_back_to_alley_menu" to="." method="_on_btn_back_to_alley_menu_pressed"]
 [connection signal="pressed" from="Level Select/Control/btn_back_to_main_menu" to="." method="_on_btn_back_to_main_menu_pressed"]
 [connection signal="pressed" from="Alley Menu/Control/MarginContainer/VBoxContainer/btn_shop" to="." method="_on_btn_shop_pressed"]

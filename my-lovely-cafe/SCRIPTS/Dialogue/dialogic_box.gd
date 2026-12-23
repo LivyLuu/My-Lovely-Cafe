@@ -337,18 +337,18 @@ func _slide_box_for(info: Dictionary) -> void:
 	for choice: Dictionary in info.get("choices", []):
 		if choice.get("move_box") is Dictionary:
 			var move: Dictionary = choice["move_box"]
-			_slide_box(move.axis, move.distance, move.seconds)
+			_slide_box(move.axis, move.to, move.seconds)
 			return
 
 
-# Slides the whole box, options included, by adding `distance` to one number of its Position (the
-# one you see in the Inspector). Below zero goes the other way.
-func _slide_box(axis: String, distance: float, seconds: float) -> void:
+# Slides the whole box, options included, until one number of its Position (the one you see in the
+# Inspector) is `to`. The other two stay the same.
+func _slide_box(axis: String, to: float, seconds: float) -> void:
 	if not _slid_away: # (if it's still sliding back from the last question, keep that home)
 		_home = position
 		_slid_away = true
 	var target := _home
-	target["xyz".find(axis)] += distance # x, y and z are number 0, 1 and 2 of a Vector3
+	target["xyz".find(axis)] = to # x, y and z are number 0, 1 and 2 of a Vector3
 	_slide_seconds = seconds
 	_slide_to(target)
 

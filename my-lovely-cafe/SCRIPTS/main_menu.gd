@@ -9,12 +9,14 @@ extends CanvasLayer
 @export var level_select: CanvasLayer
 @export var alley_menu_main: CanvasLayer
 @export var treat_store: CanvasLayer
-
+@export var in_game_menu: CanvasLayer
+@export var recipe_menu: CanvasLayer
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return # editing: leave the panels visible so you can work on them
-	
+	$Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/MarginContainer.hide()
+	$Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/RecipeDisplay.hide()
 	# IF ON HIDE THE MENU !
 	if decor_menu:
 		decor_menu.hide()
@@ -24,11 +26,19 @@ func _ready() -> void:
 		alley_menu_main.hide()
 	if treat_store:
 		treat_store.hide()
-
+	if recipe_menu:
+		recipe_menu.hide()
+	if in_game_menu:
+		in_game_menu.hide()
+	
+	GameManager.current_menu.connect(update_current_menu)
 	# RECIEVE INPUTS TO NOW SHOW MENUS 
 	SignalBus.alley_menu_on.connect(_alley_menu)
 	
-
+func update_current_menu() -> void:
+	
+	pass
+	
 func _on_btn_start_pressed() -> void:
 	# check if there are previous saves and play
 	
@@ -97,3 +107,8 @@ func _alley_menu() -> void:
 
 func _on_btn_back_to_alley_menu_pressed() -> void:
 	treat_store.hide()
+
+
+func _on_btn_coffee_recipe_pressed() -> void:
+	$Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/RecipeDisplay.show()
+	$Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/MarginContainer.show()

@@ -11,6 +11,7 @@ class_name LevelManager
 @export var money_earned_this_level: int = 0
 
 @export_group("📝 Level") #color: #394A51
+@export var current_level_menu: String
 @export var day_duration: float = 180.0
 @export var customers_required: int = 2
 @export var move_speed: float = 2.0
@@ -59,6 +60,7 @@ func _ready() -> void:
 	SignalBus.end_day.connect(_end_day)
 	SignalBus.item_profit_being_totalled.connect(_on_item_profit)
 	SignalBus.cash_collected.connect(customer_dismissed) 
+	GameManager.current_menu.emit(current_level_menu)
 	#endregion -------------------------------
 	
 	if start_day_on_load:

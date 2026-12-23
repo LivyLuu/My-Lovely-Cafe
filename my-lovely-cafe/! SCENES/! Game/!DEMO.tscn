@@ -120,6 +120,7 @@ script = ExtResource("1_8shl1")
 
 [node name="LEVELMANAGER" type="Node" parent="." unique_id=876711439 node_paths=PackedStringArray("customer_path", "coffee_maker")]
 script = ExtResource("7_iuylv")
+current_level_menu = "in_game_menu"
 possible_orders = Array[ExtResource("3_xxbfb")]([ExtResource("9_2yvj0")])
 customer_path = [NodePath("../CUSTOMERPATH/spawn"), NodePath("../CUSTOMERPATH/walkway"), NodePath("../CUSTOMERPATH/walkway4"), NodePath("../CUSTOMERPATH/walkway2"), NodePath("../CUSTOMERPATH/ordering_station")]
 customer_scene = ExtResource("10_xxbfb")
@@ -179,7 +180,7 @@ transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -8.065098, 0.8957
 visible = false
 
 [node name="SFX_Button_Highlight" parent="UI" unique_id=152309204 instance=ExtResource("22_iuylv")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.8165874, 1.3021334, -7.8803453)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.8165874, 1.3021334, -7.974108)
 visible = false
 
 [node name="SFX_Highlight_Sink_pour" parent="UI" unique_id=1338161598 instance=ExtResource("21_ajckq")]

@@ -95,7 +95,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.56784487, 0)
 
 [node name="PlayerBody" parent="." unique_id=1733916048 instance=ExtResource("3_playerbody")]
-player_height_max = 2.5
 
 [node name="LeftHand" type="XRController3D" parent="." unique_id=926970644]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.5)
@@ -177,7 +176,7 @@ collision_layer = 131072
 metadata/_custom_type_script = "uid://boeqoblcemv5m"
 
 [node name="MENU" parent="LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="4" unique_id=608901803 instance=ExtResource("10_l3e56")]
-transform = Transform3D(0.36469874, -0.13471311, 0.14516293, 0.015418825, 0.32258528, 0.2606261, -0.19743901, -0.22364277, 0.28849044, -0.04385054, 0.15806377, -0.16687146)
+transform = Transform3D(0.39072362, -0.090738416, 0.106426835, 0.0047945855, 0.32430568, 0.2588973, -0.1397753, -0.24252291, 0.306383, 0.077203184, 0.15806377, -0.24418202)
 visible = false
 script = ExtResource("11_l3e56")
 
