@@ -22,11 +22,11 @@ func _on_r_eye_collide_body_entered(body: Node3D) -> void:
 
 func _on_head_collide_body_entered(body: Node3D) -> void:
 	print("petting head")
-	var wiggle := $"../HeadPatLookWiggle" as LookAtModifier3D
-	$"../LookAtModifier3D".active = false
-	$"../LookAtModifier3D2".active = false
-	wiggle.target_node = wiggle.get_path_to(body)   # a path, not the node
-	wiggle.active = true
+	#var wiggle := $"../HeadPatLookWiggle" as LookAtModifier3D
+	#$"../LookAtModifier3D".active = false
+	#$"../LookAtModifier3D2".active = false
+	#wiggle.target_node = wiggle.get_path_to(body)   # a path, not the node
+	#wiggle.active = true
 	
 	
 func _on_leye_collide_body_entered(body: Node3D) -> void:
