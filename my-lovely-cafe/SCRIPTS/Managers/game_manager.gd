@@ -10,7 +10,14 @@ signal money_changed(new_total: int)
 @export var levels: Array[PackedScene] = []
 #endregion ------------------------------
 
-signal current_menu()
+@export var current_level_menu: Menu
+enum Menu { MAIN, IN_GAME, ALLEY, SHOP }
+signal menu_changed(menu: Menu)
+var current_menu := Menu.MAIN:
+	set(value):
+		current_menu = value
+		menu_changed.emit(value)
+		
 var total_money: int = 0
 var current_level: int = 1
 var highest_level_unlocked: int = 1
