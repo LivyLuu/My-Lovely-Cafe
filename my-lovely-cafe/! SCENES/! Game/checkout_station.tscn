@@ -9,6 +9,9 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_hh6dn"]
 size = Vector3(0.90471923, 0.08517456, 0.2720151)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_oy3ff"]
+size = Vector3(0.90471923, 0.017004967, 0.2720151)
+
 [node name="Checkout Station" type="Node3D" unique_id=2032981734]
 
 [node name="Checkout_Tray" parent="." unique_id=926921392 instance=ExtResource("1_oy3ff")]
@@ -26,6 +29,12 @@ water_item = ExtResource("3_oy3ff")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Checkout" unique_id=193909210]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015413821, 0.040145874, 0.0025422573)
 shape = SubResource("BoxShape3D_hh6dn")
+
+[node name="General Colision" type="Area3D" parent="." unique_id=434347060]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="General Colision" unique_id=296132676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015413821, 0.006061077, 0.0025422573)
+shape = SubResource("BoxShape3D_oy3ff")
 
 [connection signal="body_entered" from="Checkout" to="Checkout" method="_on_body_entered"]
 [connection signal="body_exited" from="Checkout" to="Checkout" method="_on_body_exited"]
