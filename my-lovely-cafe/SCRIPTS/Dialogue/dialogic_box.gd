@@ -49,6 +49,7 @@ var _tag_regex := RegEx.new()
 var _choices_showing := false
 var _choice_buttons: Array[Node3D] = []
 var _hand_choices: Node3D # the options on the left hand, for "Choices on hand" (made the first time)
+var _waiting_for_hand := {} # a "Choices on hand" question that's at the box until the hand wakes up
 var _awaiting: Node3D # the "awaiting player response . . ." bar, while it's showing
 var _hidden_by_wait := false # true while a [wait] has the box hidden
 var _full_line := "" # the current line without tags, so an appended part ([n+]) can add onto it
@@ -297,6 +298,8 @@ func _on_question_shown(info: Dictionary) -> void:
 		_slide_box("y", (_home if _slid_away else position).y + hand_choice_rise * scale.y, 0.25)
 		_slide_box_for(info)
 		return
+	if _is_ticked(info, "hand"):
+		_waiting_for_hand = info
 	var on_side := _is_ticked(info, "side")
 	for slot in choices.size():
 		var choice: Dictionary = choices[slot]
@@ -325,11 +328,8 @@ func _is_ticked(info: Dictionary, checkbox: String) -> bool:
 # the box. Returns false if there's no left controller to use (it's off, or you're playing without a
 # headset), and then the options show at the box like normal, so the player can still answer.
 func _show_choices_on_hand(choices: Array) -> bool:
-	var hand := left_controller
-	var camera := get_viewport().get_camera_3d()
-	if hand == null and camera:
-		hand = XRHelpers.get_left_controller(camera) # the camera and the hands share an XROrigin3D
-	if hand == null or not hand.get_is_active() or not hand.get_has_tracking_data():
+	var hand := _find_left_hand()
+	if hand == null:
 		return false
 	if not is_instance_valid(_hand_choices):
 		_hand_choices = HAND_CHOICES_SCENE.instantiate()
@@ -345,6 +345,24 @@ func _show_choices_on_hand(choices: Array) -> bool:
 	_awaiting = AWAITING_SCENE.instantiate()
 	(dialogue_label.get_parent() if dialogue_label else self).add_child(_awaiting)
 	return true
+
+
+# The left controller, or null while it's off or not awake yet.
+func _find_left_hand() -> XRController3D:
+	var hand := left_controller
+	var camera := get_viewport().get_camera_3d()
+	if hand == null and camera:
+		hand = XRHelpers.get_left_controller(camera) # the camera and the hands share an XROrigin3D
+	if hand and hand.get_is_active() and hand.get_has_tracking_data():
+		return hand
+	return null
+
+
+# Controllers take a moment to wake up when a level loads. If a question came up before that, its
+# options are at the box: move them to the hand as soon as it's there.
+func _process(_delta: float) -> void:
+	if not _waiting_for_hand.is_empty() and _find_left_hand():
+		_on_question_shown(_waiting_for_hand)
 
 
 func _on_hand_choice_picked(option: Dictionary) -> void:
@@ -420,6 +438,7 @@ func _slide_to(target: Vector3) -> void:
 
 func _clear_choices() -> void:
 	_choices_showing = false # also when a timeline ends in the middle of a question
+	_waiting_for_hand = {}
 	for button in _choice_buttons:
 		if is_instance_valid(button):
 			button.queue_free()

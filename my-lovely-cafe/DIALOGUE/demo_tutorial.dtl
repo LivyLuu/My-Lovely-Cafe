@@ -1,13 +1,11 @@
 # !DEMO's tutorial with Grandpa, moved from the old dialogue box's Events list. The original is in demo_original.tscn.
 "Grandpa Cat": Hey kid how you doin
-"Grandpa Cat": ...
 - Who are you? | [hand="true"]
+- . . . | [hand="true"]
+	"Grandpa Cat": You're a quiet one aren't ya
 - Aww cute cat! | [hand="true"]
 	"Grandpa Cat": Don't touch me weirdo.
-- Hey how's it goin | [hand="true"]
-- ... | [hand="true"]
-	"Grandpa Cat": You're a quiet one aren't ya
-"Grandpa Cat": don't remember me do ya ?
+"Grandpa Cat": you don't remember me do ya ?
 "Grandpa Cat": well I'm sure there's a logical explanation for that
 "Grandpa Cat": But this is just  a demo so
 "Grandpa Cat": let's get right into it
@@ -45,8 +43,9 @@ yada yada heres how to do the next thing
 [beat]
 [scene_trigger type="animation" target="CATS/Grandpa [CAT]" animation="Sit" loop="true"]
 "Grandpa Cat": actually just kidding
-"Grandpa Cat": Livy has only made so many items to sell and im assuming you don't find pouring water that entertaining
-- Yes! I love pouring water! | [move_box="true"]
+"Grandpa Cat": Livy has only made so many items to sell
+"Grandpa Cat": And im assuming you don't find pouring water that entertaining.
+- Yes! I love pouring water! | [hand="true"]
 	"Grandpa Cat": *Sigh*
 	[scene_trigger nodes="["UI/Arrow To sink"]"]
 	[scene_trigger nodes="["UI/SFX_Highlight_Sink_pour"]"]
@@ -58,13 +57,14 @@ yada yada heres how to do the next thing
 	[scene_trigger type="hide" nodes="["UI/Arrow To sink"]"]
 	[scene_trigger type="hide" nodes="["UI/SFX_Highlight_Sink_pour"]"]
 	[wait_for_item item="STATIONS/Cash Register" wait_for="button_pressed"]
-- Let's close up.
+- Let's close up. | [hand="true"]
 "Grandpa Cat": Great.
 [time_of_day light="💡" time="midday" transition="3.0" wait="0.2"]
 "Grandpa Cat": My, my... look at the hour.[pause=1.0] Where ever has the time gone?
 "Grandpa Cat": Let's go get some employees shall we?
-"Grandpa Cat": See that spot behind you? Click on it whenever you're ready to close up.
 [scene_trigger nodes="["STATIONS/teleport"]"]
+"Grandpa Cat": See that spot to the left of you?
+"Grandpa Cat": Click on it whenever you're ready to close up.
 [wait_for_item item="STATIONS/teleport" wait_for="button_pressed"]
 [scene_change scene="res://! SCENES/! Game/Back Alley/Back Alley.tscn" wait="true" seconds="9.0"]
 [background scene="res://! SCENES/! Game/Back Alley/Back Alley.tscn" fade="0.0"]
