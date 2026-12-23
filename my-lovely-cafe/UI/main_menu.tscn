@@ -1169,7 +1169,6 @@ text = "Misc
 "
 
 [node name="Alley Menu" type="CanvasLayer" parent="." unique_id=60712363]
-visible = false
 
 [node name="Control" type="Control" parent="Alley Menu" unique_id=2044967976]
 custom_minimum_size = Vector2(200, 250)
@@ -1237,10 +1236,15 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Shop"
 
-[node name="btn_quit" type="Button" parent="Alley Menu/Control/MarginContainer/VBoxContainer" unique_id=616956193]
+[node name="btn_restart_level" type="Button" parent="Alley Menu/Control/MarginContainer/VBoxContainer" unique_id=616956193]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
-text = "Main Menu"
+text = "Restart"
+
+[node name="btn_quit2" type="Button" parent="Alley Menu/Control/MarginContainer/VBoxContainer" unique_id=487350400]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Quit"
 
 [node name="btn_exit" type="Button" parent="Alley Menu/Control/MarginContainer/VBoxContainer" unique_id=1908919833]
 layout_mode = 2
@@ -2396,4 +2400,5 @@ text = "🢀"
 [connection signal="pressed" from="Recipes/Control/btn_back_to_alley_menu" to="." method="_on_btn_back_to_alley_menu_pressed"]
 [connection signal="pressed" from="Level Select/Control/btn_back_to_main_menu" to="." method="_on_btn_back_to_main_menu_pressed"]
 [connection signal="pressed" from="Alley Menu/Control/MarginContainer/VBoxContainer/btn_shop" to="." method="_on_btn_shop_pressed"]
+[connection signal="pressed" from="Alley Menu/Control/MarginContainer/VBoxContainer/btn_restart_level" to="." method="_on_btn_restart_level_pressed"]
 [connection signal="pressed" from="Treat Store/Control/btn_back_to_alley_menu" to="." method="_on_btn_back_to_alley_menu_pressed"]

@@ -400,6 +400,7 @@ starting_animation = "Sit"
 transform = Transform3D(0.50475824, 0, -0.015624598, 0, 0.505, 0, 0.015624598, 0, 0.50475824, 0.020715714, 0.7625129, -0.015691757)
 timeline_name = "back_alley_demo_dialogue"
 start_on_ready = true
+hand_choice_rise = 0.36
 
 [node name="1" parent="." unique_id=1631097785 instance=ExtResource("23_u77bx")]
 transform = Transform3D(0.65499145, 0, -0.7556363, 0, 1, 0, 0.7556363, 0, 0.65499145, -8.113066, 1.4005238, -16.977924)
@@ -465,7 +466,6 @@ appearance = {
 }
 
 [node name="Crunchy Treat Display" type="Node3D" parent="." unique_id=249286986]
-visible = false
 
 [node name="Starter Treat" parent="Crunchy Treat Display" unique_id=303895950 instance=ExtResource("19_un2do")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.771177, 1.0843682, -17.058216)
