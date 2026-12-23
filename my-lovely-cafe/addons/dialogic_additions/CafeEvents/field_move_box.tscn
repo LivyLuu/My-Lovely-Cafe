@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://ddxcyihcistll" path="res://addons/dialogic/Editor/Events/Fields/field_bool_check.gd" id="1_bool"]
+
+[node name="Field_MoveBox" type="CheckBox"]
+text = "Translate Dialogue Box on choice prompt"
+script = ExtResource("1_bool")

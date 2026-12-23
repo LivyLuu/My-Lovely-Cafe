@@ -231,7 +231,7 @@ size = Vector3(6.789154, 9.136055, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_ko6xp"]
 size = Vector3(17.24929, 25.662632, 1)
 
-[node name="!Start" type="Node3D" unique_id=1824626723]
+[node name="!Start2" type="Node3D" unique_id=1824626723]
 script = ExtResource("1_357oh")
 
 [node name="ALLEY MANAGER" type="Node" parent="." unique_id=1711085010]
@@ -252,6 +252,9 @@ tree_root = SubResource("AnimationNodeBlendTree_5xefv")
 [node name="Laser" parent="XROrigin3D/LeftHand/FunctionPointer" parent_id_path=PackedInt32Array(1179157175, 624210100) index="1" unique_id=57717007]
 mesh = SubResource("BoxMesh_0v8nj")
 surface_material_override/0 = null
+
+[node name="WorldDrag" parent="XROrigin3D/LeftHand" parent_id_path=PackedInt32Array(1179157175, 926970644) index="7" unique_id=821215683]
+follow_real_height = null
 
 [node name="mesh_Hand_Nails_low_R" parent="XROrigin3D/RightHand/RightHand/Hand_Nails_low_R/Armature/Skeleton3D" index="0" unique_id=354473272]
 surface_material_override/0 = null
@@ -372,7 +375,7 @@ area_mask = 0
 
 [node name="Outdoors" parent="ENVIRONMENT" unique_id=616816287 instance=ExtResource("6_5tsti")]
 
-[node name="House" parent="ENVIRONMENT" unique_id=1850824511 instance=ExtResource("7_6qld3")]
+[node name="House" parent="ENVIRONMENT" unique_id=770336884 instance=ExtResource("7_6qld3")]
 
 [node name="Glowy Dust" parent="ENVIRONMENT" unique_id=2031279548 instance=ExtResource("8_335j7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15.184461)
@@ -419,6 +422,7 @@ metadata/_edit_lock_ = true
 [node name="CAFE_F2" parent="ENVIRONMENT" unique_id=35487524 instance=ExtResource("15_un2do")]
 
 [node name="Alley" parent="." unique_id=1979491527 instance=ExtResource("12_sladx")]
+starting_state = 2
 appearance = {
 "Open": {
 "override": true,
@@ -446,7 +450,9 @@ shape = SubResource("CylinderShape3D_u77bx")
 
 [node name="Starter Treat" parent="." unique_id=303895950 instance=ExtResource("19_un2do")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.771177, 1.0843682, -17.058216)
+freeze = true
 picked_up_layer = 65536
+release_mode = 0
 
 [node name="Start Treat Highlight UI" parent="." unique_id=490856743 instance=ExtResource("20_ruh7c")]
 transform = Transform3D(0.13, 0, 0, 0, 0.13, 0, 0, 0, 0.13, -9.772524, 1.0197614, -17.053967)
@@ -460,7 +466,7 @@ transform = Transform3D(0.07116665, 0, 0.99746454, 0, 1, 0, -0.99746454, 0, 0.07
 arrow_on = false
 
 [node name="PLAYER BOUNDARIES" type="RigidBody3D" parent="." unique_id=995521193]
-collision_layer = 524288
+collision_layer = 64
 collision_mask = 0
 freeze = true
 
@@ -494,6 +500,7 @@ font_size = 24
 
 [node name="Pinki [CAT]" parent="." unique_id=81972877 instance=ExtResource("24_ri0jq")]
 transform = Transform3D(0.9997442, 0.022617538, 0, -0.022617538, 0.9997442, 0, 0, 0, 1, -9.827623, 0.01120734, -24.265896)
+is_collectable = false
 appearance = {
 "Blink": {
 "override": true,

@@ -16,16 +16,25 @@
 [ext_resource type="Shader" uid="uid://c7tj7pybqon4n" path="res://SCRIPTS/Shaders/pour_effect.gdshader" id="14_726mk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xgmc0"]
-size = Vector3(0.61276245, 0.22790527, 0.060058594)
+size = Vector3(0.5795822, 0.17303467, 0.060058594)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_061x7"]
-size = Vector3(0.61276245, 0.22790527, 0.060058594)
+size = Vector3(0.1658287, 0.16238403, 0.011657715)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ojswb"]
+size = Vector3(0.121108055, 0.16238403, 0.011657715)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gibcr"]
+size = Vector3(0.05061245, 0.1633606, 0.009399414)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3436j"]
-size = Vector3(0.1540184, 0.22790527, 0.060058594)
+size = Vector3(0.14074278, 0.16233826, 0.0095825195)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5extc"]
 size = Vector3(156.42798, 0.30488586, 137.60156)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5yvcn"]
+size = Vector3(9.486084, 0.30488586, 9.760498)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_x2fqi"]
 
@@ -136,20 +145,32 @@ lock_rotation = true
 freeze = true
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="COLLIDERS" unique_id=1031294916]
-transform = Transform3D(19.725, 0, 0, 0, 19.725, 0, 0, 0, 19.725, -2.4165645, 2.0489316, -10.8020315)
+transform = Transform3D(19.725, 0, 0, 0, 19.725, 0, 0, 0, 19.725, -3.0378616, 1.5077703, -9.969032)
 shape = SubResource("BoxShape3D_xgmc0")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="COLLIDERS" unique_id=510367755]
-transform = Transform3D(-8.622072e-07, 0, 19.725, 0, 19.725, 0, -19.725, 0, -8.622072e-07, -8.9379635, 2.0489316, -6.076194)
+transform = Transform3D(-8.622072e-07, 0, 19.725, 0, 19.725, 0, -19.725, 0, -8.622072e-07, -8.51164, 1.6200356, -8.642234)
 shape = SubResource("BoxShape3D_061x7")
 
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="COLLIDERS" unique_id=1907749950]
+transform = Transform3D(-8.622072e-07, 0, 19.725, 0, 19.725, 0, -19.725, 0, -8.622072e-07, -7.957433, 1.6200356, -5.1316023)
+shape = SubResource("BoxShape3D_ojswb")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="COLLIDERS" unique_id=1538060942]
+transform = Transform3D(-11.681069, 0, 15.894283, 0, 19.725, 0, -15.894283, 0, -11.681069, -8.211711, 1.6104043, -6.6708617)
+shape = SubResource("BoxShape3D_gibcr")
+
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="COLLIDERS" unique_id=1524520493]
-transform = Transform3D(-19.725, 0, -1.7244145e-06, 0, 19.725, 0, 1.7244145e-06, 0, -19.725, -8.189473, 2.0489316, -1.3556514)
+transform = Transform3D(-19.725, 0, -1.7244145e-06, 0, 19.725, 0, 1.7244145e-06, 0, -19.725, -6.672494, 1.6177782, -4.0266213)
 shape = SubResource("BoxShape3D_3436j")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="COLLIDERS" unique_id=1808243966]
+[node name="FLOOR" type="CollisionShape3D" parent="COLLIDERS" unique_id=1808243966]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14635468, 0)
 shape = SubResource("BoxShape3D_5extc")
+
+[node name="CEILING" type="CollisionShape3D" parent="COLLIDERS" unique_id=1796200984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4707031, 3.3122523, -5.8426514)
+shape = SubResource("BoxShape3D_5yvcn")
 
 [node name="FURNITURE" type="Node" parent="." unique_id=235941663]
 
@@ -161,7 +182,6 @@ visible = false
 transform = Transform3D(-0.80881906, 0, -0.43370628, 0, 1.3250309, 0, -0.3893105, 0, 0.9010543, -7.3762903, 1.178702, -5.175751)
 
 [node name="Mock up kitchen" parent="." unique_id=1956975970 instance=ExtResource("5_7vkro")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.322, 0, -8.37)
 
 [node name="Cake Display" parent="." unique_id=456803605 instance=ExtResource("6_tqca6")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.1427746, 0, -7.1604514)

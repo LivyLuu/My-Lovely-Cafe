@@ -47,6 +47,10 @@ var _hidden_by_wait := false # true while a [wait] has the box hidden
 var _full_line := "" # the current line without tags, so an appended part ([n+]) can add onto it
 var _hide_after_next_line := -1.0 # seconds, set by a "Hide Box After Line" event (-1 = off)
 var _pauses: Array[Dictionary] = [] # the [pause=1] tags in the current line: where, and how long
+var _slide: Tween # slides the box for "Translate Dialogue Box on choice prompt"
+var _slide_seconds := 0.5
+var _slid_away := false # true from the start of a slide until the box is back where it belongs
+var _home := Vector3.ZERO # where that is
 
 
 # The Events list belongs to the normal box: here the timeline replaces it, so hide it.
@@ -119,6 +123,7 @@ func _on_timeline_started() -> void:
 func _on_timeline_ended() -> void:
 	_clear_choices()
 	visible = false
+	_slide_box_home(true) # nobody sees it, so no need to slide
 	if speaker_label:
 		speaker_label.text = ""
 	if dialogue_label:
@@ -291,6 +296,7 @@ func _on_question_shown(info: Dictionary) -> void:
 		else:
 			button.chosen.connect(_on_choice_button_clicked.bind(choice))
 		_choice_buttons.append(button)
+	_slide_box_for(info)
 
 
 # The "Options on side" checkbox (event_choice_on_side.gd) arrives as "side" in a choice's info.
@@ -322,6 +328,55 @@ func _on_choice_button_clicked(_button_index: int, choice: Dictionary) -> void:
 func _on_choice_selected(_info: Dictionary) -> void:
 	_choices_showing = false
 	_clear_choices()
+	_slide_box_home()
+
+
+# "Translate Dialogue Box on choice prompt" (event_choice_on_side.gd) arrives as "move_box" in a
+# choice's info. The first choice that has it ticked decides for the whole question.
+func _slide_box_for(info: Dictionary) -> void:
+	for choice: Dictionary in info.get("choices", []):
+		if choice.get("move_box") is Dictionary:
+			var move: Dictionary = choice["move_box"]
+			_slide_box(move.direction, move.distance, move.seconds)
+			return
+
+
+# Slides the whole box, options included. The distance is in real meters, whatever size the box is.
+func _slide_box(direction: String, distance: float, seconds: float) -> void:
+	if not _slid_away: # (if it's still sliding back from the last question, keep that home)
+		_home = position
+		_slid_away = true
+	# Left and right as the player reads the box: the text runs along its own X axis.
+	var text_node: Node3D = dialogue_label if dialogue_label else self
+	var right := text_node.global_basis.x.normalized()
+	var ways := {"up": Vector3.UP, "down": Vector3.DOWN, "left": -right, "right": right}
+	var offset: Vector3 = ways.get(direction, Vector3.UP) * distance
+	var parent := get_parent_node_3d()
+	if parent: # position is measured inside the parent (like Grandpa), so turn the offset into that
+		offset = parent.global_basis.inverse() * offset
+	_slide_seconds = seconds
+	_slide_to(_home + offset)
+
+
+func _slide_box_home(instantly := false) -> void:
+	if not _slid_away:
+		return
+	if instantly:
+		if _slide:
+			_slide.kill()
+		position = _home
+		_slid_away = false
+		return
+	_slide_to(_home)
+	_slide.finished.connect(func(): _slid_away = false)
+
+
+# Starts slow, speeds up, and slows down again at the end.
+func _slide_to(target: Vector3) -> void:
+	if _slide:
+		_slide.kill()
+	_slide = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_slide.tween_property(self, "position", target, maxf(_slide_seconds, 0.0))
 
 
 func _clear_choices() -> void:

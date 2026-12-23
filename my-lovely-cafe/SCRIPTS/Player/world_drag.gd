@@ -29,6 +29,10 @@ signal drag_ended
 ## (Limited by the PlayerBody's Player Height Min / Max, and by the ceiling.)
 @export var drag_height := true
 
+## Squatting and standing up in real life always move you in the game too, whatever height you
+## dragged yourself to. (See _remove_dead_zone.)
+@export var follow_real_height := true
+
 @export_group("Both Hands")
 ## Holding the button on both hands and moving them around each other turns you.
 @export var allow_rotate := true
@@ -50,6 +54,10 @@ var _grab_height_offset := 0.0
 var _grab_hand_y := 0.0
 var _start_height_offset = null # the height offset before the first drag (see reset_height)
 
+const DEAD_ZONE_TIME := 2.0 # seconds above the limit before we act, so a quick tiptoe doesn't count
+var _too_tall_time := 0.0
+var _too_tall_by := INF # the smallest amount above the limit during that time
+
 @onready var _left_controller := XRHelpers.get_left_controller(self)
 @onready var _right_controller := XRHelpers.get_right_controller(self)
 
@@ -66,6 +74,9 @@ func physics_movement(delta: float, player_body: XRToolsPlayerBody, disabled: bo
 		_right_anchor = null
 		_set_dragging(false)
 		return
+
+	if follow_real_height:
+		_remove_dead_zone(delta, player_body)
 
 	# Grab the air when the button goes down, let go when it comes up
 	_left_anchor = _update_anchor(_left_anchor, _left_controller, use_left_hand)
@@ -127,6 +138,38 @@ func _drag_height(player_body: XRToolsPlayerBody) -> void:
 	var base := player_body.camera_node.transform.origin.y / ws + player_body.player_head_height
 	new_offset = clampf(new_offset, player_body.player_height_min - base, player_body.player_height_max - base)
 	player_body.player_height_offset = new_offset
+
+
+# The PlayerBody never makes you taller than its Player Height Max. If you're really taller than that,
+# the extra bit is a dead zone: you could squat that far and nothing would happen in the game.
+# So after standing tall for a moment, take the extra off the height offset. Nothing moves when that
+# happens (your height was already capped), but now squatting works from the first centimeter.
+func _remove_dead_zone(delta: float, player_body: XRToolsPlayerBody) -> void:
+	# Until the headset is really tracking, the camera just sits at the height it has in the scene.
+	var headset := XRServer.get_tracker(&"head") as XRPositionalTracker
+	var pose: XRPose = headset.get_pose(&"default") if headset else null
+	if pose == null or not pose.has_tracking_data \
+			or pose.tracking_confidence == XRPose.XR_TRACKING_CONFIDENCE_NONE:
+		return
+	var ws := maxf(XRServer.world_scale, 0.001)
+	var height := player_body.camera_node.transform.origin.y / ws + player_body.player_head_height \
+			+ player_body.player_height_offset
+	var extra := height - player_body.player_height_max
+	if extra <= 0.0:
+		_too_tall_time = 0.0
+		_too_tall_by = INF
+		return
+	if extra > _too_tall_by + 0.05: # still getting up: start counting again from here
+		_too_tall_time = 0.0
+		_too_tall_by = extra
+	_too_tall_time += delta
+	_too_tall_by = minf(_too_tall_by, extra)
+	if _too_tall_time < DEAD_ZONE_TIME:
+		return
+	player_body.player_height_offset -= _too_tall_by
+	_grab_height_offset -= _too_tall_by # in case you're dragging right now, so that doesn't jump
+	_too_tall_time = 0.0
+	_too_tall_by = INF
 
 
 # Average height of the holding hands inside the playspace (relative to the XROrigin3D).
