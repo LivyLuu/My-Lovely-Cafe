@@ -55,8 +55,12 @@ var _grab_hand_y := 0.0
 var _start_height_offset = null # the height offset before the first drag (see reset_height)
 
 const GOT_UP := 0.35 # suddenly this much taller = the headset was just put on, or you got up from a chair
+const SETTLE_TIME := 0.5 # seconds of tracking before the headset's height is trusted
+const JUMPED := 0.35 # nobody's head moves this many meters in one frame: the headset re-centered
 var _real_height = null # your real eye height when the game last set your height
 var _height_timer := 0.0
+var _hold_extra := 0.0 # while your height is being set: how far above the Standard Height your eyes are held
+var _last_real = null # your real eye height one frame ago
 
 @onready var _left_controller := XRHelpers.get_left_controller(self)
 @onready var _right_controller := XRHelpers.get_right_controller(self)
@@ -140,28 +144,60 @@ func _drag_height(player_body: XRToolsPlayerBody) -> void:
 	player_body.player_height_offset = new_offset
 
 
-# Sets your height in the game to the Standard Height (Project Settings > Godot XR Tools > Player) once
-# the headset has been tracking for a second. XR Tools does this on the very first frame, which is often
-# before the headset knows where it is. After that nothing holds your head: real up and down is 1:1.
+# While the game loads in, the headset's first few heights are often wrong (it may still be on your desk),
+# so this holds your eyes at the Standard Height (Project Settings > Godot XR Tools > Player) until it has
+# been tracking for a moment. After that nothing holds your head: real up and down is 1:1.
 func _set_start_height(delta: float, player_body: XRToolsPlayerBody) -> void:
 	var headset := XRServer.get_tracker(&"head") as XRPositionalTracker
 	var pose: XRPose = headset.get_pose(&"default") if headset else null
-	if pose == null or pose.tracking_confidence == XRPose.XR_TRACKING_CONFIDENCE_NONE:
-		return
+	var tracking := pose != null and pose.tracking_confidence != XRPose.XR_TRACKING_CONFIDENCE_NONE
 	var real := player_body.camera_node.transform.origin.y / maxf(XRServer.world_scale, 0.001)
+	var last_real = _last_real
+	_last_real = real
+	if last_real != null and absf(real - last_real) > JUMPED:
+		_real_height = null # the old height means nothing now, so set it again
+		_height_timer = 0.0
+		_hold_extra = 0.0
 	if _real_height != null and real < _real_height + GOT_UP:
 		_height_timer = 0.0
+		_hold_extra = GOT_UP # if you suddenly get much taller, stop there instead of at the ceiling
+		return # the normal case: just follow the real head
+	_hold_eyes_at(_hold_extra, real, last_real, player_body)
+	if not tracking:
 		return
 	_height_timer += delta
-	if _height_timer < 1.0:
+	if _height_timer < SETTLE_TIME:
+		return
+	_hold_extra = move_toward(_hold_extra, 0.0, delta) # then glide back down to the Standard Height
+	if _hold_extra > 0.0:
 		return
 	_height_timer = 0.0
 	_real_height = real
-	var old_offset := player_body.player_height_offset
+
+
+# Puts your eyes at the Standard Height plus `extra` meters, whatever the headset says right now.
+# Your feet stay exactly where they were, so this can't lift you up or push you through the floor.
+func _hold_eyes_at(extra: float, real: float, last_real, player_body: XRToolsPlayerBody) -> void:
+	var up := player_body.up_player
+	var ws := XRServer.world_scale
+	var origin := player_body.origin_node
+	var head := player_body.player_head_height
+	# where your feet were a moment ago, measured from the XROrigin3D (when the game starts: right on it)
+	var feet := 0.0
+	if last_real != null:
+		feet = last_real + head - _body_height(last_real, player_body)
 	player_body.calibrate_player_height()
-	# move the view by the same amount, so the feet stay on the floor instead of floating or sinking
-	player_body.origin_node.global_position += player_body.up_player \
-			* (player_body.player_height_offset - old_offset) * XRServer.world_scale
+	player_body.player_height_offset += extra
+	var body_fix := up * up.dot(origin.global_position + up * feet * ws - player_body.global_position)
+	var view_fix := up * (feet - real - head + _body_height(real, player_body)) * ws
+	player_body.global_position += body_fix
+	origin.global_position += view_fix - body_fix # (the PlayerBody adds body_fix to the origin by itself)
+
+
+# How tall the PlayerBody makes you for a real eye height, with its own Player Height Min / Max.
+func _body_height(real: float, player_body: XRToolsPlayerBody) -> float:
+	return clampf(real + player_body.player_head_height + player_body.player_height_offset,
+			player_body.player_height_min, player_body.player_height_max)
 
 
 # Average height of the holding hands inside the playspace (relative to the XROrigin3D).

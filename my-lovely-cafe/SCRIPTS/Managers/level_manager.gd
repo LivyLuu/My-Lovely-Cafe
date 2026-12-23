@@ -60,7 +60,7 @@ func _ready() -> void:
 	SignalBus.end_day.connect(_end_day)
 	SignalBus.item_profit_being_totalled.connect(_on_item_profit)
 	SignalBus.cash_collected.connect(customer_dismissed) 
-	
+	SignalBus.in_game_menu_on.emit()
 	#endregion -------------------------------
 	
 	if start_day_on_load:

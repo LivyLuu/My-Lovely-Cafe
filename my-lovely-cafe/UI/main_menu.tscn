@@ -124,6 +124,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_8ovlg")
 text = "⚙️"
 
 [node name="In Game Menu" type="CanvasLayer" parent="." unique_id=122592625]
+visible = false
 
 [node name="Control" type="Control" parent="In Game Menu" unique_id=764000475]
 custom_minimum_size = Vector2(200, 250)

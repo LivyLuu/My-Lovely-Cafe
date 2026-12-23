@@ -46,7 +46,7 @@ yada yada heres how to do the next thing
 [scene_trigger type="animation" target="CATS/Grandpa [CAT]" animation="Sit" loop="true"]
 "Grandpa Cat": actually just kidding
 "Grandpa Cat": Livy has only made so many items to sell and im assuming you don't find pouring water that entertaining
-- Yes! I love pouring water! | [move_box="true" move_to="0.951"]
+- Yes! I love pouring water! | [move_box="true"]
 	"Grandpa Cat": *Sigh*
 	[scene_trigger nodes="["UI/Arrow To sink"]"]
 	[scene_trigger nodes="["UI/SFX_Highlight_Sink_pour"]"]
@@ -54,7 +54,7 @@ yada yada heres how to do the next thing
 	"Grandpa Cat": I'm sure you can figure it out
 	[scene_trigger type="signal" signal="start_selling_water"]
 	[scene_trigger type="signal" signal="start_day"]
-	[wait_for_item item="ENVIRONMENT/Counter" wait_for="button_pressed"]
+	[wait_for_item item="ENVIRONMENT/CAFE" wait_for="button_pressed"]
 	[scene_trigger type="hide" nodes="["UI/arrow_to_sink"]"]
 	[scene_trigger type="hide" nodes="["UI/SFX_Highlight_Sink_pour"]"]
 	[wait_for_item item="STATIONS/Cash Register" wait_for="button_pressed"]

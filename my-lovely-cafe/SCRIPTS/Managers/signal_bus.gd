@@ -17,11 +17,13 @@ signal start_selling_water()
 signal scoop_entered_coffee_zone()
 signal sell_items_checkout()
 signal start_desktop_mode()
-signal alley_menu_on()
 signal collect_cash()
 
 signal cash_collected()
 signal customer_exiting()
+
+signal alley_menu_on()
+signal in_game_menu_on()
 
 func customer_starts_walking():
 	pass

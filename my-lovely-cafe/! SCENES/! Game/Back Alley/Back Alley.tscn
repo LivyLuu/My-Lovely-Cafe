@@ -217,6 +217,8 @@ script = ExtResource("4_6fkgs")
 [node name="XROrigin3D" parent="." unique_id=1179157175 instance=ExtResource("9_6fkgs")]
 transform = Transform3D(-0.9519746, 0, -0.30617726, 0, 1, 0, 0.30617726, 0, -0.9519746, -8.945774, 0, -18.880436)
 
+[node name="PlayerBody" parent="XROrigin3D" index="1" unique_id=1733916048]
+
 [node name="mesh_Hand_Nails_low_L" parent="XROrigin3D/LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="0" unique_id=1657581255]
 surface_material_override/0 = null
 

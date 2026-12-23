@@ -15,8 +15,9 @@
 [ext_resource type="Script" uid="uid://cmxfvi84u2jci" path="res://SCRIPTS/helpers/spill_timer.gd" id="13_xqqwx"]
 [ext_resource type="Shader" uid="uid://c7tj7pybqon4n" path="res://SCRIPTS/Shaders/pour_effect.gdshader" id="14_m3gr8"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_fgtcp"]
-size = Vector3(0.1, 0.13590088, 0.1)
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_m3gr8"]
+height = 0.121435545
+radius = 0.05859375
 
 [sub_resource type="BoxMesh" id="BoxMesh_fgtcp"]
 size = Vector3(0.1, 0.1, 0.1)
@@ -102,8 +103,8 @@ shader_parameter/splash_fade_radius = 0.5
 picked_up_layer = 4
 
 [node name="CollisionShape3D" parent="." index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06064622, 0)
-shape = SubResource("BoxShape3D_fgtcp")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061305404, 0)
+shape = SubResource("CylinderShape3D_m3gr8")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." index="1" unique_id=590635065]
 transform = Transform3D(1, 0, 0, 0, 1.2113624, 0, 0, 0, 1, 0, 0.063023865, 0)
