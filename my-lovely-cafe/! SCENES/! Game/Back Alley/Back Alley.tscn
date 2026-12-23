@@ -241,6 +241,8 @@ script = ExtResource("4_6fkgs")
 transform = Transform3D(-0.9519746, 0, -0.30617726, 0, 1, 0, 0.30617726, 0, -0.9519746, -8.945774, 0, -18.880436)
 
 [node name="MovementSprint" parent="XROrigin3D/LeftHand" parent_id_path=PackedInt32Array(1179157175, 926970644) index="3" unique_id=1819208029]
+sprint_speed_multiplier = 4.0
+sprint_button = "trigger_click"
 enabled = false
 
 [node name="mesh_Hand_Nails_low_L" parent="XROrigin3D/LeftHand/LeftHand/Hand_Nails_low_L/Armature/Skeleton3D" index="0" unique_id=1657581255]
@@ -252,9 +254,6 @@ tree_root = SubResource("AnimationNodeBlendTree_5xefv")
 [node name="Laser" parent="XROrigin3D/LeftHand/FunctionPointer" parent_id_path=PackedInt32Array(1179157175, 624210100) index="1" unique_id=57717007]
 mesh = SubResource("BoxMesh_0v8nj")
 surface_material_override/0 = null
-
-[node name="WorldDrag" parent="XROrigin3D/LeftHand" parent_id_path=PackedInt32Array(1179157175, 926970644) index="7" unique_id=821215683]
-follow_real_height = null
 
 [node name="mesh_Hand_Nails_low_R" parent="XROrigin3D/RightHand/RightHand/Hand_Nails_low_R/Armature/Skeleton3D" index="0" unique_id=354473272]
 surface_material_override/0 = null

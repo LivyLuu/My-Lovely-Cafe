@@ -106,6 +106,7 @@ target = NodePath("../LeftHand/Hand_Nails_low_L/Armature/Skeleton3D/MENU")
 hide_while_shown = [NodePath("../LeftHand/Hand_Nails_low_L/Armature/Skeleton3D/mesh_Hand_Nails_low_L")]
 
 [node name="MovementDirect" parent="LeftHand" unique_id=381327802 instance=ExtResource("1_i1iq5")]
+max_speed = 7.0
 strafe = true
 
 [node name="FunctionPickup" parent="LeftHand" unique_id=927283283 instance=ExtResource("3_ay6f7")]
