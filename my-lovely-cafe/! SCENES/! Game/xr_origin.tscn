@@ -112,6 +112,7 @@ strafe = true
 [node name="FunctionPickup" parent="LeftHand" unique_id=927283283 instance=ExtResource("3_ay6f7")]
 
 [node name="MovementSprint" parent="LeftHand" unique_id=1819208029 instance=ExtResource("4_70ayc")]
+order = 20
 
 [node name="LeftHand" parent="LeftHand" unique_id=130582469 instance=ExtResource("5_sp8e5")]
 transform = Transform3D(0.9928992, 0, -0.11895853, 0, 1, 0, 0.11895853, 0, 0.9928992, -0.0048342943, -0.036029577, 0.035695016)
@@ -209,6 +210,7 @@ hide_while_shown = [NodePath("../RightHand/Hand_Nails_low_R/Armature/Skeleton3D/
 
 [node name="MovementTurn" parent="RightHand" unique_id=2081941065 instance=ExtResource("2_2fjs1")]
 turn_mode = 2
+smooth_turn_speed = 3.0
 step_turn_angle = 45.0
 
 [node name="FunctionPickup" parent="RightHand" unique_id=2126967562 instance=ExtResource("3_ay6f7")]
