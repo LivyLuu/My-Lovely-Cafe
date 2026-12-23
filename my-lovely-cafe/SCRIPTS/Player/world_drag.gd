@@ -30,7 +30,7 @@ signal drag_ended
 @export var drag_height := true
 
 ## Squatting and standing up in real life always move you in the game too, whatever height you
-## dragged yourself to. (See _remove_dead_zone.)
+## dragged yourself to. (See _set_start_height.)
 @export var follow_real_height := true
 
 @export_group("Both Hands")
@@ -54,9 +54,9 @@ var _grab_height_offset := 0.0
 var _grab_hand_y := 0.0
 var _start_height_offset = null # the height offset before the first drag (see reset_height)
 
-const DEAD_ZONE_TIME := 2.0 # seconds above the limit before we act, so a quick tiptoe doesn't count
-var _too_tall_time := 0.0
-var _too_tall_by := INF # the smallest amount above the limit during that time
+const GOT_UP := 0.35 # suddenly this much taller = the headset was just put on, or you got up from a chair
+var _real_height = null # your real eye height when the game last set your height
+var _height_timer := 0.0
 
 @onready var _left_controller := XRHelpers.get_left_controller(self)
 @onready var _right_controller := XRHelpers.get_right_controller(self)
@@ -76,7 +76,7 @@ func physics_movement(delta: float, player_body: XRToolsPlayerBody, disabled: bo
 		return
 
 	if follow_real_height:
-		_remove_dead_zone(delta, player_body)
+		_set_start_height(delta, player_body)
 
 	# Grab the air when the button goes down, let go when it comes up
 	_left_anchor = _update_anchor(_left_anchor, _left_controller, use_left_hand)
@@ -140,36 +140,28 @@ func _drag_height(player_body: XRToolsPlayerBody) -> void:
 	player_body.player_height_offset = new_offset
 
 
-# The PlayerBody never makes you taller than its Player Height Max. If you're really taller than that,
-# the extra bit is a dead zone: you could squat that far and nothing would happen in the game.
-# So after standing tall for a moment, take the extra off the height offset. Nothing moves when that
-# happens (your height was already capped), but now squatting works from the first centimeter.
-func _remove_dead_zone(delta: float, player_body: XRToolsPlayerBody) -> void:
-	# Until the headset is really tracking, the camera just sits at the height it has in the scene.
+# Sets your height in the game to the Standard Height (Project Settings > Godot XR Tools > Player) once
+# the headset has been tracking for a second. XR Tools does this on the very first frame, which is often
+# before the headset knows where it is. After that nothing holds your head: real up and down is 1:1.
+func _set_start_height(delta: float, player_body: XRToolsPlayerBody) -> void:
 	var headset := XRServer.get_tracker(&"head") as XRPositionalTracker
 	var pose: XRPose = headset.get_pose(&"default") if headset else null
-	if pose == null or not pose.has_tracking_data \
-			or pose.tracking_confidence == XRPose.XR_TRACKING_CONFIDENCE_NONE:
+	if pose == null or pose.tracking_confidence == XRPose.XR_TRACKING_CONFIDENCE_NONE:
 		return
-	var ws := maxf(XRServer.world_scale, 0.001)
-	var height := player_body.camera_node.transform.origin.y / ws + player_body.player_head_height \
-			+ player_body.player_height_offset
-	var extra := height - player_body.player_height_max
-	if extra <= 0.0:
-		_too_tall_time = 0.0
-		_too_tall_by = INF
+	var real := player_body.camera_node.transform.origin.y / maxf(XRServer.world_scale, 0.001)
+	if _real_height != null and real < _real_height + GOT_UP:
+		_height_timer = 0.0
 		return
-	if extra > _too_tall_by + 0.05: # still getting up: start counting again from here
-		_too_tall_time = 0.0
-		_too_tall_by = extra
-	_too_tall_time += delta
-	_too_tall_by = minf(_too_tall_by, extra)
-	if _too_tall_time < DEAD_ZONE_TIME:
+	_height_timer += delta
+	if _height_timer < 1.0:
 		return
-	player_body.player_height_offset -= _too_tall_by
-	_grab_height_offset -= _too_tall_by # in case you're dragging right now, so that doesn't jump
-	_too_tall_time = 0.0
-	_too_tall_by = INF
+	_height_timer = 0.0
+	_real_height = real
+	var old_offset := player_body.player_height_offset
+	player_body.calibrate_player_height()
+	# move the view by the same amount, so the feet stay on the floor instead of floating or sinking
+	player_body.origin_node.global_position += player_body.up_player \
+			* (player_body.player_height_offset - old_offset) * XRServer.world_scale
 
 
 # Average height of the holding hands inside the playspace (relative to the XROrigin3D).

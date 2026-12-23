@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cbohsvo48qf2e"]
 
 [ext_resource type="Script" uid="uid://cbx3feidt5rg6" path="res://SCRIPTS/main_menu.gd" id="1_8ovlg"]
+[ext_resource type="FontFile" uid="uid://dp742py3g2on2" path="res://ASSETS/UI/font/static/Fredoka_Condensed-Bold.ttf" id="2_tk8dj"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8ovlg"]
 
@@ -115,6 +116,733 @@ theme_override_constants/margin_right = 0
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_8ovlg")
 text = "⚙️"
+
+[node name="In Game Menu" type="CanvasLayer" parent="." unique_id=122592625]
+
+[node name="Control" type="Control" parent="In Game Menu" unique_id=764000475]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -125.0
+offset_right = 100.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="In Game Menu/Control" unique_id=1319752737]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -125.0
+offset_right = 100.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.54908705, 0.38551006, 0.28854892, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="In Game Menu/Control" unique_id=238689971]
+clip_contents = true
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -44.0
+offset_top = -86.0
+offset_right = 192.0
+offset_bottom = 161.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.64, 0.64)
+theme_override_constants/margin_left = 119
+theme_override_constants/margin_top = 164
+theme_override_constants/margin_right = 106
+
+[node name="VBoxContainer" type="VBoxContainer" parent="In Game Menu/Control/MarginContainer" unique_id=1256506219]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="In Game Menu/Control/MarginContainer/VBoxContainer" unique_id=1488550268]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "MENU"
+horizontal_alignment = 1
+
+[node name="btn_recipes" type="Button" parent="In Game Menu/Control/MarginContainer/VBoxContainer" unique_id=773819631]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Recipes"
+
+[node name="btn_restart_level" type="Button" parent="In Game Menu/Control/MarginContainer/VBoxContainer" unique_id=1284408822]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Restart"
+
+[node name="btn_Main_Menu" type="Button" parent="In Game Menu/Control/MarginContainer/VBoxContainer" unique_id=1548317218]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Main Menu"
+
+[node name="btn_exit" type="Button" parent="In Game Menu/Control/MarginContainer/VBoxContainer" unique_id=560737150]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Exit
+"
+
+[node name="MarginContainer2" type="MarginContainer" parent="In Game Menu/Control" unique_id=1253197514]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -41.0
+offset_right = -1.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+
+[node name="btn_settings" type="Button" parent="In Game Menu/Control/MarginContainer2" unique_id=523786269]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_8ovlg")
+text = "⚙️"
+
+[node name="Recipes" type="CanvasLayer" parent="." unique_id=1866608444]
+
+[node name="Control" type="Control" parent="Recipes" unique_id=344268553]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -125.0
+offset_right = 100.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Recipes/Control" unique_id=1871003791]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -125.0
+offset_right = 100.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.8417351, 0.5058176, 0.5545934, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="Recipes/Control" unique_id=1248745355]
+clip_contents = true
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 1
+offset_right = 200.0
+offset_bottom = 272.0
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 12
+
+[node name="Title" type="Label" parent="Recipes/Control/MarginContainer" unique_id=723565663]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_tk8dj")
+theme_override_font_sizes/font_size = 31
+text = "RECIPES"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Recipes/Control/MarginContainer" unique_id=1113269225]
+layout_mode = 2
+theme_override_constants/margin_top = 37
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Recipes/Control/MarginContainer/MarginContainer" unique_id=1824588958]
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+alignment = 1
+
+[node name="TabContainer" type="TabContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer" unique_id=505832083]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 12
+tab_alignment = 1
+current_tab = 2
+
+[node name="All" type="TabBar" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=795029929]
+visible = false
+custom_minimum_size = Vector2(0, 168.14)
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All" unique_id=9381168]
+custom_minimum_size = Vector2(0, 137.1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer" unique_id=1567830344]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer" unique_id=403858481]
+custom_minimum_size = Vector2(180, 137.1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer" unique_id=1603449769]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=2030364748]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=972059545]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=239178005]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer2" unique_id=980522214]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=841130993]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer3" unique_id=627412520]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer4" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1030658840]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer4" unique_id=1953848830]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer" unique_id=460886304]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=201589630]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer2/MarginContainer" unique_id=133102645]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1446477842]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer2/MarginContainer2" unique_id=1980774457]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1508035755]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer2/MarginContainer3" unique_id=1749087477]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer4" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=2009875913]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer2/MarginContainer4" unique_id=1928052468]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer" unique_id=650548952]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1113023889]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer3/MarginContainer" unique_id=372873181]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1896590764]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer3/MarginContainer2" unique_id=352028483]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=685431444]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer3/MarginContainer3" unique_id=1058267289]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer4" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=667806770]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer3/MarginContainer4" unique_id=19136043]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer" unique_id=1320789924]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=1655820291]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer4/MarginContainer" unique_id=1083815111]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=1009436763]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer4/MarginContainer2" unique_id=1532850743]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=955867118]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer4/MarginContainer3" unique_id=382619163]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer4" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=1030086914]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer4/MarginContainer4" unique_id=187571680]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="VScrollBar" type="VScrollBar" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/All/ScrollContainer/HBoxContainer" unique_id=832918243]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 3
+
+[node name="Drinks" type="TabBar" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=686719458]
+visible = false
+custom_minimum_size = Vector2(0, 168.14)
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks" unique_id=413165367]
+custom_minimum_size = Vector2(0, 137.1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer" unique_id=1302085111]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer" unique_id=1536686141]
+custom_minimum_size = Vector2(180, 137.1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer" unique_id=1573921354]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1481887018]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=1033920683]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1548062149]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer2" unique_id=1669645933]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1782922988]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer3" unique_id=682668293]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer4" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1717066780]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer/MarginContainer4" unique_id=953336546]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer" unique_id=1170779491]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=175877264]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer2/MarginContainer" unique_id=633015350]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=895809341]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer2/MarginContainer2" unique_id=926073624]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=517803507]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer2/MarginContainer3" unique_id=1059279627]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer4" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1528963218]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer2/MarginContainer4" unique_id=1548964072]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer" unique_id=1842027878]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1666786433]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer3/MarginContainer" unique_id=734784051]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=2125549134]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer3/MarginContainer2" unique_id=587306796]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1610624901]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer3/MarginContainer3" unique_id=1547467942]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer4" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=292117880]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer3/MarginContainer4" unique_id=1506356451]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer" unique_id=233061010]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=1682459030]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer4/MarginContainer" unique_id=414257168]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=42274125]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer4/MarginContainer2" unique_id=1230858587]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=1195515181]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer4/MarginContainer3" unique_id=973442682]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="MarginContainer4" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=1733823372]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer4/MarginContainer4" unique_id=2103455155]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+
+[node name="VScrollBar" type="VScrollBar" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer" unique_id=1460181696]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 3
+
+[node name="Food" type="TabBar" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=323950519]
+custom_minimum_size = Vector2(0, 168.14)
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Food" unique_id=35202380]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="Title" type="Label" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Food/MarginContainer" unique_id=329152102]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.72538215, 0.51108104, 0.5336248, 1)
+theme_override_fonts/font = ExtResource("2_tk8dj")
+theme_override_font_sizes/font_size = 11
+text = "Nothing here yet!"
+horizontal_alignment = 1
+
+[node name="btn_back_to_alley_menu" type="Button" parent="Recipes/Control" unique_id=494116692]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_8ovlg")
+text = "🢀"
 
 [node name="Level Select" type="CanvasLayer" parent="." unique_id=1875649075]
 visible = false
@@ -367,6 +1095,7 @@ text = "Misc
 "
 
 [node name="Alley Menu" type="CanvasLayer" parent="." unique_id=60712363]
+visible = false
 
 [node name="Control" type="Control" parent="Alley Menu" unique_id=2044967976]
 custom_minimum_size = Vector2(200, 250)
@@ -464,6 +1193,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_8ovlg")
 text = "⚙️"
 
 [node name="Treat Store" type="CanvasLayer" parent="." unique_id=1280575809]
+visible = false
 
 [node name="Control" type="Control" parent="Treat Store" unique_id=1617577740]
 custom_minimum_size = Vector2(200, 250)
@@ -1588,6 +2318,7 @@ text = "🢀"
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/btn_level_select" to="." method="_on_btn_level_select_pressed"]
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/btn_new_game" to="." method="_on_btn_new_game_pressed"]
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/btn_exit" to="." method="_on_btn_exit_pressed"]
+[connection signal="pressed" from="Recipes/Control/btn_back_to_alley_menu" to="." method="_on_btn_back_to_alley_menu_pressed"]
 [connection signal="pressed" from="Level Select/Control/btn_back_to_main_menu" to="." method="_on_btn_back_to_main_menu_pressed"]
 [connection signal="pressed" from="Alley Menu/Control/MarginContainer/VBoxContainer/btn_shop" to="." method="_on_btn_shop_pressed"]
 [connection signal="pressed" from="Treat Store/Control/btn_back_to_alley_menu" to="." method="_on_btn_back_to_alley_menu_pressed"]

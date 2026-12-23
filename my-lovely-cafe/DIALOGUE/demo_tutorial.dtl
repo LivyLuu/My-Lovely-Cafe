@@ -46,7 +46,7 @@ yada yada heres how to do the next thing
 [scene_trigger type="animation" target="CATS/Grandpa [CAT]" animation="Sit" loop="true"]
 "Grandpa Cat": actually just kidding
 "Grandpa Cat": Livy has only made so many items to sell and im assuming you don't find pouring water that entertaining
-- Yes! I love pouring water! | [move_box="true" move_axis="null"]
+- Yes! I love pouring water! | [move_box="true"]
 	"Grandpa Cat": *Sigh*
 	[scene_trigger nodes="["UI/Arrow To sink"]"]
 	[scene_trigger nodes="["UI/SFX_Highlight_Sink_pour"]"]

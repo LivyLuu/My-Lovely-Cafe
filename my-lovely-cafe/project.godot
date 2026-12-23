@@ -107,6 +107,10 @@ import/blender/enabled=false
 
 breakable=""
 
+[godot_xr_tools]
+
+player/standard_height=1.5
+
 [input]
 
 dialogic_default_action={
