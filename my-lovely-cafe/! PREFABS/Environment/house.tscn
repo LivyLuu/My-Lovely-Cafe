@@ -36,6 +36,18 @@ size = Vector3(156.42798, 0.30488586, 137.60156)
 [sub_resource type="BoxShape3D" id="BoxShape3D_5yvcn"]
 size = Vector3(9.486084, 0.30488586, 9.760498)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_726mk"]
+size = Vector3(0.031112134, 0.043636322, 0.11058998)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_57iqo"]
+size = Vector3(0.031112134, 0.042325974, 0.08508015)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hvj6b"]
+size = Vector3(0.031112134, 0.042325974, 0.04713404)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ok55b"]
+size = Vector3(0.015067786, 0.05483198, 0.08380313)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_x2fqi"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_alqo1"]
@@ -67,26 +79,10 @@ shader_parameter/rim_color = Color(0.37, 0.76900005, 1, 1)
 shader_parameter/rim_power = 3.0
 shader_parameter/rim_strength = 0.6
 
-[sub_resource type="QuadMesh" id="QuadMesh_gibcr"]
+[sub_resource type="QuadMesh" id="QuadMesh_3sqld"]
 resource_local_to_scene = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ojswb"]
-resource_local_to_scene = true
-render_priority = 0
-shader = ExtResource("11_mk7u0")
-shader_parameter/albedo = Color(1, 1, 1, 1)
-shader_parameter/value = 0.2
-shader_parameter/fade = 0.05
-shader_parameter/radius = 0.8
-shader_parameter/width = 0.2
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_726mk"]
-resource_local_to_scene = true
-
-[sub_resource type="QuadMesh" id="QuadMesh_5yvcn"]
-resource_local_to_scene = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_57iqo"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6kmrk"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("11_mk7u0")
@@ -96,7 +92,23 @@ shader_parameter/fade = 0.05
 shader_parameter/radius = 0.8
 shader_parameter/width = 0.2
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_hvj6b"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_5dxhm"]
+resource_local_to_scene = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_8fkin"]
+resource_local_to_scene = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bbvff"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("11_mk7u0")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/value = 0.2
+shader_parameter/fade = 0.05
+shader_parameter/radius = 0.8
+shader_parameter/width = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_814k4"]
 resource_local_to_scene = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mwebj"]
@@ -172,6 +184,22 @@ shape = SubResource("BoxShape3D_5extc")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4707031, 3.3122523, -5.8426514)
 shape = SubResource("BoxShape3D_5yvcn")
 
+[node name="COUNTER" type="CollisionShape3D" parent="COLLIDERS" unique_id=1202175198]
+transform = Transform3D(-19.725, 0, -1.7244145e-06, 0, 19.725, 0, 1.7244145e-06, 0, -19.725, -8.112136, 0.4470803, -8.305607)
+shape = SubResource("BoxShape3D_726mk")
+
+[node name="COUNTER2" type="CollisionShape3D" parent="COLLIDERS" unique_id=1305607221]
+transform = Transform3D(-19.725, 0, -1.7244145e-06, 0, 19.725, 0, 1.7244145e-06, 0, -19.725, -6.381438, 0.434157, -8.557198)
+shape = SubResource("BoxShape3D_57iqo")
+
+[node name="COUNTER3" type="CollisionShape3D" parent="COLLIDERS" unique_id=1408792977]
+transform = Transform3D(-19.725, 0, -1.7244145e-06, 0, 19.725, 0, 1.7244145e-06, 0, -19.725, -6.432458, 0.434157, -8.61754)
+shape = SubResource("BoxShape3D_hvj6b")
+
+[node name="COUNTER4" type="CollisionShape3D" parent="COLLIDERS" unique_id=1061039872]
+transform = Transform3D(-19.725, 0, -1.7244145e-06, 0, 19.725, 0, 1.7244145e-06, 0, -19.725, -5.9375777, 0.5574975, -8.544685)
+shape = SubResource("BoxShape3D_ok55b")
+
 [node name="FURNITURE" type="Node" parent="." unique_id=235941663]
 
 [node name="Curtains3" parent="FURNITURE" unique_id=714979308 instance=ExtResource("3_3436j")]
@@ -205,8 +233,8 @@ zone_depth = 1.0
 
 [node name="Visualise" parent="Sink/Nob/HandHoldButton" index="0" unique_id=1854247195]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.450581e-09, 0, 0.12236084)
-mesh = SubResource("QuadMesh_gibcr")
-surface_material_override/0 = SubResource("ShaderMaterial_ojswb")
+mesh = SubResource("QuadMesh_3sqld")
+surface_material_override/0 = SubResource("ShaderMaterial_6kmrk")
 
 [node name="HandZone" parent="Sink/Nob/HandHoldButton" index="1" unique_id=902611473]
 transform = Transform3D(1.0000004, 4.3711413e-08, 4.3711413e-08, -4.3711413e-08, -4.3711413e-08, 1.0000004, 4.3711413e-08, -1.0000004, -4.3711406e-08, 0.055759434, -0.6438819, 0.36876982)
@@ -214,7 +242,7 @@ monitorable = true
 
 [node name="CollisionShape3D" parent="Sink/Nob/HandHoldButton/HandZone" index="0" unique_id=1302958841]
 transform = Transform3D(1.43, -4.2617298e-08, -1.2700945e-14, 4.2617298e-08, 1.43, -1.0795792e-14, 1.2700945e-14, 1.0795792e-14, 1.43, -0.04601288, -0.17297173, 0.5942726)
-shape = SubResource("BoxShape3D_726mk")
+shape = SubResource("BoxShape3D_5dxhm")
 
 [node name="Nob2" parent="Sink" unique_id=629060248 instance=ExtResource("9_mwebj")]
 transform = Transform3D(0.81889164, 0, 0.5739481, 0, 1, 0, -0.5739481, 0, 0.81889164, -7.9118457, 0.9088415, -6.422318)
@@ -226,8 +254,8 @@ zone_depth = 1.0
 
 [node name="Visualise" parent="Sink/Nob2/HandHoldButton" index="0" unique_id=1854247195]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.450581e-09, 0, 0.12236084)
-mesh = SubResource("QuadMesh_5yvcn")
-surface_material_override/0 = SubResource("ShaderMaterial_57iqo")
+mesh = SubResource("QuadMesh_8fkin")
+surface_material_override/0 = SubResource("ShaderMaterial_bbvff")
 
 [node name="HandZone" parent="Sink/Nob2/HandHoldButton" index="1" unique_id=902611473]
 transform = Transform3D(1.0000004, 4.3711413e-08, 4.3711413e-08, -4.3711413e-08, -4.3711413e-08, 1.0000004, 4.3711413e-08, -1.0000004, -4.3711406e-08, 0.055759437, -0.69999826, 0.33095083)
@@ -235,7 +263,7 @@ monitorable = true
 
 [node name="CollisionShape3D" parent="Sink/Nob2/HandHoldButton/HandZone" index="0" unique_id=1302958841]
 transform = Transform3D(1.505, 0, 0, 0, 1.505, 0, 0, 0, 1.505, -0.04601288, -0.17297554, 0.5942726)
-shape = SubResource("BoxShape3D_hvj6b")
+shape = SubResource("BoxShape3D_814k4")
 
 [node name="WaterCollision" type="Area3D" parent="Sink" unique_id=25378782]
 transform = Transform3D(0.8106859, 0, 0.58548135, 0, 1, 0, -0.58548135, 0, 0.8106859, -7.8729596, 0.8147442, -6.744135)
