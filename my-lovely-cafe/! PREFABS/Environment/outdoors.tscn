@@ -7,6 +7,8 @@
 [ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="3_62fkj"]
 [ext_resource type="Texture2D" uid="uid://c74h3igk08hih" path="res://ASSETS/2D/T/environment/Buildings/Shlevin Logo.png" id="4_qa71k"]
 [ext_resource type="Material" uid="uid://v04odwlfcmtv" path="res://ASSETS/M/exterior/M_brick.tres" id="4_xe7t6"]
+[ext_resource type="Script" uid="uid://bsd1egonjhrx6" path="res://SCRIPTS/Shaders/grass_patch.gd" id="8_in7dk"]
+[ext_resource type="Material" uid="uid://icr1ev8wc3ql" path="res://ASSETS/M/M_Grass.tres" id="9_cff3g"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_452x0"]
 render_priority = 0
@@ -55,14 +57,14 @@ size = Vector3(4.2034225, 2.8796778, 0.9041748)
 
 [node name="outdoors" unique_id=616816287 instance=ExtResource("1_vchio")]
 
-[node name="711_Sign" parent="." index="0" unique_id=1039986594]
+[node name="711_Sign" parent="." index="0" unique_id=132934490]
 surface_material_override/0 = SubResource("ShaderMaterial_cff3g")
 
 [node name="sky_orb" parent="." index="1" unique_id=110645099 instance=ExtResource("2_2ovfw")]
 color = Color(0, 0, 0, 0)
 texture = ExtResource("3_2ovfw")
 
-[node name="Outdoors" parent="." index="7" unique_id=923546215]
+[node name="Outdoors" parent="." index="8" unique_id=1268640429]
 surface_material_override/0 = ExtResource("4_xe7t6")
 
 [node name="COLLISSION" type="RigidBody3D" parent="." index="9" unique_id=1280126655]
@@ -87,3 +89,11 @@ shape = SubResource("BoxShape3D_62fkj")
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="COLLISSION" index="4" unique_id=1558700288]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.6372318, 1.3879838, -18.669773)
 shape = SubResource("BoxShape3D_in7dk")
+
+[node name="Plot Grass" parent="." index="11" unique_id=450643142]
+script = ExtResource("8_in7dk")
+material = ExtResource("9_cff3g")
+tufts_per_square_meter = 80.0
+length_variation = 0.7
+chunk_size = 5.0
+view_distance = 14.0

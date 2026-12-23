@@ -1,29 +1,24 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://icr1ev8wc3ql"]
 
-[ext_resource type="Shader" uid="uid://c2es1mt72lmws" path="res://SCRIPTS/Shaders/anime_atmospheric_double_sided.gdshader" id="1_5c3p7"]
+[ext_resource type="Shader" uid="uid://erngo4ck7sbj" path="res://SCRIPTS/Shaders/grass_quest.gdshader" id="1_5c3p7"]
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_5c3p7")
-shader_parameter/base_color = Color(0.21074998, 0.45, 0.20249999, 1)
+shader_parameter/grass_length = 0.5799999870358501
+shader_parameter/blade_width = 0.06100000289749
+shader_parameter/droop = 0.25
+shader_parameter/wind_strength = 0.06999999843536
+shader_parameter/wind_speed = 1.6
+shader_parameter/wind_direction = Vector2(1, 0.35)
+shader_parameter/wave_size = 4.0
+shader_parameter/flutter = 0.25
+shader_parameter/root_color = Color(0.07383474, 0.23874444, 0.17438728, 1)
+shader_parameter/tip_color = Color(0.4, 0.69, 0.27, 1)
+shader_parameter/patch_color = Color(0.31293002, 0.57, 0.19379999, 1)
+shader_parameter/patch_amount = 0.6
+shader_parameter/patch_size = 2.5
+shader_parameter/blade_variation = 0.46999998949456
+shader_parameter/wind_sheen = 0.25999999418848
 shader_parameter/shade_color = Color(0.35533613, 0.20216924, 0.19225714, 1)
-shader_parameter/shade_threshold = 0.0
-shader_parameter/shade_softness = 0.08
-shader_parameter/rim_color = Color(0.0646, 0.075140014, 0.17, 1)
-shader_parameter/rim_power = 1.0
-shader_parameter/rim_strength = 2.0
-shader_parameter/highlight_strength = 0.0
-shader_parameter/highlight_size = 1.0
-shader_parameter/receive_world_shadows = true
-shader_parameter/use_emission = false
-shader_parameter/emission_color = Color(1, 1, 1, 1)
-shader_parameter/emission_intensity = 1.0
-shader_parameter/unaffected_by_bloom = false
-shader_parameter/bloom_threshold = 1.0
-shader_parameter/use_matcap = false
-shader_parameter/matcap_strength = 1.0
-shader_parameter/matcap_tint = Color(1, 1, 1, 1)
-shader_parameter/use_cubemap = false
-shader_parameter/cubemap_strength = 0.4
-shader_parameter/cubemap_blur = 0.0
-shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
+shader_parameter/brightness = 0.9
