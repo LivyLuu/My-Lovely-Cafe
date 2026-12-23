@@ -55,16 +55,19 @@ size = Vector3(11.8085785, 20.653276, 24.673523)
 [sub_resource type="BoxShape3D" id="BoxShape3D_in7dk"]
 size = Vector3(4.2034225, 2.8796778, 0.9041748)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_5extc"]
+size = Vector3(156.42798, 0.17736816, 137.60156)
+
 [node name="outdoors" unique_id=616816287 instance=ExtResource("1_vchio")]
 
-[node name="711_Sign" parent="." index="0" unique_id=132934490]
+[node name="711_Sign" parent="." index="0" unique_id=761666771]
 surface_material_override/0 = SubResource("ShaderMaterial_cff3g")
 
 [node name="sky_orb" parent="." index="1" unique_id=110645099 instance=ExtResource("2_2ovfw")]
 color = Color(0, 0, 0, 0)
 texture = ExtResource("3_2ovfw")
 
-[node name="Outdoors" parent="." index="8" unique_id=1268640429]
+[node name="Outdoors" parent="." index="8" unique_id=1984755333]
 surface_material_override/0 = ExtResource("4_xe7t6")
 
 [node name="COLLISSION" type="RigidBody3D" parent="." index="9" unique_id=1280126655]
@@ -90,7 +93,11 @@ shape = SubResource("BoxShape3D_62fkj")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.6372318, 1.3879838, -18.669773)
 shape = SubResource("BoxShape3D_in7dk")
 
-[node name="Plot Grass" parent="." index="11" unique_id=450643142]
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="COLLISSION" index="5" unique_id=1112186352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06070927, 0)
+shape = SubResource("BoxShape3D_5extc")
+
+[node name="Plot Grass" parent="." index="11" unique_id=536018347]
 script = ExtResource("8_in7dk")
 material = ExtResource("9_cff3g")
 tufts_per_square_meter = 80.0
