@@ -1,11 +1,11 @@
 # !DEMO's tutorial with Grandpa, moved from the old dialogue box's Events list. The original is in demo_original.tscn.
 "Grandpa Cat": Hey kid how you doin
 "Grandpa Cat": ...
-- Who are you? | [side="true"]
-- Aww cute cat! | [side="true"]
+- Who are you? | [hand="true"]
+- Aww cute cat! | [hand="true"]
 	"Grandpa Cat": Don't touch me weirdo.
-- Hey how's it goin | [side="true"]
-- ... | [side="true"]
+- Hey how's it goin | [hand="true"]
+- ... | [hand="true"]
 	"Grandpa Cat": You're a quiet one aren't ya
 "Grandpa Cat": don't remember me do ya ?
 "Grandpa Cat": well I'm sure there's a logical explanation for that

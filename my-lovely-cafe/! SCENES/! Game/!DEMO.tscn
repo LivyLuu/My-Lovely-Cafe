@@ -303,6 +303,7 @@ transform = Transform3D(-0.008290105, 0, -0.9999657, 0, 1, 0, 0.9999657, 0, -0.0
 transform = Transform3D(0.50453156, 0, -0.021745995, 0, 0.505, 0, 0.021745995, 0, 0.50453156, 0.022294998, 0.73116183, -0.06626129)
 timeline_name = "res://DIALOGUE/demo_tutorial.dtl"
 start_on_ready = true
+hand_choice_rise = 0.36
 dialogue_entrance = &"fade_in_bottom"
 replay_entrance_after_beat = true
 next_scene = ExtResource("1_j8ey5")
