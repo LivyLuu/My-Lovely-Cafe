@@ -1,4 +1,5 @@
 extends Node
+class_name HoverHighlight
 
 @export var highlight_mesh: MeshInstance3D
 @export var highlight_color: Color = Color.WHITE
