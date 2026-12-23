@@ -175,7 +175,7 @@ transform = Transform3D(0.9179082, -0.38888207, 0.078838274, 0.090384535, 0.0114
 visible = false
 
 [node name="SFX_Mission_Highlight" parent="UI" unique_id=490856743 instance=ExtResource("21_ajckq")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -8.065098, 0.89577365, -7.586318)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -7.965999, 0.89577365, -7.690026)
 visible = false
 
 [node name="SFX_Button_Highlight" parent="UI" unique_id=152309204 instance=ExtResource("22_iuylv")]
@@ -183,7 +183,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.8
 visible = false
 
 [node name="SFX_Highlight_Sink_pour" parent="UI" unique_id=1338161598 instance=ExtResource("21_ajckq")]
-transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -8.192036, 0.90483785, -6.8126125)
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, -8.167219, 0.90483785, -6.877115)
 visible = false
 
 [node name="ENVIRONMENT" type="Node" parent="." unique_id=747379394]
@@ -261,16 +261,16 @@ player_body_imported = NodePath("../../../XROrigin3D/PlayerBody")
 [node name="PROPS" type="Node" parent="." unique_id=390270501]
 
 [node name="GlassCup" parent="PROPS" unique_id=1911124857 instance=ExtResource("24_ucpmq")]
-transform = Transform3D(0.9999854, -0.004819765, 0.0024411702, -0.004787743, -0.9999047, -0.012956257, 0.0025033918, 0.012944374, -0.99991304, -8.067112, 1.0161532, -7.6033797)
+transform = Transform3D(0.9999854, -0.004819765, 0.0024411702, -0.004787743, -0.9999047, -0.012956257, 0.0025033918, 0.012944374, -0.99991304, -7.9698706, 1.0161532, -7.6905503)
 
 [node name="GlassCup2" parent="PROPS" unique_id=1249351289 instance=ExtResource("24_ucpmq")]
-transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -8.068872, 1.0157287, -7.457647)
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -7.968628, 1.0157287, -7.511776)
 
 [node name="GlassCup3" parent="PROPS" unique_id=1798922772 instance=ExtResource("24_ucpmq")]
-transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -8.201216, 1.0157287, -7.457647)
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -8.201216, 1.0157287, -7.501921)
 
 [node name="GlassCup4" parent="PROPS" unique_id=1608591009 instance=ExtResource("24_ucpmq")]
-transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -8.201216, 1.0157287, -7.6009154)
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -8.201216, 1.0157287, -7.6935143)
 
 [node name="CUSTOMERPATH" type="Node" parent="." unique_id=716826471]
 

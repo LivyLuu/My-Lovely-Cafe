@@ -55,7 +55,7 @@ yada yada heres how to do the next thing
 	[scene_trigger type="signal" signal="start_selling_water"]
 	[scene_trigger type="signal" signal="start_day"]
 	[wait_for_item item="ENVIRONMENT/CAFE" wait_for="button_pressed"]
-	[scene_trigger type="hide" nodes="["UI/arrow_to_sink"]"]
+	[scene_trigger type="hide" nodes="["UI/Arrow To sink"]"]
 	[scene_trigger type="hide" nodes="["UI/SFX_Highlight_Sink_pour"]"]
 	[wait_for_item item="STATIONS/Cash Register" wait_for="button_pressed"]
 - Let's close up.

@@ -118,10 +118,14 @@ area_mask = 0
 transform = Transform3D(0.0037206602, 0.0013942367, -0.0030352573, -4.651124e-05, 0.004564764, 0.0020397967, 0.0033398366, -0.0014896437, 0.0034097556, 0.5673469, 1.3910776, 12.070108)
 screen_size = Vector2(200, 250)
 scene = ExtResource("4_nbsme")
-viewport_size = Vector2(200, 250)
+viewport_size = Vector2(800, 1000)
 scene_properties_keys = PackedStringArray("main_menu.gd", "new_game_scene", "main_menu_scene")
 new_game_scene = "uid://dg8kcfxni5bjm"
 main_menu_scene = "res://! SCENES/! Game/main_menu.tscn"
+
+[node name="Viewport" parent="UI/Viewport2Din3D" index="0" unique_id=1985557611]
+size_2d_override = Vector2i(200, 250)
+size_2d_override_stretch = true
 
 [node name="Fade" parent="UI" unique_id=1192562254 instance=ExtResource("2_3g4sa")]
 
@@ -155,6 +159,7 @@ mesh = SubResource("BoxMesh_lpl7u")
 [node name="AnimationTree" parent="XROrigin3D/RightHand/RightHand" parent_id_path=PackedInt32Array(1179157175, 1636239549) index="1"]
 tree_root = SubResource("AnimationNodeBlendTree_ldyv4")
 
+[editable path="UI/Viewport2Din3D"]
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/LeftHand/LeftHand"]
 [editable path="XROrigin3D/LeftHand/LeftHand/Hand_Nails_low_L"]

@@ -7,3 +7,4 @@
 [scene_trigger type="move" character="Grandpa [CAT]" markers="["1", "2"]" marker_animations="["walk_001", "jump_air"]" walk_animation="jump_air" end_animation="Sit" face="Head" while_talking="true"]
 "Grandpa Cat": There's a whole pool of unemployed talent just waiting for us. [pause=2.0]Right behind the Shlevin.
 "Grandpa Cat": Just take that crunchy treat behind you and toss it  at the nearest fella who'll bite
+[scene_trigger nodes="["Crunchy Treat Display"]"]
