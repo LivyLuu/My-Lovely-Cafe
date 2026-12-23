@@ -2,8 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_usq1u"]
 [ext_resource type="Material" uid="uid://csh1cue87v48p" path="res://ASSETS/M/M_white.tres" id="2_ltl3t"]
+[ext_resource type="Script" uid="uid://j5b5v1m4tmpu" path="res://SCRIPTS/ui/hover_highlight.gd" id="2_xfntu"]
 [ext_resource type="PackedScene" uid="uid://c25yxb0vt53vc" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_hand_left.tscn" id="3_48hb2"]
+[ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://SCRIPTS/Shaders/new_outline.gdshader" id="4_3ix0u"]
 [ext_resource type="Animation" uid="uid://bediglpx0rj7i" path="res://addons/godot-xr-tools/hands/animations/left/Grip 5.res" id="4_xfntu"]
+[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="5_3lyhv"]
 [ext_resource type="Script" uid="uid://dvobm6vcfnqe8" path="res://addons/godot-xr-tools/hands/poses/hand_pose_settings.gd" id="5_aeiq8"]
 [ext_resource type="PackedScene" uid="uid://ctw7nbntd5pcj" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_hand_right.tscn" id="6_3ix0u"]
 [ext_resource type="Animation" uid="uid://s1vqcxyqcvea" path="res://addons/godot-xr-tools/hands/animations/right/Grip 5.res" id="7_3lyhv"]
@@ -35,6 +38,40 @@ metadata/extras = {
 "targetNames": ["Shrink"]
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_452x0"]
+render_priority = 0
+shader = ExtResource("4_3ix0u")
+shader_parameter/outline_color = Color(0.16862746, 0.078431375, 0.09411765, 1)
+shader_parameter/outline_width = 2.985
+shader_parameter/outline_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y28e8"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_452x0")
+shader = ExtResource("5_3lyhv")
+shader_parameter/base_color = Color(0.95212406, 0.9024048, 0.8270164, 1)
+shader_parameter/shade_color = Color(0.5762343, 0.3651351, 0.82597625, 1)
+shader_parameter/shade_threshold = 0.3670000649325
+shader_parameter/shade_softness = 0.18000000785148
+shader_parameter/rim_color = Color(0.99514633, 0.5059096, 0.7019968, 1)
+shader_parameter/rim_power = 8.0
+shader_parameter/rim_strength = 0.578000027455
+shader_parameter/highlight_strength = 0.0
+shader_parameter/highlight_size = 1.0
+shader_parameter/receive_world_shadows = false
+shader_parameter/use_emission = false
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_intensity = 1.0
+shader_parameter/unaffected_by_bloom = true
+shader_parameter/bloom_threshold = 1.0
+shader_parameter/use_matcap = false
+shader_parameter/matcap_strength = 1.0
+shader_parameter/matcap_tint = Color(1, 1, 1, 1)
+shader_parameter/use_cubemap = false
+shader_parameter/cubemap_strength = 0.4
+shader_parameter/cubemap_blur = 0.0
+shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
+
 [sub_resource type="Resource" id="Resource_4fful"]
 script = ExtResource("5_aeiq8")
 closed_pose = ExtResource("4_xfntu")
@@ -47,24 +84,28 @@ metadata/_custom_type_script = "uid://dvobm6vcfnqe8"
 
 [node name="Receipt Paper" unique_id=1973289027 instance=ExtResource("1_usq1u")]
 
-[node name="CollisionShape3D" parent="." index="0"]
+[node name="HoverHighlight" type="Node" parent="." index="0" unique_id=361570834 node_paths=PackedStringArray("highlight_mesh")]
+script = ExtResource("2_xfntu")
+highlight_mesh = NodePath("../Reciept Paper")
+
+[node name="CollisionShape3D" parent="." index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015380859, 0.05486182, -0.0037231445)
 shape = SubResource("BoxShape3D_48hb2")
 
-[node name="Reciept Paper" type="MeshInstance3D" parent="." index="1" unique_id=763277950]
+[node name="Reciept Paper" type="MeshInstance3D" parent="." index="2" unique_id=763277950]
 transform = Transform3D(0.76834506, 0.64003575, -5.518664e-07, -0.6400357, 0.7683451, -2.5225454e-08, 4.078786e-07, 3.7259605e-07, 1, -0.12068356, -0.043316107, -8.1760334e-08)
 mesh = SubResource("ArrayMesh_70cac")
 blend_shapes/Shrink = 0.0
-surface_material_override/0 = ExtResource("2_ltl3t")
+surface_material_override/0 = SubResource("ShaderMaterial_y28e8")
 
-[node name="GrabPointHandLeft" parent="." index="2" unique_id=1669137848 instance=ExtResource("3_48hb2")]
+[node name="GrabPointHandLeft" parent="." index="3" unique_id=1669137848 instance=ExtResource("3_48hb2")]
 transform = Transform3D(0.04403785, 2.9737095e-08, 0.9990297, 0.053799987, 0.99854875, -0.0023715505, -0.99758005, 0.05385226, 0.043973945, -0.047947142, 0.086303145, 0.05623392)
 hand_pose = SubResource("Resource_4fful")
 
-[node name="GrabPointHandRight" parent="." index="3" unique_id=1847356282 instance=ExtResource("6_3ix0u")]
+[node name="GrabPointHandRight" parent="." index="4" unique_id=1847356282 instance=ExtResource("6_3ix0u")]
 transform = Transform3D(0.016771754, 4.8311826e-08, 0.99985933, -0.12474424, 0.9921867, 0.0020924942, -0.9920471, -0.12476173, 0.016640736, -0.04688916, 0.0952369, -0.064897865)
 hand_pose = SubResource("Resource_tyixo")
 
-[node name="XRToolsGrabPointSnap" type="Marker3D" parent="." index="4" unique_id=1868335905 groups=["Glass"]]
+[node name="XRToolsGrabPointSnap" type="Marker3D" parent="." index="5" unique_id=1868335905 groups=["Glass"]]
 script = ExtResource("8_y28e8")
 metadata/_custom_type_script = "uid://dn7grmvmgjiqv"

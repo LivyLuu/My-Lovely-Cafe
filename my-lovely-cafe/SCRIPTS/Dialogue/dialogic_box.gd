@@ -17,6 +17,8 @@ class_name DialogicBox
 ## Only one DialogicBox should be in a scene at a time: Dialogic plays one timeline at once.
 
 const CHOICE_BUTTON_SCENE := preload("res://! PREFABS/dialogue_choice_button.tscn")
+const HAND_CHOICES_SCENE := preload("res://! PREFABS/UI/hand_choices.tscn")
+const AWAITING_SCENE := preload("res://! PREFABS/dialogue_awaiting_response.tscn")
 const TAG_PATTERN := "\\[[^\\]]*\\]" # Dialogic's [pause], [color] etc. A Label3D can't show them.
 
 ## Sent for every [signal arg="..."] line in the timeline, so scene scripts can react to it.
@@ -39,10 +41,15 @@ signal dialogic_signal(argument: Variant)
 ## For questions with "Options on side" ticked in Dialogic: how far right of the box's center the
 ## choice buttons are. The box reaches about 1.4 to the right and a button is 1.42 wide.
 @export var side_choice_distance: float = 2.2
+## For questions with "Choices on hand" ticked: how far the box rises while the player picks, so the
+## "awaiting player response . . ." bar under it isn't hidden behind the speaker's head (0 = stay put).
+@export var hand_choice_rise: float = 0.36
 
 var _tag_regex := RegEx.new()
 var _choices_showing := false
 var _choice_buttons: Array[Node3D] = []
+var _hand_choices: Node3D # the options on the left hand, for "Choices on hand" (made the first time)
+var _awaiting: Node3D # the "awaiting player response . . ." bar, while it's showing
 var _hidden_by_wait := false # true while a [wait] has the box hidden
 var _full_line := "" # the current line without tags, so an appended part ([n+]) can add onto it
 var _hide_after_next_line := -1.0 # seconds, set by a "Hide Box After Line" event (-1 = off)
@@ -277,14 +284,20 @@ func hide_after_next_line(seconds: float) -> void:
 
 #region --------- CHOICES ---------
 # Dialogic reached a question: make one pointable button per choice, under the box, or stacked to
-# the right of it if "Options on side" is ticked on one of the choices.
+# the right of it if "Options on side" is ticked on one of the choices. With "Choices on hand"
+# ticked they go on the player's left hand instead.
 func _on_question_shown(info: Dictionary) -> void:
 	_clear_choices()
 	_choices_showing = true
 	var holder: Node3D = dialogue_label.get_parent() if dialogue_label else self # DialogueDisplay
 	# Leave out choices whose condition failed and that are set to hide.
 	var choices: Array = info.get("choices", []).filter(func(choice): return choice.get("visible", true))
-	var on_side := _wants_options_on_side(info)
+	if _is_ticked(info, "hand") and _show_choices_on_hand(choices):
+		# Make room for the bar. ("Translate Dialogue Box" replaces this if it's ticked too.)
+		_slide_box("y", (_home if _slid_away else position).y + hand_choice_rise * scale.y, 0.25)
+		_slide_box_for(info)
+		return
+	var on_side := _is_ticked(info, "side")
 	for slot in choices.size():
 		var choice: Dictionary = choices[slot]
 		var button := CHOICE_BUTTON_SCENE.instantiate()
@@ -299,13 +312,44 @@ func _on_question_shown(info: Dictionary) -> void:
 	_slide_box_for(info)
 
 
-# The "Options on side" checkbox (event_choice_on_side.gd) arrives as "side" in a choice's info.
-# One ticked choice is enough for the whole question.
-func _wants_options_on_side(info: Dictionary) -> bool:
+# The checkboxes (event_choice_on_side.gd) arrive in a choice's info: "side" for "Options on side"
+# and "hand" for "Choices on hand". One ticked choice is enough for the whole question.
+func _is_ticked(info: Dictionary, checkbox: String) -> bool:
 	for choice: Dictionary in info.get("choices", []):
-		if str(choice.get("side", "false")) == "true":
+		if str(choice.get(checkbox, "false")) == "true":
 			return true
 	return false
+
+
+# "Choices on hand": puts the options on the left hand and the "awaiting player response" bar under
+# the box. Returns false if there's no left controller to use (it's off, or you're playing without a
+# headset), and then the options show at the box like normal, so the player can still answer.
+func _show_choices_on_hand(choices: Array) -> bool:
+	var hand := left_controller
+	var camera := get_viewport().get_camera_3d()
+	if hand == null and camera:
+		hand = XRHelpers.get_left_controller(camera) # the camera and the hands share an XROrigin3D
+	if hand == null or not hand.get_is_active() or not hand.get_has_tracking_data():
+		return false
+	if not is_instance_valid(_hand_choices):
+		_hand_choices = HAND_CHOICES_SCENE.instantiate()
+		hand.add_child(_hand_choices)
+		_hand_choices.picked.connect(_on_hand_choice_picked)
+	var options: Array[Dictionary] = []
+	for choice: Dictionary in choices:
+		var option := choice.duplicate()
+		option.text = _tag_regex.sub(String(choice.get("text", "")), "", true)
+		option.choice = choice # the original, which Dialogic wants back
+		options.append(option)
+	_hand_choices.open(options)
+	_awaiting = AWAITING_SCENE.instantiate()
+	(dialogue_label.get_parent() if dialogue_label else self).add_child(_awaiting)
+	return true
+
+
+func _on_hand_choice_picked(option: Dictionary) -> void:
+	if _choices_showing:
+		Dialogic.Choices._on_choice_selected(option.choice)
 
 
 # Where choice number `slot` (0 = the first) goes, measured from the middle of the box.
@@ -375,8 +419,13 @@ func _slide_to(target: Vector3) -> void:
 
 
 func _clear_choices() -> void:
+	_choices_showing = false # also when a timeline ends in the middle of a question
 	for button in _choice_buttons:
 		if is_instance_valid(button):
 			button.queue_free()
 	_choice_buttons.clear()
+	if is_instance_valid(_hand_choices):
+		_hand_choices.close()
+	if is_instance_valid(_awaiting):
+		_awaiting.queue_free()
 #endregion ------------------------
