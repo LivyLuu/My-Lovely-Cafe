@@ -79,26 +79,10 @@ shader_parameter/rim_color = Color(0.37, 0.76900005, 1, 1)
 shader_parameter/rim_power = 3.0
 shader_parameter/rim_strength = 0.6
 
-[sub_resource type="QuadMesh" id="QuadMesh_3sqld"]
+[sub_resource type="QuadMesh" id="QuadMesh_gibcr"]
 resource_local_to_scene = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6kmrk"]
-resource_local_to_scene = true
-render_priority = 0
-shader = ExtResource("11_mk7u0")
-shader_parameter/albedo = Color(1, 1, 1, 1)
-shader_parameter/value = 0.2
-shader_parameter/fade = 0.05
-shader_parameter/radius = 0.8
-shader_parameter/width = 0.2
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_5dxhm"]
-resource_local_to_scene = true
-
-[sub_resource type="QuadMesh" id="QuadMesh_8fkin"]
-resource_local_to_scene = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bbvff"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ojswb"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("11_mk7u0")
@@ -108,7 +92,23 @@ shader_parameter/fade = 0.05
 shader_parameter/radius = 0.8
 shader_parameter/width = 0.2
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_814k4"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_3sqld"]
+resource_local_to_scene = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_6kmrk"]
+resource_local_to_scene = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5dxhm"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("11_mk7u0")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/value = 0.2
+shader_parameter/fade = 0.05
+shader_parameter/radius = 0.8
+shader_parameter/width = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8fkin"]
 resource_local_to_scene = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mwebj"]
@@ -212,7 +212,7 @@ transform = Transform3D(-0.80881906, 0, -0.43370628, 0, 1.3250309, 0, -0.3893105
 [node name="Mock up kitchen" parent="." unique_id=1956975970 instance=ExtResource("5_7vkro")]
 
 [node name="Cake Display" parent="." unique_id=456803605 instance=ExtResource("6_tqca6")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.1427746, 0, -7.1604514)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.1427746, 0, -7.2339706)
 
 [node name="InvisibleFloor" parent="." unique_id=802506138 instance=ExtResource("7_6417i")]
 
@@ -224,7 +224,7 @@ mesh = SubResource("PlaneMesh_x2fqi")
 surface_material_override/0 = SubResource("ShaderMaterial_alqo1")
 
 [node name="Nob" parent="Sink" unique_id=838037283 instance=ExtResource("9_mwebj")]
-transform = Transform3D(0.8032335, 0, 0.59566426, 0, 1, 0, -0.59566426, 0, 0.8032335, -8.188761, 0.9088415, -6.809823)
+transform = Transform3D(0.8032335, 0, 0.59566426, 0, 1, 0, -0.59566426, 0, 0.8032335, -8.183116, 0.9088415, -6.8661585)
 
 [node name="HandHoldButton" parent="Sink/Nob" unique_id=1748203165 instance=ExtResource("10_lsyty")]
 transform = Transform3D(-6.3381513e-09, 0, 0.145, 0, 0.145, 0, -0.145, 0, -6.3381513e-09, -0.048026085, 0.117373824, 0.0046977997)
@@ -233,8 +233,8 @@ zone_depth = 1.0
 
 [node name="Visualise" parent="Sink/Nob/HandHoldButton" index="0" unique_id=1854247195]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.450581e-09, 0, 0.12236084)
-mesh = SubResource("QuadMesh_3sqld")
-surface_material_override/0 = SubResource("ShaderMaterial_6kmrk")
+mesh = SubResource("QuadMesh_gibcr")
+surface_material_override/0 = SubResource("ShaderMaterial_ojswb")
 
 [node name="HandZone" parent="Sink/Nob/HandHoldButton" index="1" unique_id=902611473]
 transform = Transform3D(1.0000004, 4.3711413e-08, 4.3711413e-08, -4.3711413e-08, -4.3711413e-08, 1.0000004, 4.3711413e-08, -1.0000004, -4.3711406e-08, 0.055759434, -0.6438819, 0.36876982)
@@ -242,10 +242,10 @@ monitorable = true
 
 [node name="CollisionShape3D" parent="Sink/Nob/HandHoldButton/HandZone" index="0" unique_id=1302958841]
 transform = Transform3D(1.43, -4.2617298e-08, -1.2700945e-14, 4.2617298e-08, 1.43, -1.0795792e-14, 1.2700945e-14, 1.0795792e-14, 1.43, -0.04601288, -0.17297173, 0.5942726)
-shape = SubResource("BoxShape3D_5dxhm")
+shape = SubResource("BoxShape3D_3sqld")
 
 [node name="Nob2" parent="Sink" unique_id=629060248 instance=ExtResource("9_mwebj")]
-transform = Transform3D(0.81889164, 0, 0.5739481, 0, 1, 0, -0.5739481, 0, 0.81889164, -7.9118457, 0.9088415, -6.422318)
+transform = Transform3D(0.81889164, 0, 0.5739481, 0, 1, 0, -0.5739481, 0, 0.81889164, -7.904695, 0.9088415, -6.4784822)
 
 [node name="HandHoldButton" parent="Sink/Nob2" unique_id=653431103 instance=ExtResource("10_lsyty")]
 transform = Transform3D(-6.3381513e-09, 0, 0.145, 0, 0.145, 0, -0.145, 0, -6.3381513e-09, -0.048026085, 0.117373824, 0.0046977997)
@@ -254,8 +254,8 @@ zone_depth = 1.0
 
 [node name="Visualise" parent="Sink/Nob2/HandHoldButton" index="0" unique_id=1854247195]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.450581e-09, 0, 0.12236084)
-mesh = SubResource("QuadMesh_8fkin")
-surface_material_override/0 = SubResource("ShaderMaterial_bbvff")
+mesh = SubResource("QuadMesh_6kmrk")
+surface_material_override/0 = SubResource("ShaderMaterial_5dxhm")
 
 [node name="HandZone" parent="Sink/Nob2/HandHoldButton" index="1" unique_id=902611473]
 transform = Transform3D(1.0000004, 4.3711413e-08, 4.3711413e-08, -4.3711413e-08, -4.3711413e-08, 1.0000004, 4.3711413e-08, -1.0000004, -4.3711406e-08, 0.055759437, -0.69999826, 0.33095083)
@@ -263,7 +263,7 @@ monitorable = true
 
 [node name="CollisionShape3D" parent="Sink/Nob2/HandHoldButton/HandZone" index="0" unique_id=1302958841]
 transform = Transform3D(1.505, 0, 0, 0, 1.505, 0, 0, 0, 1.505, -0.04601288, -0.17297554, 0.5942726)
-shape = SubResource("BoxShape3D_814k4")
+shape = SubResource("BoxShape3D_8fkin")
 
 [node name="WaterCollision" type="Area3D" parent="Sink" unique_id=25378782]
 transform = Transform3D(0.8106859, 0, 0.58548135, 0, 1, 0, -0.58548135, 0, 0.8106859, -7.8729596, 0.8147442, -6.744135)

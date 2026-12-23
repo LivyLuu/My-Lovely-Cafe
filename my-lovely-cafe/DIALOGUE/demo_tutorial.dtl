@@ -1,11 +1,11 @@
 # !DEMO's tutorial with Grandpa, moved from the old dialogue box's Events list. The original is in demo_original.tscn.
 "Grandpa Cat": Hey kid how you doin
 "Grandpa Cat": ...
-- Who are you? | [side="true"]
-- Aww cute cat! | [side="true"]
+- Who are you? | [side="true" move_axis="null"]
+- Aww cute cat! | [side="true" move_axis="null"]
 	"Grandpa Cat": Don't touch me weirdo.
-- Hey how's it goin | [side="true"]
-- ... | [side="true"]
+- Hey how's it goin | [side="true" move_axis="null"]
+- ... | [side="true" move_axis="null"]
 	"Grandpa Cat": You're a quiet one aren't ya
 "Grandpa Cat": don't remember me do ya ?
 "Grandpa Cat": well I'm sure there's a logical explanation for that
@@ -46,7 +46,7 @@ yada yada heres how to do the next thing
 [scene_trigger type="animation" target="CATS/Grandpa [CAT]" animation="Sit" loop="true"]
 "Grandpa Cat": actually just kidding
 "Grandpa Cat": Livy has only made so many items to sell and im assuming you don't find pouring water that entertaining
-- Yes! I love pouring water!
+- Yes! I love pouring water! | [move_box="true" move_axis="null"]
 	"Grandpa Cat": *Sigh*
 	[scene_trigger nodes="["UI/Arrow To sink"]"]
 	[scene_trigger nodes="["UI/SFX_Highlight_Sink_pour"]"]
@@ -58,7 +58,7 @@ yada yada heres how to do the next thing
 	[scene_trigger type="hide" nodes="["UI/arrow_to_sink"]"]
 	[scene_trigger type="hide" nodes="["UI/SFX_Highlight_Sink_pour"]"]
 	[wait_for_item item="STATIONS/Cash Register" wait_for="button_pressed"]
-- Let's close up.
+- Let's close up. | [move_axis="null"]
 "Grandpa Cat": Great.
 [time_of_day light="💡" time="midday" transition="3.0" wait="0.2"]
 "Grandpa Cat": My, my... look at the hour.[pause=1.0] Where ever has the time gone?

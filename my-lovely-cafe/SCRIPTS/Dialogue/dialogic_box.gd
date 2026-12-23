@@ -337,25 +337,20 @@ func _slide_box_for(info: Dictionary) -> void:
 	for choice: Dictionary in info.get("choices", []):
 		if choice.get("move_box") is Dictionary:
 			var move: Dictionary = choice["move_box"]
-			_slide_box(move.direction, move.distance, move.seconds)
+			_slide_box(move.axis, move.distance, move.seconds)
 			return
 
 
-# Slides the whole box, options included. The distance is in real meters, whatever size the box is.
-func _slide_box(direction: String, distance: float, seconds: float) -> void:
+# Slides the whole box, options included, by adding `distance` to one number of its Position (the
+# one you see in the Inspector). Below zero goes the other way.
+func _slide_box(axis: String, distance: float, seconds: float) -> void:
 	if not _slid_away: # (if it's still sliding back from the last question, keep that home)
 		_home = position
 		_slid_away = true
-	# Left and right as the player reads the box: the text runs along its own X axis.
-	var text_node: Node3D = dialogue_label if dialogue_label else self
-	var right := text_node.global_basis.x.normalized()
-	var ways := {"up": Vector3.UP, "down": Vector3.DOWN, "left": -right, "right": right}
-	var offset: Vector3 = ways.get(direction, Vector3.UP) * distance
-	var parent := get_parent_node_3d()
-	if parent: # position is measured inside the parent (like Grandpa), so turn the offset into that
-		offset = parent.global_basis.inverse() * offset
+	var target := _home
+	target["xyz".find(axis)] += distance # x, y and z are number 0, 1 and 2 of a Vector3
 	_slide_seconds = seconds
-	_slide_to(_home + offset)
+	_slide_to(target)
 
 
 func _slide_box_home(instantly := false) -> void:
