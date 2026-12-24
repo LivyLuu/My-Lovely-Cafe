@@ -470,6 +470,7 @@ appearance = {
 }
 
 [node name="Crunchy Treat Display" type="Node3D" parent="." unique_id=249286986]
+visible = false
 
 [node name="Starter Treat" parent="Crunchy Treat Display" unique_id=303895950 instance=ExtResource("19_un2do")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.771177, 1.0843682, -17.058216)

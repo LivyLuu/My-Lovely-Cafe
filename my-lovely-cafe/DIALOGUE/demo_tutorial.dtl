@@ -12,6 +12,12 @@
 # "Daytime" trigger: it had no nodes in the old box, so it didn't do anything.
 "Grandpa Cat": ...
 "Grandpa Cat": Man you aged like milk
+- ??? | [hand="true"]
+- That's a bit rude, don't you think? | [hand="true"]
+	"Grandpa Cat": What is? [pause = 1.0] Facts?
+- Bitch, I aged like fine wine. | [hand="true"]
+	"Grandpa Cat": ...  [pause = 1.0] The finest of box wine?
+- Wow, okay... | [hand="true"]
 [beat]
 [scene_trigger type="signal" signal="start_day"]
 "Grandpa Cat": well anyways lets get started shall we ?
