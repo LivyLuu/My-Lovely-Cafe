@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://42fwdc24y2a8" path="res://! PREFABS/Cats/base[CAT].tscn" id="3_deyyb"]
 [ext_resource type="Shader" uid="uid://cplyyrvw23m1p" path="res://SCRIPTS/Shaders/!TEST LATER/fur_indie_downloaded.gdshader" id="4_1bbis"]
 [ext_resource type="Material" uid="uid://vr7fla7jrvp3" path="res://ASSETS/M/Cats/M_pink_nose.tres" id="5_nybuk"]
+[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="6_d1ega"]
 [ext_resource type="Texture2D" uid="uid://cd7aw03brfsnu" path="res://ASSETS/2D/T/cat/Height_Pinki.png" id="7_dpdwp"]
 [ext_resource type="Texture2D" uid="uid://icbv0ku2budb" path="res://ASSETS/2D/T/cat/T_Mia.png" id="7_nybuk"]
 [ext_resource type="Script" uid="uid://ctsuggo81eup7" path="res://SCRIPTS/Shaders/fur_look.gd" id="9_4h58j"]
@@ -25,6 +26,32 @@ shader_parameter/wind_speed = 0.1
 next_pass = SubResource("ShaderMaterial_fxb58")
 albedo_color = Color(1, 0.62, 0.79099995, 1)
 uv1_scale = Vector3(4, 4, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cbxit"]
+render_priority = 0
+shader = ExtResource("6_d1ega")
+shader_parameter/base_color = Color(0.46732062, 0.5888028, 0.25885755, 1)
+shader_parameter/shade_color = Color(0.5762343, 0.3651351, 0.82597625, 1)
+shader_parameter/shade_threshold = 0.3670000649325
+shader_parameter/shade_softness = 0.18000000785148
+shader_parameter/rim_color = Color(0.99514633, 0.5059096, 0.7019968, 1)
+shader_parameter/rim_power = 8.0
+shader_parameter/rim_strength = 0.578000027455
+shader_parameter/highlight_strength = 0.0
+shader_parameter/highlight_size = 1.0
+shader_parameter/receive_world_shadows = false
+shader_parameter/use_emission = false
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_intensity = 1.0
+shader_parameter/unaffected_by_bloom = false
+shader_parameter/bloom_threshold = 1.0
+shader_parameter/use_matcap = false
+shader_parameter/matcap_strength = 1.0
+shader_parameter/matcap_tint = Color(1, 1, 1, 1)
+shader_parameter/use_cubemap = false
+shader_parameter/cubemap_strength = 0.4
+shader_parameter/cubemap_blur = 0.0
+shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
 
 [sub_resource type="Resource" id="Resource_vmvpd"]
 resource_name = "white long fur - hidden base"
@@ -100,50 +127,52 @@ appearance = {
 "value": 0.1
 },
 "Pupil Size": {
-"override": false,
-"value": 0.0
+"override": true,
+"value": 0.25
 }
 }
 
 [node name="KittyCar" parent="." unique_id=488587772 instance=ExtResource("3_deyyb")]
 
 [node name="Skeleton3D" parent="KittyCar/Armature" parent_id_path=PackedInt32Array(488587772, 149903118) index="0" unique_id=985522254]
-bones/0/position = Vector3(0.0023657235, 0.21247731, -0.09445378)
-bones/3/rotation = Quaternion(-0.46820334, -5.7752963e-08, -3.3902705e-08, 0.8836208)
-bones/7/rotation = Quaternion(0.0835263, -0.38583422, -0.35430354, 0.8477171)
-bones/9/rotation = Quaternion(0.10288869, 0.25484735, 0.3713574, 0.8868825)
-bones/11/rotation = Quaternion(0.22378068, 0.20533821, 0.04130799, 0.95186776)
-bones/15/rotation = Quaternion(0.26796913, 0.20365855, -0.13392226, 0.932084)
-bones/18/rotation = Quaternion(0.22080617, 0.28925192, 0.081807755, 0.9278391)
-bones/22/rotation = Quaternion(0.15131886, 0.24632145, 0.21692893, 0.9324003)
-bones/25/rotation = Quaternion(-0.3738789, -0.5947966, -0.47650462, 0.5285594)
-bones/29/rotation = Quaternion(0.3216953, 0.70096886, 0.5360276, -0.34326288)
-bones/33/rotation = Quaternion(-0.36926067, 0.5932366, 0.47638518, 0.53364223)
-bones/37/rotation = Quaternion(-0.32825464, 0.69622546, 0.54591846, 0.33089575)
-bones/41/position = Vector3(0.07766224, 0.09621656, 0.0014460627)
-bones/44/position = Vector3(-0.08338228, 0.09621654, 0.0014460431)
-bones/47/rotation = Quaternion(0.9994832, -0.0012293496, -0.014347546, -0.028739598)
-bones/48/rotation = Quaternion(0.2778471, -0.00011165287, -0.00049339107, 0.9606252)
-bones/49/rotation = Quaternion(0.24996145, 5.6718097e-08, -1.5223625e-08, 0.9682558)
-bones/51/rotation = Quaternion(0.42246714, 1.123619e-07, 6.9932526e-08, 0.90637827)
-bones/52/rotation = Quaternion(0.40257686, 7.7583806e-08, 1.0712106e-07, 0.91538626)
-bones/53/rotation = Quaternion(0.52902335, -1.5525208e-08, 2.1773636e-07, 0.84860724)
-bones/54/rotation = Quaternion(0.5496132, -1.197823e-07, 1.3310942e-07, 0.8354193)
-bones/55/rotation = Quaternion(0.47122592, -1.2704015e-07, 1.5868576e-08, 0.8820126)
-bones/56/position = Vector3(0.08331292, -0.035331145, -0.06028081)
-bones/59/position = Vector3(-0.09249175, -0.035220724, -0.055244938)
+bones/0/position = Vector3(0.0023657235, 0.22444433, -0.094453774)
+bones/3/rotation = Quaternion(-0.49499607, -5.6689586e-08, -3.5652317e-08, 0.86889523)
+bones/7/rotation = Quaternion(0.0012163742, -0.41826653, -0.31536037, 0.85182136)
+bones/9/rotation = Quaternion(0.0012367558, 0.41738316, 0.31546432, 0.85221595)
+bones/11/rotation = Quaternion(0.21684505, 0.23745291, 0.08762107, 0.94282395)
+bones/15/rotation = Quaternion(0.24909864, 0.26209903, -0.057977553, 0.9305335)
+bones/18/rotation = Quaternion(0.23209788, 0.2521876, 0.029249411, 0.9389763)
+bones/22/rotation = Quaternion(0.15579861, 0.21997961, 0.17222154, 0.94745743)
+bones/25/rotation = Quaternion(-0.35666803, -0.59910554, -0.45119753, 0.5570289)
+bones/29/rotation = Quaternion(0.31378916, 0.7031198, 0.5292863, -0.35639158)
+bones/33/rotation = Quaternion(-0.35662022, 0.5990864, 0.45120102, 0.55707747)
+bones/37/rotation = Quaternion(-0.31380087, 0.7030939, 0.5293338, 0.35636178)
+bones/41/position = Vector3(0.07766224, 0.092814244, 0.014561489)
+bones/44/position = Vector3(-0.08338228, 0.092814215, 0.014561487)
+bones/47/rotation = Quaternion(0.99669534, 0.00032629303, -0.014286775, 0.07996446)
+bones/48/rotation = Quaternion(0.22074221, -8.237696e-05, -0.0004991143, 0.9753321)
+bones/49/rotation = Quaternion(0.34266013, 5.497491e-08, -2.0650962e-08, 0.93945944)
+bones/51/rotation = Quaternion(0.3243312, 1.0434362e-07, 8.1413596e-08, 0.9459436)
+bones/52/rotation = Quaternion(0.27457184, 6.2322144e-08, 1.1666241e-07, 0.9615667)
+bones/53/rotation = Quaternion(0.47299543, -2.9583818e-08, 2.1627518e-07, 0.881065)
+bones/54/rotation = Quaternion(0.41961706, -1.3820119e-07, 1.13869866e-07, 0.90770125)
+bones/55/rotation = Quaternion(0.32235262, -1.2793397e-07, -4.88946e-09, 0.94661975)
+bones/56/position = Vector3(0.08362657, -0.034851074, -0.049341984)
+bones/59/position = Vector3(-0.092178114, -0.034740645, -0.04430611)
 
 [node name="CatBase" parent="KittyCar/Armature/Skeleton3D" index="0" unique_id=769733318]
 "blend_shapes/Nose Foreward" = 0.1
 blend_shapes/Blink = -0.2
+"blend_shapes/Pupil Size" = 0.25
 "blend_shapes/Eye Star [OFF]" = 1.0
 "blend_shapes/Ear Tips [TALL]" = 1.0
 surface_material_override/0 = SubResource("StandardMaterial3D_cbxit")
+surface_material_override/1 = SubResource("ShaderMaterial_cbxit")
 surface_material_override/6 = ExtResource("5_nybuk")
 fur_look = SubResource("Resource_vmvpd")
 
 [node name="PokeSpots" parent="KittyCar/Armature/Skeleton3D" index="5" unique_id=629618568]
-transform = Transform3D(1.0000001, 1.0678164e-08, -6.949797e-09, 3.478742e-08, 0.9419307, -0.33580992, 6.8817734e-09, 0.3358097, 0.9419297, -0.0005399629, 0.28910235, 0.19089738)
+transform = Transform3D(1.0000001, 1.1082896e-08, -6.2842815e-09, 3.478742e-08, 0.9606916, -0.27762103, 6.8817734e-09, 0.27762088, 0.9606906, -0.0005399629, 0.30106935, 0.1908974)
 
 [node name="CollisionShape3D" parent="KittyCar/Armature/VisionArea" parent_id_path=PackedInt32Array(488587772, 1580930395) index="0" unique_id=407491054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06012249, 0.4872601, 0.8808701)
