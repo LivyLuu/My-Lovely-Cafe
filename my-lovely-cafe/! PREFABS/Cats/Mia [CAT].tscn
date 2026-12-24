@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://cslfcfsq0s2sm"]
+
+[ext_resource type="Script" uid="uid://bdditubgdiwl6" path="res://SCRIPTS/Managers/cat_control.gd" id="1_cbxit"]
+[ext_resource type="Resource" uid="uid://cs08tbvv4awv1" path="res://RESOURCES/CharacterData/PinkiData.tres" id="2_5pf27"]
+[ext_resource type="PackedScene" uid="uid://42fwdc24y2a8" path="res://! PREFABS/Cats/base[CAT].tscn" id="3_deyyb"]
+[ext_resource type="Shader" uid="uid://cplyyrvw23m1p" path="res://SCRIPTS/Shaders/!TEST LATER/fur_indie_downloaded.gdshader" id="4_1bbis"]
+[ext_resource type="Material" uid="uid://vr7fla7jrvp3" path="res://ASSETS/M/Cats/M_pink_nose.tres" id="5_nybuk"]
+[ext_resource type="Texture2D" uid="uid://cd7aw03brfsnu" path="res://ASSETS/2D/T/cat/Height_Pinki.png" id="7_dpdwp"]
+[ext_resource type="Texture2D" uid="uid://icbv0ku2budb" path="res://ASSETS/2D/T/cat/T_Mia.png" id="7_nybuk"]
+[ext_resource type="Script" uid="uid://ctsuggo81eup7" path="res://SCRIPTS/Shaders/fur_look.gd" id="9_4h58j"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fxb58"]
+render_priority = 0
+shader = ExtResource("4_1bbis")
+shader_parameter/fur_length = 0.5
+shader_parameter/current_layer = 0.0
+shader_parameter/fur_color = Color(0.7, 0.5, 0.3, 1)
+shader_parameter/texture_strength = 0.5
+shader_parameter/max_fur_distance = 20.0
+shader_parameter/fade_start_distance = 15.0
+shader_parameter/wind_strength = 0.0
+shader_parameter/wind_speed = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cbxit"]
+next_pass = SubResource("ShaderMaterial_fxb58")
+albedo_color = Color(1, 0.62, 0.79099995, 1)
+uv1_scale = Vector3(4, 4, 1)
+
+[sub_resource type="Resource" id="Resource_vmvpd"]
+resource_name = "white long fur - hidden base"
+script = ExtResource("9_4h58j")
+fur_layers = 15
+fur_length = 0.081
+gravity = 0.63
+strand_density = 40.0
+fur_density = 1.0
+min_strand_height = 0.51
+clumping = 0.15
+clump_size = 24.0
+tip_softness = 1.0
+silhouette_softness = 0.45
+strand_detail = 0.5
+fluff_amount = 0.15
+fluff_size = 0.02
+bump_strength = 0.04
+use_surface_texture = false
+image_texture = ExtResource("7_nybuk")
+height_map = ExtResource("7_dpdwp")
+fur_tint = Color(0.99, 0.92466, 0.8712, 1)
+match_base = 0.0
+root_tint = Color(0.97, 0.86, 0.93, 1)
+root_shade = 0.95
+tip_shade = 1.12
+strand_variation = 0.08
+softness = 0.9
+rim_color = Color(1, 0.88, 0.94, 1)
+rim_strength = 0.23
+smooth_normals = 1.0
+solid_core = 0.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sbpan"]
+size = Vector3(2.3764496, 1, 1.7376862)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qjyjb"]
+size = Vector3(0.335, 0.57, 0.725)
+
+[node name="Mia [CAT]" type="CharacterBody3D" unique_id=1133760411 node_paths=PackedStringArray("animation_tree", "appearance_mesh")]
+collision_layer = 33
+collision_mask = 33
+script = ExtResource("1_cbxit")
+character_data = ExtResource("2_5pf27")
+starting_state = 1
+is_collectable = true
+animation_tree = NodePath("KittyCar/AnimationTree")
+starting_animation = "idle"
+appearance_mesh = NodePath("KittyCar/Armature/Skeleton3D/CatBase")
+appearance = {
+"Blink": {
+"override": true,
+"value": -0.2
+},
+"Ear Fluff [ON]": {
+"override": true,
+"value": 1.0
+},
+"Ear Tips [TALL]": {
+"override": true,
+"value": 1.0
+},
+"Eye Star [BIG]": {
+"override": false,
+"value": 0.0
+},
+"Eye Star [OFF]": {
+"override": true,
+"value": 1.0
+},
+"Nose Foreward": {
+"override": true,
+"value": 0.1
+},
+"Pupil Size": {
+"override": false,
+"value": 0.0
+}
+}
+
+[node name="KittyCar" parent="." unique_id=488587772 instance=ExtResource("3_deyyb")]
+
+[node name="Skeleton3D" parent="KittyCar/Armature" parent_id_path=PackedInt32Array(488587772, 149903118) index="0" unique_id=985522254]
+bones/0/position = Vector3(0.0023657235, 0.21247731, -0.09445378)
+bones/3/rotation = Quaternion(-0.46820334, -5.7752963e-08, -3.3902705e-08, 0.8836208)
+bones/7/rotation = Quaternion(0.0835263, -0.38583422, -0.35430354, 0.8477171)
+bones/9/rotation = Quaternion(0.10288869, 0.25484735, 0.3713574, 0.8868825)
+bones/11/rotation = Quaternion(0.22378068, 0.20533821, 0.04130799, 0.95186776)
+bones/15/rotation = Quaternion(0.26796913, 0.20365855, -0.13392226, 0.932084)
+bones/18/rotation = Quaternion(0.22080617, 0.28925192, 0.081807755, 0.9278391)
+bones/22/rotation = Quaternion(0.15131886, 0.24632145, 0.21692893, 0.9324003)
+bones/25/rotation = Quaternion(-0.3738789, -0.5947966, -0.47650462, 0.5285594)
+bones/29/rotation = Quaternion(0.3216953, 0.70096886, 0.5360276, -0.34326288)
+bones/33/rotation = Quaternion(-0.36926067, 0.5932366, 0.47638518, 0.53364223)
+bones/37/rotation = Quaternion(-0.32825464, 0.69622546, 0.54591846, 0.33089575)
+bones/41/position = Vector3(0.07766224, 0.09621656, 0.0014460627)
+bones/44/position = Vector3(-0.08338228, 0.09621654, 0.0014460431)
+bones/47/rotation = Quaternion(0.9994832, -0.0012293496, -0.014347546, -0.028739598)
+bones/48/rotation = Quaternion(0.2778471, -0.00011165287, -0.00049339107, 0.9606252)
+bones/49/rotation = Quaternion(0.24996145, 5.6718097e-08, -1.5223625e-08, 0.9682558)
+bones/51/rotation = Quaternion(0.42246714, 1.123619e-07, 6.9932526e-08, 0.90637827)
+bones/52/rotation = Quaternion(0.40257686, 7.7583806e-08, 1.0712106e-07, 0.91538626)
+bones/53/rotation = Quaternion(0.52902335, -1.5525208e-08, 2.1773636e-07, 0.84860724)
+bones/54/rotation = Quaternion(0.5496132, -1.197823e-07, 1.3310942e-07, 0.8354193)
+bones/55/rotation = Quaternion(0.47122592, -1.2704015e-07, 1.5868576e-08, 0.8820126)
+bones/56/position = Vector3(0.08331292, -0.035331145, -0.06028081)
+bones/59/position = Vector3(-0.09249175, -0.035220724, -0.055244938)
+
+[node name="CatBase" parent="KittyCar/Armature/Skeleton3D" index="0" unique_id=769733318]
+"blend_shapes/Nose Foreward" = 0.1
+blend_shapes/Blink = -0.2
+"blend_shapes/Eye Star [OFF]" = 1.0
+"blend_shapes/Ear Tips [TALL]" = 1.0
+surface_material_override/0 = SubResource("StandardMaterial3D_cbxit")
+surface_material_override/6 = ExtResource("5_nybuk")
+fur_look = SubResource("Resource_vmvpd")
+
+[node name="PokeSpots" parent="KittyCar/Armature/Skeleton3D" index="5" unique_id=629618568]
+transform = Transform3D(1.0000001, 1.0678164e-08, -6.949797e-09, 3.478742e-08, 0.9419307, -0.33580992, 6.8817734e-09, 0.3358097, 0.9419297, -0.0005399629, 0.28910235, 0.19089738)
+
+[node name="CollisionShape3D" parent="KittyCar/Armature/VisionArea" parent_id_path=PackedInt32Array(488587772, 1580930395) index="0" unique_id=407491054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06012249, 0.4872601, 0.8808701)
+shape = SubResource("BoxShape3D_sbpan")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=677547425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.285, 0)
+shape = SubResource("BoxShape3D_qjyjb")
+
+[editable path="KittyCar"]

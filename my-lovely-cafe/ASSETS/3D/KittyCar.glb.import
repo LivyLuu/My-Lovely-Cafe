@@ -10321,10 +10321,25 @@ _subresources={
 }
 },
 "materials": {
+"EyeWhites": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/Cats/m_eye_white.tres",
+"use_external/path": "uid://d4iran3vykoo1"
+},
+"M_earfluff": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://ASSETS/M/Cats/m_ear_fur_white.tres",
+"use_external/path": "uid://40p4173hfd1k"
+},
 "m_eye_color": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://! PREFABS/Cats/M/M_Eye[BLACK].tres",
 "use_external/path": "uid://dqbmokyg8ti8k"
+},
+"m_whisker": {
+"use_external/enabled": true,
+"use_external/fallback_path": "",
+"use_external/path": ""
 },
 "m_white_glitter": {
 "use_external/enabled": true,
