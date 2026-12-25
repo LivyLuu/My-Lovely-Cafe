@@ -1,7 +1,62 @@
-[gd_scene format=3 uid="uid://broqcdaxk6kg"]
+[gd_scene format=4 uid="uid://broqcdaxk6kg"]
 
 [ext_resource type="PackedScene" uid="uid://b57tpb5uwmsr7" path="res://! PREFABS/dialogue_box_dialogic.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://dwk0bb4joldwo" path="res://SCRIPTS/Dialogue/dialogic_box.gd" id="2_box"]
+[ext_resource type="Texture2D" uid="uid://ddavmga2oqkrq" path="res://ASSETS/UI/ui_load_1_paw_open.png" id="3_rcpls"]
+[ext_resource type="Texture2D" uid="uid://bv8mafgo5wknx" path="res://ASSETS/UI/ui_load_2_paw_close.png" id="4_ru7cs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a6dty"]
+resource_name = "M_arrow"
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_vpf78"]
+_surfaces = [{
+"aabb": AABB(-0.0038242564, -0.13971585, -0.22442898, 0.002592273, 0.30000007, 0.46999276),
+"format": 34359742465,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAQADAAIA"),
+"name": "M_arrow",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("gHuhuowhJD4SdXs+gHqhuqwRD74SdXs+YKB6u4whJD620GW+4J96u6wRD7620GW+")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_axqdb"]
+resource_name = "Mesh_0"
+_surfaces = [{
+"aabb": AABB(-0.0038242564, -0.13971585, -0.22442898, 0.002592273, 0.30000007, 0.46999276),
+"attribute_data": PackedByteArray("AI8nPdxoWD4Ajyc9jwBNP+bgdj/caFg+AI8nPY8ATT/m4HY/jwBNP+bgdj/caFg+"),
+"format": 34359742487,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAwAEAAUA"),
+"material": SubResource("StandardMaterial3D_a6dty"),
+"name": "M_arrow",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("gHuhuowhJD4SdXs+gHqhuqwRD74SdXs+YKB6u4whJD620GW+gHqhuqwRD74SdXs+4J96u6wRD7620GW+YKB6u4whJD620GW+swD/fwAAWQCzAP9/AABZALMA/38AAFkAswD/fwAApX+zAP9/AAClf7MA/38AAKV/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_vpf78")
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_pcbh0"]
+frames = 2
+speed_scale = 1.5
+frame_0/texture = ExtResource("3_rcpls")
+frame_0/duration = 0.8
+frame_1/texture = ExtResource("4_ru7cs")
+frame_1/duration = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_diird"]
+transparency = 1
+albedo_texture = SubResource("AnimatedTexture_pcbh0")
+emission_enabled = true
+emission = Color(0.76, 0.1368, 0.50033313, 1)
 
 [node name="DialogicTimelineBox" unique_id=1846203401 instance=ExtResource("1_base")]
 script = ExtResource("2_box")
@@ -13,9 +68,16 @@ voice_names = Dictionary[String, String]({
 choice_spacing = 0.22
 first_choice_height = -0.55
 side_choice_distance = 2.2
+hand_choice_rise = 0.36
 
-[node name="Root" parent="." index="0" unique_id=1284395170]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45586693, 0)
+[node name="Root" parent="." index="0" unique_id=2110689134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.46429846, 0)
 
-[node name="LookAtModifier3D" parent="Root/Skeleton3D" parent_id_path=PackedInt32Array(824067537) index="1" unique_id=582853098]
+[node name="LoadNextUI" type="MeshInstance3D" parent="Root/Skeleton3D/Bone/DialogueDisplay" parent_id_path=PackedInt32Array(327708428) index="3" unique_id=384308764]
+transform = Transform3D(-2.2292808e-08, 0, 0.51, 0, 0.51, 0, -0.51, 0, -2.2292808e-08, 1.2090181, -0.26073742, 0.02385366)
+visible = false
+mesh = SubResource("ArrayMesh_axqdb")
+surface_material_override/0 = SubResource("StandardMaterial3D_diird")
+
+[node name="LookAtModifier3D" parent="Root/Skeleton3D" parent_id_path=PackedInt32Array(317622156) index="1" unique_id=582853098]
 use_angle_limitation = false
