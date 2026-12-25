@@ -53,10 +53,14 @@ frame_1/texture = ExtResource("4_ru7cs")
 frame_1/duration = 0.8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_diird"]
+render_priority = 1
 transparency = 1
 albedo_texture = SubResource("AnimatedTexture_pcbh0")
 emission_enabled = true
 emission = Color(0.76, 0.1368, 0.50033313, 1)
+uv1_scale = Vector3(1.4, 1.4, 1)
+uv1_offset = Vector3(-0.2, -0.21, 0)
+texture_repeat = false
 
 [node name="DialogicTimelineBox" unique_id=1846203401 instance=ExtResource("1_base")]
 script = ExtResource("2_box")

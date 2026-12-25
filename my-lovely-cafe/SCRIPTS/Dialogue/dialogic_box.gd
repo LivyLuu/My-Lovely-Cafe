@@ -19,6 +19,7 @@ class_name DialogicBox
 const CHOICE_BUTTON_SCENE := preload("res://! PREFABS/dialogue_choice_button.tscn")
 const HAND_CHOICES_SCENE := preload("res://! PREFABS/UI/hand_choices.tscn")
 const AWAITING_SCENE := preload("res://! PREFABS/dialogue_awaiting_response.tscn")
+const NEXT_UI_NAME := "LoadNextUI" # the mesh in MAIN_DIALOGUE_MANAGER that "Show next UI" shows and hides
 const TAG_PATTERN := "\\[[^\\]]*\\]" # Dialogic's [pause], [color] etc. A Label3D can't show them.
 
 ## Sent for every [signal arg="..."] line in the timeline, so scene scripts can react to it.
@@ -48,6 +49,7 @@ signal dialogic_signal(argument: Variant)
 var _tag_regex := RegEx.new()
 var _choices_showing := false
 var _choice_buttons: Array[Node3D] = []
+var _next_ui: Node3D # the LoadNextUI mesh, for lines with "Show next UI" ticked (null if there's none)
 var _hand_choices: Node3D # the options on the left hand, for "Choices on hand" (made the first time)
 var _waiting_for_hand := {} # a "Choices on hand" question that's at the box until the hand wakes up
 var _awaiting: Node3D # the "awaiting player response . . ." bar, while it's showing
@@ -105,6 +107,8 @@ func _ready() -> void:
 	if dialogue_label:
 		dialogue_label.text = ""
 	visible = false # appears when the timeline starts
+	_next_ui = find_child(NEXT_UI_NAME, true, false) as Node3D
+	_show_next_ui(false) # so it can stay visible in the editor while you work on it
 
 	Dialogic.timeline_started.connect(_on_timeline_started)
 	Dialogic.timeline_ended.connect(_on_timeline_ended)
@@ -131,6 +135,7 @@ func _on_timeline_started() -> void:
 func _on_timeline_ended() -> void:
 	_clear_choices()
 	visible = false
+	_show_next_ui(false)
 	_slide_box_home(true) # nobody sees it, so no need to slide
 	if speaker_label:
 		speaker_label.text = ""
@@ -162,11 +167,20 @@ func _on_about_to_show_text(info: Dictionary) -> void:
 	if speaker_label:
 		speaker_label.text = speaker
 	_use_voice_of(voice_names.get(speaker, speaker))
+	# The "Show next UI" checkbox of the line that's about to play (event_text_next_ui.gd).
+	var line_event: DialogicEvent = Dialogic.current_timeline_events[Dialogic.current_event_idx]
+	_show_next_ui(line_event.get("show_next_ui") == true)
 	if _hidden_by_wait:
 		_hidden_by_wait = false
 		visible = true
 		if replay_entrance_after_beat:
 			_play_entrance()
+
+
+# The LoadNextUI mesh: .show() or .hide().
+func _show_next_ui(on: bool) -> void:
+	if _next_ui:
+		_next_ui.visible = on
 
 
 # Dialogic has the line ready: type it out with the normal box's typing (voice blips included).
@@ -290,6 +304,7 @@ func hide_after_next_line(seconds: float) -> void:
 func _on_question_shown(info: Dictionary) -> void:
 	_clear_choices()
 	_choices_showing = true
+	_show_next_ui(false) # the player has to pick now, "next" does nothing
 	var holder: Node3D = dialogue_label.get_parent() if dialogue_label else self # DialogueDisplay
 	# Leave out choices whose condition failed and that are set to hide.
 	var choices: Array = info.get("choices", []).filter(func(choice): return choice.get("visible", true))

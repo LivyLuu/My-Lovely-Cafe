@@ -2,16 +2,19 @@
 extends DialogueEvent
 class_name WaitForInput
 ## Pauses the dialogue until the player does something with an item: picks it up, moves it,
-## or presses a button. The last line stays on screen while waiting, and trigger presses don't skip it.
+## or presses a button, or until something enters its collision.
+## The last line stays on screen while waiting, and trigger presses don't skip it.
 
 # New options go on the END: scenes save the picked option as a number (Picked Up = 0, Moved = 1, ...)
-enum WaitFor { PICKED_UP, MOVED, BUTTON_PRESSED }
+enum WaitFor { PICKED_UP, MOVED, BUTTON_PRESSED, ENTERED }
 ## Picked Up: for XR Tools pickables (like GlassPickup). Uses the item's own picked_up signal,
 ##   so it costs nothing while waiting.
 ## Moved: for anything. Checks once a frame whether the item has moved Move Distance from where it was.
 ## Button Pressed: for XR Tools area buttons (like the coffee maker's), hold buttons (like the
 ##   sink's knobs), and things you click with the hand pointer (like the teleporter). Uses their
 ##   own signals, so it costs nothing while waiting.
+## Entered: for anything with a collision. An Area3D waits for something to go inside it (its
+##   Collision Mask decides what counts), a solid thing waits for something to touch it.
 @export var wait_for: WaitFor = WaitFor.PICKED_UP:
 	set(value):
 		wait_for = value
@@ -19,10 +22,13 @@ enum WaitFor { PICKED_UP, MOVED, BUTTON_PRESSED }
 
 ## The item to wait on. Drag it in from the Scene dock.
 ## For Button Pressed, drag in the button, or the whole station it's in (like the coffee maker).
+## For Entered, drag in the Area3D (or solid body), or something that has one inside it.
 @export_node_path("Node3D") var item: NodePath
 ## How far (in meters) the item has to move to count. A bit above 0, so physics settling or a
 ## wobble doesn't count as the player moving it.
 @export var move_distance: float = 0.05
+
+const TOUCH_DISTANCE := 0.02 # Entered, solid things: this close (in meters) counts as touching
 
 signal _something_pressed # any of the things we're waiting on was pressed or clicked
 
@@ -65,6 +71,10 @@ func wait_until_done(from: Node) -> void:
 					body.disconnect(&"pointer_event", _on_pointer_event)
 			return
 		push_warning("WaitForInput: there's nothing to press or click in %s, so not waiting" % target.name)
+		return
+
+	if wait_for == WaitFor.ENTERED:
+		await _wait_until_entered(from, target)
 		return
 
 	if wait_for == WaitFor.PICKED_UP:
@@ -120,6 +130,72 @@ func find_clickables(target: Node) -> Array[Node]:
 	var bodies: Array[Node] = [target]
 	bodies.append_array(target.find_children("*", "PhysicsBody3D", true, false))
 	return bodies.filter(func(body): return body is PhysicsBody3D and body.has_signal(&"pointer_event"))
+
+
+# Entered: looks once per physics step at what's in (or touching) the collision, until there's
+# something new. If the target gets deleted while we wait, the dialogue carries on.
+func _wait_until_entered(from: Node, target: Node3D) -> void:
+	var zones := find_zones(target)
+	if zones.is_empty():
+		push_warning("WaitForInput: %s has no collision to enter, so not waiting" % target.name)
+		return
+	var before := {} # zone -> the bodies that were touching it one step ago
+	while from.is_inside_tree():
+		await from.get_tree().physics_frame
+		zones = zones.filter(is_instance_valid)
+		if zones.is_empty():
+			return
+		for zone: CollisionObject3D in zones:
+			var bodies := bodies_in(zone)
+			if zone is Area3D:
+				if bodies:
+					return # already inside when we start = nothing to wait for
+			elif before.has(zone) and bodies.any(func(body): return not body in before[zone]):
+				return
+			before[zone] = bodies # a solid can start out touching things, so only new ones count
+
+
+# What to watch: the collision of the thing that was dragged in. If it has none of its own, all the
+# Area3Ds inside it, or if there are none of those either, the solid bodies inside it.
+func find_zones(target: Node) -> Array[Node]:
+	if target is CollisionShape3D or target is CollisionPolygon3D:
+		target = target.get_parent() # the shape itself was dragged in: its body does the colliding
+	if target is CollisionObject3D and target.get_shape_owners():
+		return [target]
+	var areas := target.find_children("*", "Area3D", true, false)
+	return areas if areas else target.find_children("*", "PhysicsBody3D", true, false)
+
+
+# The bodies in an Area3D, or touching a solid body, right now. Skips things that never move (they
+# can't "enter" anything) and the body the zone is part of.
+func bodies_in(zone: CollisionObject3D) -> Array[Node3D]:
+	var bodies: Array[Node3D] = []
+	var area := zone as Area3D
+	if not zone.is_inside_tree() or not zone.can_process() or (area and not area.monitoring):
+		return bodies # it's switched off right now
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.collision_mask = area.collision_mask if area else 0xFFFFFFFF # solid: every layer
+	query.margin = 0.0 if area else TOUCH_DISTANCE
+	query.exclude = [zone.get_rid()]
+	for shape_owner in zone.get_shape_owners(): # one for each CollisionShape3D under it
+		if zone.is_shape_owner_disabled(shape_owner):
+			continue
+		query.transform = zone.global_transform * zone.shape_owner_get_transform(shape_owner)
+		for i in zone.shape_owner_get_shape_count(shape_owner):
+			query.shape = zone.shape_owner_get_shape(shape_owner, i)
+			for hit in zone.get_world_3d().direct_space_state.intersect_shape(query, 64):
+				var body := hit.collider as PhysicsBody3D
+				if body and not _never_moves(body) and not body.is_ancestor_of(zone):
+					bodies.append(body)
+	return bodies
+
+
+# Walls and floors, and frozen furniture like the counter's COLLIDERS. Pickables are frozen while
+# you hold them, so those do count.
+func _never_moves(body: PhysicsBody3D) -> bool:
+	if body is RigidBody3D:
+		return body.freeze and not body is XRToolsPickable
+	return body is StaticBody3D and not body is AnimatableBody3D
 
 
 # Pointing at something sends events too, so only the trigger pull counts.

@@ -36,7 +36,7 @@
 [scene_trigger nodes="["UI/arrow_checkout"]"]
 [hide_after_line]
 "Grandpa Cat": Now we know you're not completely incompetent
-[wait_for_item item="STATIONS/Cash Register" wait_for="button_pressed"]
+[wait_for_item item="STATIONS/Checkout Station/Checkout/CollisionShape3D" wait_for="entered"]
 [scene_trigger type="hide" nodes="["UI/arrow_checkout"]"]
 [scene_trigger type="signal" signal="end_day"]
 "Grandpa Cat": Let's actually try and make something now

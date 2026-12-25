@@ -24,6 +24,9 @@ func _get_events() -> Array:
 		this_folder.path_join("event_wait_for_item.gd"),
 		this_folder.path_join("event_beat.gd"),
 		this_folder.path_join("event_hide_after_line.gd"),
+		# Dialogic's Text event plus the "Show next UI" checkbox. Keep it last: a text event says
+		# "that's mine" to any line, so everything else has to get its turn first.
+		this_folder.path_join("event_text_next_ui.gd"),
 	]
 
 
