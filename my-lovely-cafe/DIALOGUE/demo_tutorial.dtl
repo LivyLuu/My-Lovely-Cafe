@@ -2,15 +2,14 @@
 "Grandpa Cat": Hey kid how you doin
 - Who are you? | [hand="true"]
 - . . . | [hand="true"]
-	"Grandpa Cat": You're a quiet one aren't ya
+	"Grandpa Cat": You're a quiet one aren't ya [next_ui]
 - Aww cute cat! | [hand="true"]
-	"Grandpa Cat": Don't touch me weirdo.
-"Grandpa Cat": you don't remember me do ya ?
-"Grandpa Cat": well I'm sure there's a logical explanation for that
-"Grandpa Cat": But this is just  a demo so
-"Grandpa Cat": let's get right into it
-# "Daytime" trigger: it had no nodes in the old box, so it didn't do anything.
-"Grandpa Cat": ...
+	"Grandpa Cat": Don't touch me weirdo. [next_ui]
+"Grandpa Cat": you don't remember me do ya ? [next_ui]
+"Grandpa Cat": well I'm sure there's a logical explanation for that [next_ui]
+"Grandpa Cat": But this is just  a demo so [next_ui]
+"Grandpa Cat": let's get right into it. [next_ui]
+"Grandpa Cat": ... [next_ui]
 "Grandpa Cat": Man you aged like milk
 - ??? | [hand="true"]
 - That's a bit rude, don't you think? | [hand="true"]
@@ -20,39 +19,40 @@
 - Wow, okay... | [hand="true"]
 [beat]
 [scene_trigger type="signal" signal="start_day"]
-"Grandpa Cat": well anyways lets get started shall we ?
-"Grandpa Cat": see that customer over there?
-"Grandpa Cat": looks like he wants a coffee
-[scene_trigger nodes="["UI/UI_arrow", "UI/SFX_Mission_Highlight"]"]
-"Grandpa Cat": why don't you go over there and make him a cup
+"Grandpa Cat": well anyways lets get started shall we ? [next_ui]
+"Grandpa Cat": see that customer over there? [next_ui]
+"Grandpa Cat": looks like he wants a coffee [next_ui]
+"Grandpa Cat": why don't you fetch him a cup? [next_ui]
+"Grandpa Cat": Use the B button to open your recipe menu. [next_ui]
+"Grandpa Cat": If you are ever lost all recipes can be found in there [next_ui]
+"Grandpa Cat": Go ahead and give it a shot.
+[scene_trigger nodes="["UI/UI_arrow"]"]
 [wait_for_item item="PROPS/GlassCup"]
 [scene_trigger type="destroy" nodes="["UI/SFX_Mission_Highlight", "UI/UI_arrow"]"]
-# show button click n stuff
-[scene_trigger nodes="["UI/SFX_Button_Highlight"]"]
 [wait_for_item item="STATIONS/Coffee Maker" wait_for="button_pressed"]
 [scene_trigger type="destroy" nodes="["UI/SFX_Button_Highlight"]"]
 [scene_trigger type="animation" target="CATS/Grandpa [CAT]" animation="Sit" loop="true"]
-"Grandpa Cat": Cool you can push a button
+"Grandpa Cat": Cool you can push a button [next_ui]
 [scene_trigger nodes="["UI/arrow_checkout"]"]
 [hide_after_line]
 "Grandpa Cat": Now we know you're not completely incompetent
 [wait_for_item item="STATIONS/Checkout Station/Checkout/CollisionShape3D" wait_for="entered"]
 [scene_trigger type="hide" nodes="["UI/arrow_checkout"]"]
 [scene_trigger type="signal" signal="end_day"]
-"Grandpa Cat": Let's actually try and make something now
-yada yada heres how to do the next thing
+"Grandpa Cat": Let's actually try and make something now [next_ui]
+yada yada heres how to do the next thing [next_ui]
 [scene_trigger type="move" character="CATS/Grandpa [CAT]" markers="["GRANDPA PATH/GrandpaPath", "GRANDPA PATH/GrandpaPath2", "GRANDPA PATH/GrandpaPath3"]" marker_animations="["walk_001", "jump_air", "jump_air"]" walk_animation="walk_001" end_animation="Sit" flip="true" face="Head"]
-"Grandpa Cat": if you need any help or dont know how to make anything i'll be over here
+"Grandpa Cat": if you need any help or dont know how to make anything i'll be over here [next_ui]
 [hide_after_line]
 "Grandpa Cat": ask me any time
 [scene_trigger type="animation" target="CATS/Grandpa [CAT]" animation="Sleep" loop="true"]
 [beat]
 [scene_trigger type="animation" target="CATS/Grandpa [CAT]" animation="Sit" loop="true"]
-"Grandpa Cat": actually just kidding
-"Grandpa Cat": Livy has only made so many items to sell
+"Grandpa Cat": actually just kidding [next_ui]
+"Grandpa Cat": Livy has only made so many items to sell [next_ui]
 "Grandpa Cat": And im assuming you don't find pouring water that entertaining.
 - Yes! I love pouring water! | [hand="true"]
-	"Grandpa Cat": *Sigh*
+	"Grandpa Cat": *Sigh* [next_ui]
 	[scene_trigger nodes="["UI/Arrow To sink"]"]
 	[scene_trigger nodes="["UI/SFX_Highlight_Sink_pour"]"]
 	[hide_after_line]
@@ -64,12 +64,12 @@ yada yada heres how to do the next thing
 	[scene_trigger type="hide" nodes="["UI/SFX_Highlight_Sink_pour"]"]
 	[wait_for_item item="STATIONS/Cash Register" wait_for="button_pressed"]
 - Let's close up. | [hand="true"]
-"Grandpa Cat": Great.
+"Grandpa Cat": Great. [next_ui]
 [time_of_day light="💡" time="midday" transition="3.0" wait="0.2"]
-"Grandpa Cat": My, my... look at the hour.[pause=1.0] Where ever has the time gone?
-"Grandpa Cat": Let's go get some employees shall we?
+"Grandpa Cat": My, my... look at the hour.[pause=1.0] Where ever has the time gone? [next_ui]
+"Grandpa Cat": Let's go get some employees shall we? [next_ui]
 [scene_trigger nodes="["STATIONS/teleport"]"]
-"Grandpa Cat": See that spot to the left of you?
+"Grandpa Cat": See that spot to the left of you? [next_ui]
 "Grandpa Cat": Click on it whenever you're ready to close up.
 [wait_for_item item="STATIONS/teleport" wait_for="button_pressed"]
 [scene_change scene="res://! SCENES/! Game/Back Alley/Back Alley.tscn" wait="true" seconds="9.0"]

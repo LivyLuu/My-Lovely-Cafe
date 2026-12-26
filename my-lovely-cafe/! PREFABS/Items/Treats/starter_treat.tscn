@@ -62,7 +62,7 @@ script = ExtResource("4_se0ov")
 closed_pose = ExtResource("6_gwdf4")
 metadata/_custom_type_script = "uid://dvobm6vcfnqe8"
 
-[node name="Crunchy Treat" unique_id=1973289027 instance=ExtResource("1_2ofew")]
+[node name="Crunchy Treat" unique_id=1973289027 groups=["Crunchy Treat"] instance=ExtResource("1_2ofew")]
 physics_material_override = SubResource("PhysicsMaterial_2ofew")
 picked_up_layer = 65537
 
@@ -71,7 +71,7 @@ transform = Transform3D(0.085, 0, 0, 0, 0.085, 0, 0, 0, 0.085, 0, 0, 0)
 mesh = SubResource("SphereMesh_nt0jh")
 surface_material_override/0 = SubResource("ShaderMaterial_jgo7h")
 
-[node name="CollisionShape3D" parent="." index="1" groups=["Treat"]]
+[node name="CollisionShape3D" parent="." index="1" groups=["Crunchy Treat"]]
 transform = Transform3D(0.085, 0, 0, 0, 0.085, 0, 0, 0, 0.085, 0, 0, 0)
 shape = SubResource("SphereShape3D_wmd43")
 

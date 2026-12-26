@@ -5,7 +5,6 @@ extends Node3D
 
 ### ON READY IF NOT COLLECTABLE DESTTROY STATE MCHINE
 @export_group("Data") #color: #6d97a7
-
 @export var character_data: Resource
 
 enum StartingState { ENTERING, IDLE, INTERESTED, EATING, FOLLOWING, COLLECTED }
@@ -59,6 +58,9 @@ var state_machine: AnimationNodeStateMachinePlayback
 ## What you set below, saved per blend shape: {"Nose Foreward": {"value": 0.6, "override": true}}.
 ## Only shapes you've changed are in here, so everything else stays exactly as the cat comes.
 @export_storage var appearance := {}
+@export_group("Drop-Ins") #color: #6d97a7
+
+@onready var treat_noticing_area: Area3D = $KittyCar/Armature/VisionArea
 
 var _animated_shapes := {} # blend shapes the animations move (name -> true)
 var _hooked_tree: AnimationTree # the AnimationTree we listen to, to fix values after each frame
@@ -281,3 +283,14 @@ func _collected() -> void:
 			
 # if is collectable 
 #  set state from dropdown "entering" "idle" "interested" "collected"!
+
+
+func _on_vision_area_body_entered(body: Node3D) -> void:
+	var treat_check := get_node_or_null("Crunchy Treat") as Area3D
+	if treat_check == null:
+		push_warning("this isn't a crunchy treat")
+		return
+
+func _on_vision_area_body_exited(body: Node3D) -> void:
+		if body == treat_check:
+		treat_cup = null   # picked back up, so it's not for sale anymore
