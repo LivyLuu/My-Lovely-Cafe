@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://i5448eeq246g"]
+
+[ext_resource type="PackedScene" uid="uid://bu2qlutx638su" path="res://ASSETS/3D/player/controller_hands_L.fbx" id="1_k0b4u"]
+[ext_resource type="Material" uid="uid://02ifn11xdao4" path="res://ASSETS/M/Cats/m_eye.tres" id="2_s3i8e"]
+[ext_resource type="Material" uid="uid://csh1cue87v48p" path="res://ASSETS/M/M_white.tres" id="3_uc0yp"]
+[ext_resource type="Material" uid="uid://daxst8uvgm34s" path="res://ASSETS/M/M_black.tres" id="4_cl6ih"]
+
+[node name="controller_hands_L" unique_id=1055776066 instance=ExtResource("1_k0b4u")]
+
+[node name="L_Controller" parent="." index="0" unique_id=770336039]
+transform = Transform3D(-1, 0, 0, 0, 1, -8.742278e-08, 0, 8.742278e-08, 1, 0.021542326, 0.009648286, -0.020010158)
+surface_material_override/0 = ExtResource("2_s3i8e")
+surface_material_override/1 = ExtResource("3_uc0yp")
+surface_material_override/2 = ExtResource("4_cl6ih")
+surface_material_override/3 = ExtResource("2_s3i8e")
+surface_material_override/4 = ExtResource("2_s3i8e")
+surface_material_override/5 = ExtResource("3_uc0yp")
+surface_material_override/6 = ExtResource("4_cl6ih")

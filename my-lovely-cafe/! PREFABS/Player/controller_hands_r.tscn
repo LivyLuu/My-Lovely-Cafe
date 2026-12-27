@@ -9,7 +9,7 @@
 [node name="controller_hands_R" unique_id=485016890 instance=ExtResource("1_prb25")]
 script = ExtResource("2_jf8k0")
 
-[node name="L_Controller" parent="." index="0" unique_id=1904942717]
+[node name="R_Controller" parent="." index="0" unique_id=52649525]
 surface_material_override/0 = ExtResource("2_et4l6")
 surface_material_override/1 = ExtResource("3_jf8k0")
 surface_material_override/2 = ExtResource("4_3adhr")

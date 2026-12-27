@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://cmxfvi84u2jci" path="res://SCRIPTS/helpers/spill_timer.gd" id="13_xqqwx"]
 [ext_resource type="Shader" uid="uid://c7tj7pybqon4n" path="res://SCRIPTS/Shaders/pour_effect.gdshader" id="14_m3gr8"]
 [ext_resource type="Script" uid="uid://dropid82wcpsu" path="res://SCRIPTS/props/on_hover_highlight.gd" id="15_4xv7v"]
+[ext_resource type="Material" uid="uid://b5cqkccwq2ow3" path="res://ASSETS/M/M_color_overlay_pickable.tres" id="16_hover"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_m3gr8"]
 height = 0.121435545
@@ -158,6 +159,7 @@ surface_material_override/0 = SubResource("ShaderMaterial_rmnyx")
 
 [node name="HoverHighlight" type="Node" parent="." index="10" unique_id=855420625 node_paths=PackedStringArray("highlight_mesh", "pickable")]
 script = ExtResource("15_4xv7v")
+hover_material = ExtResource("16_hover")
 highlight_mesh = NodePath("../glass/Cube_001")
 pickable = NodePath("..")
 

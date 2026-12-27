@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bjcxf427un2wp" path="res://addons/godot-xr-tools/player/poke/poke.tscn" id="6_1p0xc"]
 [ext_resource type="PackedScene" uid="uid://clt88d5d1dje4" path="res://addons/godot-xr-tools/functions/movement_crouch.tscn" id="6_7vge4"]
 [ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="6_12hxu"]
+[ext_resource type="PackedScene" uid="uid://i5448eeq246g" path="res://! PREFABS/Player/controller_hands_l.tscn" id="7_t03pp"]
 [ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="8_12hxu"]
 [ext_resource type="Material" uid="uid://de1v0uf27cv0e" path="res://ASSETS/M/m_skin.tres" id="8_ms0hn"]
 [ext_resource type="Script" uid="uid://boeqoblcemv5m" path="res://addons/candy_bones/candy_bone_collider.gd" id="10_1v7qx"]
@@ -114,8 +115,12 @@ strafe = true
 [node name="MovementSprint" parent="LeftHand" unique_id=1819208029 instance=ExtResource("4_70ayc")]
 order = 20
 
+[node name="controller_hands_L" parent="LeftHand" unique_id=1055776066 instance=ExtResource("7_t03pp")]
+transform = Transform3D(0.9928992, 0, -0.11895853, 0, 1, 0, 0.11895853, 0, 0.9928992, -0.022597015, 0.026000023, 0.051999986)
+
 [node name="LeftHand" parent="LeftHand" unique_id=130582469 instance=ExtResource("5_sp8e5")]
 transform = Transform3D(0.9928992, 0, -0.11895853, 0, 1, 0, 0.11895853, 0, 0.9928992, -0.0048342943, -0.036029577, 0.035695016)
+visible = false
 
 [node name="Hand_Nails_low_L" parent="LeftHand/LeftHand" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0, 0.05)
@@ -258,8 +263,8 @@ step_turn_angle = 45.0
 [node name="MovementCrouch" parent="RightHand" unique_id=1572844532 instance=ExtResource("6_7vge4")]
 crouch_type = 1
 
-[node name="controller_hands_R2" parent="RightHand" unique_id=485016890 instance=ExtResource("19_1kqum")]
-transform = Transform3D(0.7642033, 0.033120327, -0.011011241, -0.03474197, 0.69869506, -0.3095855, -0.0033465018, 0.30976316, 0.6994715, -0.0030727983, 0.025902629, 0.051866233)
+[node name="controller_hands_R" parent="RightHand" unique_id=485016890 instance=ExtResource("19_1kqum")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0030727983, 0.025902629, 0.051866233)
 
 [node name="RightHand" parent="RightHand" unique_id=1636239549 instance=ExtResource("8_12hxu")]
 transform = Transform3D(0.989925, 0, 0.14159237, 0, 1, 0, -0.14159237, 0, 0.989925, 0.013295889, -0.035308123, 0.034568906)

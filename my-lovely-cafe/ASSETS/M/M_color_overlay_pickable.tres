@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b5cqkccwq2ow3"]
+
+[ext_resource type="Shader" uid="uid://clokfmerjhp8h" path="res://SCRIPTS/Shaders/color_overlay.gdshader" id="1_35knn"]
+
+[resource]
+render_priority = 1
+shader = ExtResource("1_35knn")
+shader_parameter/color = Color(1, 0.6066618, 0.82294846, 1)
+shader_parameter/opacity = 0.35
+shader_parameter/intensity = 1.0
