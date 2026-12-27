@@ -1,19 +1,10 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dutvol4y85gnr"]
 
-[ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://SCRIPTS/Shaders/new_outline.gdshader" id="1_jyky4"]
 [ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="2_dsqdr"]
 [ext_resource type="Texture2D" uid="uid://dcsehn2m1ik36" path="res://ASSETS/2D/Matcaps/matcap_silver.png" id="3_rjny4"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_452x0"]
-render_priority = 0
-shader = ExtResource("1_jyky4")
-shader_parameter/outline_color = Color(0, 0, 0, 1)
-shader_parameter/outline_width = 2.481
-shader_parameter/outline_enabled = true
-
 [resource]
 render_priority = 0
-next_pass = SubResource("ShaderMaterial_452x0")
 shader = ExtResource("2_dsqdr")
 shader_parameter/base_color = Color(0.58345026, 0.58344984, 0.5834498, 1)
 shader_parameter/shade_color = Color(0.33215994, 0.2112, 0.48, 1)

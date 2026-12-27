@@ -87,6 +87,7 @@ func set_target_visible(show_it: bool) -> void:
 	target.visible = show_it
 	_apply_swap(show_it)
 	toggled.emit(show_it)
+	SignalBus.menu_is_opened.emit()
 
 
 # Target shown: hide (and maybe pause) the swap nodes. Target hidden: put them back as they were.

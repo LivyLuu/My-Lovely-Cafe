@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bb05heqr85u2y"]
 
 [ext_resource type="PackedScene" uid="uid://b58g0qyd7sswt" path="res://ASSETS/3D/cash_register.fbx" id="1_3lbie"]
-[ext_resource type="Material" uid="uid://dutvol4y85gnr" path="res://ASSETS/M/M_cash_register.tres" id="2_lwc32"]
+[ext_resource type="Material" uid="uid://t3s8w6emrc25" path="res://ASSETS/M/M_silver.tres" id="2_lwc32"]
 [ext_resource type="Script" uid="uid://ckbm3yilw5ht6" path="res://SCRIPTS/Stations/cash_register.gd" id="2_prt4x"]
 [ext_resource type="PackedScene" uid="uid://cme66uldrjl2i" path="res://addons/godot-xr-tools/interactables/interactable_area_button.tscn" id="3_p48jp"]
 [ext_resource type="Material" uid="uid://vwwwrema26tc" path="res://ASSETS/M/M_cash_droor.tres" id="5_lwc32"]
@@ -12,11 +12,11 @@ data = PackedVector3Array(0.0016, 0.0016999999, 0.0001, -0.0018, 0.0016999999, 0
 [sub_resource type="BoxShape3D" id="BoxShape3D_drawer"]
 size = Vector3(0.25, 0.14, 0.323)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_prt4x"]
-size = Vector3(0.1, 0.1, 0.32340088)
-
 [sub_resource type="BoxMesh" id="BoxMesh_lwc32"]
 size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_prt4x"]
+size = Vector3(0.1, 0.1, 0.32340088)
 
 [node name="Cash Register" unique_id=1343171195 instance=ExtResource("1_3lbie")]
 

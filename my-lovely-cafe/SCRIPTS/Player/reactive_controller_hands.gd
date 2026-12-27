@@ -5,6 +5,9 @@ extends Node3D
 @export var player_hand: Node3D
 @export var root_node: Node3D
 @export var highlight_material: Material
+@export var glowing_outline_material: Material
+
+var normal_materials := {} # surface number -> the material it had before we highlighted it
 
 func _ready() -> void:
 	controller.button_pressed.connect(_on_button_pressed)
@@ -22,6 +25,7 @@ func _process(_delta: float) -> void:
 	highlight_mesh.set("blend_shapes/Grip_Click", controller.get_float("grip"))
 	highlight_mesh.set("blend_shapes/A_Btn_Pressed", float(controller.is_button_pressed("ax_button")))
 	highlight_mesh.set("blend_shapes/B_Button_Pressed", float(controller.is_button_pressed("by_button")))
+	
 
 func _on_button_pressed(action: String) -> void:
 	if action == "trigger_click":
@@ -45,13 +49,22 @@ func highlight_y() -> void:
 	print("highlighting y button")
 	highlight(0)
 
+# The passes draw on top of each other: the button, then the color, then the glowing outline.
 func highlight(surface: int) -> void:
-	var material: Material = highlight_mesh.get_surface_override_material(surface).duplicate()
-	material.next_pass = highlight_material
+	if normal_materials.has(surface):
+		return # it's already lit
+	normal_materials[surface] = highlight_mesh.get_surface_override_material(surface)
+	var color: Material = highlight_material.duplicate() # a copy: the treats and glass use this one too
+	color.next_pass = glowing_outline_material
+	var material: Material = normal_materials[surface].duplicate()
+	material.next_pass = color
 	highlight_mesh.set_surface_override_material(surface, material)
 
+# Trade it back to how it was
 func unhighlight(surface: int) -> void:
-	highlight_mesh.get_surface_override_material(surface).next_pass = null
+	if normal_materials.has(surface):
+		highlight_mesh.set_surface_override_material(surface, normal_materials[surface])
+		normal_materials.erase(surface)
 
 func tutorial_hands_on() -> void:
 	print("tutorial hands on")
@@ -60,5 +73,7 @@ func tutorial_hands_on() -> void:
 	
 func tutorial_hands_off() -> void:
 	print("tutorial hands off")
+	unhighlight(0)
+	unhighlight(4)
 	root_node.hide()
 	player_hand.show()

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://oyftuyrfndf8" path="res://SCRIPTS/Player/reactive_controller_hands.gd" id="2_uc0yp"]
 [ext_resource type="Material" uid="uid://b5cqkccwq2ow3" path="res://ASSETS/M/M_color_overlay_pickable.tres" id="3_cl6ih"]
 [ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="4_s3i8e"]
+[ext_resource type="Material" uid="uid://dmw55pbklmkhd" path="res://ASSETS/M/UI/M_outline_pulse_highlight.tres" id="4_uc0yp"]
 [ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://SCRIPTS/Shaders/new_outline.gdshader" id="5_uc0yp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cl6ih"]
@@ -202,6 +203,7 @@ script = ExtResource("2_uc0yp")
 highlight_mesh = NodePath("L_Controller")
 root_node = NodePath(".")
 highlight_material = ExtResource("3_cl6ih")
+glowing_outline_material = ExtResource("4_uc0yp")
 
 [node name="L_Controller" parent="." index="0" unique_id=770336039]
 transform = Transform3D(-1, 0, 0, 0, 1, -8.742278e-08, 0, 8.742278e-08, 1, 0.021542326, 0.009648286, -0.020010158)

@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dmw55pbklmkhd"]
+
+[ext_resource type="Shader" uid="uid://be6lhh7qsa8h0" path="res://SCRIPTS/Shaders/!TEST LATER/highlight_GLOWING.gdshader" id="1_bys3u"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_bys3u")
+shader_parameter/width = 0.002
+shader_parameter/outline_color = Color(1, 0.75, 0.2, 1)
+shader_parameter/intensity = 1.0
+shader_parameter/pulse_speed = 2.5
+shader_parameter/pulse_amount = 0.35
+shader_parameter/pulse_offset = 0.0
+shader_parameter/shine_speed = 0.7
+shader_parameter/object_height = 0.15
+shader_parameter/shine_color = Color(1, 1, 0.9, 1)

@@ -25,7 +25,7 @@ signal highlight_y_btn()
 
 signal cash_collected()
 signal customer_exiting()
-
+signal menu_is_opened()
 signal alley_menu_on()
 signal in_game_menu_on()
 
