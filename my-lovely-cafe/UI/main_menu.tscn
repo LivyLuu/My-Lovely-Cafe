@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cx0tvawmllfji" path="res://ASSETS/UI/ico/Recipes/coffee and cup.png" id="6_ev3b6"]
 [ext_resource type="FontFile" uid="uid://c3ybl58bameua" path="res://ASSETS/UI/font/static/Fredoka-Bold.ttf" id="7_k0a0m"]
 [ext_resource type="Script" uid="uid://csycy8atq6x47" path="res://SCRIPTS/ui/close_window_btn.gd" id="8_2mudq"]
+[ext_resource type="Texture2D" uid="uid://cv05c7igra3xo" path="res://ASSETS/UI/ui_sink_water_recipe.png" id="9_2mudq"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8ovlg"]
 
@@ -850,6 +851,7 @@ size_flags_vertical = 3
 color = Color(0.29, 0.174, 0.18753333, 0.7647059)
 
 [node name="CoffeeRecipe" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks" unique_id=1178504949]
+visible = false
 layout_mode = 1
 offset_top = -2.0
 offset_right = 544.0
@@ -895,14 +897,13 @@ script = ExtResource("8_2mudq")
 windows_to_close = [NodePath(".."), NodePath("../../RecipeDisplay")]
 
 [node name="WaterRecipe" type="MarginContainer" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks" unique_id=142612206]
-visible = false
 layout_mode = 1
 offset_top = -2.0
 offset_right = 544.0
 offset_bottom = 494.0
 scale = Vector2(0.32, 0.32)
 mouse_filter = 0
-theme_override_constants/margin_left = 8
+theme_override_constants/margin_left = -40
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
@@ -918,15 +919,7 @@ clip_contents = true
 layout_mode = 2
 mouse_filter = 2
 button_mask = 0
-texture_normal = ExtResource("6_ev3b6")
-stretch_mode = 5
-
-[node name="TextureButton" type="TextureButton" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/WaterRecipe/HBoxContainer3" unique_id=1733500897]
-clip_contents = true
-layout_mode = 2
-mouse_filter = 2
-button_mask = 0
-texture_normal = ExtResource("6_8ctay")
+texture_normal = ExtResource("9_2mudq")
 stretch_mode = 5
 
 [node name="close_window_btn" type="Button" parent="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/WaterRecipe" unique_id=202437042 node_paths=PackedStringArray("windows_to_close")]
