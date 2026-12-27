@@ -23,7 +23,8 @@
 "Grandpa Cat": see that customer over there? [next_ui]
 "Grandpa Cat": looks like he wants a coffee [next_ui]
 "Grandpa Cat": why don't you fetch him a cup? [next_ui]
-"Grandpa Cat": Use the B button to open your recipe menu. [next_ui]
+"Grandpa Cat": Use the X button on your left controller to open your recipe menu. [next_ui]
+[scene_trigger type="signal" signal="tutorial_hands"]
 "Grandpa Cat": If you are ever lost or dont know how to make something. All recipes can be found in there [next_ui]
 "Grandpa Cat": Go ahead and give it a try.
 [scene_trigger]
