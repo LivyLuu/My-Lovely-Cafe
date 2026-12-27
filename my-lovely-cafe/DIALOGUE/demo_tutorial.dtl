@@ -25,9 +25,10 @@
 "Grandpa Cat": why don't you fetch him a cup? [next_ui]
 "Grandpa Cat": Use the X button on your left controller to open your recipe menu. [next_ui]
 [scene_trigger type="signal" signal="tutorial_hands"]
-[scene_trigger type="signal" signal="highlighted_y_btn"]
+[scene_trigger type="signal" signal="highlight_y_btn"]
 "Grandpa Cat": If you are ever lost or dont know how to make something. All recipes can be found in there [next_ui]
 "Grandpa Cat": Go ahead and give it a try.
+[wait_for_item]
 [scene_trigger]
 [scene_trigger nodes="["UI/UI_arrow"]"]
 [wait_for_item item="PROPS/GlassCup"]

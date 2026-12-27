@@ -118,7 +118,7 @@ order = 20
 [node name="controller_hands_L" parent="LeftHand" unique_id=1055776066 node_paths=PackedStringArray("player_hand") instance=ExtResource("7_t03pp")]
 transform = Transform3D(0.9928992, 0, -0.11895853, 0, 1, 0, 0.11895853, 0, 0.9928992, -0.022597015, 0.026000023, 0.051999986)
 visible = false
-player_hand = NodePath("../LeftHand")
+player_hand = NodePath("../LeftHand/Hand_Nails_low_L/Armature/Skeleton3D/mesh_Hand_Nails_low_L")
 
 [node name="LeftHand" parent="LeftHand" unique_id=130582469 instance=ExtResource("5_sp8e5")]
 transform = Transform3D(0.9928992, 0, -0.11895853, 0, 1, 0, 0.11895853, 0, 0.9928992, -0.0048342943, -0.036029577, 0.035695016)
@@ -267,7 +267,7 @@ crouch_type = 1
 [node name="controller_hands_R" parent="RightHand" unique_id=485016890 node_paths=PackedStringArray("player_hand") instance=ExtResource("19_1kqum")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0030727983, 0.025902629, 0.051866233)
 visible = false
-player_hand = NodePath("../RightHand")
+player_hand = NodePath("../RightHand/Hand_Nails_low_R/Armature/Skeleton3D/mesh_Hand_Nails_low_R")
 
 [node name="RightHand" parent="RightHand" unique_id=1636239549 instance=ExtResource("8_12hxu")]
 transform = Transform3D(0.989925, 0, 0.14159237, 0, 1, 0, -0.14159237, 0, 0.989925, 0.013295889, -0.035308123, 0.034568906)

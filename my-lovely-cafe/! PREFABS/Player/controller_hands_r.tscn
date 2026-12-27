@@ -1,21 +1,213 @@
 [gd_scene format=3 uid="uid://ceox8aqrqnllj"]
 
 [ext_resource type="PackedScene" uid="uid://g5gbbsjq1yuy" path="res://ASSETS/3D/player/controller_hands_R.fbx" id="1_prb25"]
-[ext_resource type="Material" uid="uid://02ifn11xdao4" path="res://ASSETS/M/Cats/m_eye.tres" id="2_et4l6"]
 [ext_resource type="Script" uid="uid://oyftuyrfndf8" path="res://SCRIPTS/Player/reactive_controller_hands.gd" id="2_jf8k0"]
-[ext_resource type="Material" uid="uid://csh1cue87v48p" path="res://ASSETS/M/M_white.tres" id="3_jf8k0"]
-[ext_resource type="Material" uid="uid://daxst8uvgm34s" path="res://ASSETS/M/M_black.tres" id="4_3adhr"]
+[ext_resource type="Material" uid="uid://b5cqkccwq2ow3" path="res://ASSETS/M/M_color_overlay_pickable.tres" id="3_3adhr"]
+[ext_resource type="Shader" uid="uid://c40hgrguymwei" path="res://SCRIPTS/Shaders/anime_atmospheric.gdshader" id="4_et4l6"]
+[ext_resource type="Shader" uid="uid://b5pydmt37mh2q" path="res://SCRIPTS/Shaders/new_outline.gdshader" id="5_jf8k0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3adhr"]
+render_priority = 0
+shader = ExtResource("4_et4l6")
+shader_parameter/base_color = Color(0, 0, 0, 1)
+shader_parameter/shade_color = Color(0.55, 0.5, 0.68, 1)
+shader_parameter/shade_threshold = 0.0
+shader_parameter/shade_softness = 0.08
+shader_parameter/rim_color = Color(0.34, 0.07480001, 0.07480001, 1)
+shader_parameter/rim_power = 8.0
+shader_parameter/rim_strength = 0.5
+shader_parameter/highlight_strength = 0.8650000410875
+shader_parameter/highlight_size = 74.88400350949
+shader_parameter/receive_world_shadows = false
+shader_parameter/use_emission = false
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_intensity = 1.0
+shader_parameter/unaffected_by_bloom = true
+shader_parameter/bloom_threshold = 1.0
+shader_parameter/use_matcap = false
+shader_parameter/matcap_strength = 0.0
+shader_parameter/matcap_tint = Color(1, 1, 1, 1)
+shader_parameter/use_cubemap = false
+shader_parameter/cubemap_strength = 0.4
+shader_parameter/cubemap_blur = 0.0
+shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_452x0"]
+render_priority = 0
+shader = ExtResource("5_jf8k0")
+shader_parameter/outline_color = Color(0.16862746, 0.078431375, 0.09411765, 1)
+shader_parameter/outline_width = 2.985
+shader_parameter/outline_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hap2d"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_452x0")
+shader = ExtResource("4_et4l6")
+shader_parameter/base_color = Color(0.95212406, 0.9024048, 0.8270164, 1)
+shader_parameter/shade_color = Color(0.5762343, 0.3651351, 0.82597625, 1)
+shader_parameter/shade_threshold = 0.3670000649325
+shader_parameter/shade_softness = 0.18000000785148
+shader_parameter/rim_color = Color(0.99514633, 0.5059096, 0.7019968, 1)
+shader_parameter/rim_power = 8.0
+shader_parameter/rim_strength = 0.578000027455
+shader_parameter/highlight_strength = 0.0
+shader_parameter/highlight_size = 1.0
+shader_parameter/receive_world_shadows = false
+shader_parameter/use_emission = false
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_intensity = 1.0
+shader_parameter/unaffected_by_bloom = true
+shader_parameter/bloom_threshold = 1.0
+shader_parameter/use_matcap = false
+shader_parameter/matcap_strength = 1.0
+shader_parameter/matcap_tint = Color(1, 1, 1, 1)
+shader_parameter/use_cubemap = false
+shader_parameter/cubemap_strength = 0.4
+shader_parameter/cubemap_blur = 0.0
+shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_in4r4"]
+render_priority = 0
+shader = ExtResource("4_et4l6")
+shader_parameter/base_color = Color(0, 0, 0, 1)
+shader_parameter/shade_color = Color(0.55, 0.5, 0.68, 1)
+shader_parameter/shade_threshold = 0.0
+shader_parameter/shade_softness = 0.08
+shader_parameter/rim_color = Color(0.13406669, 0.027999997, 0.2, 1)
+shader_parameter/rim_power = 8.0
+shader_parameter/rim_strength = 0.5
+shader_parameter/highlight_strength = 0.0
+shader_parameter/highlight_size = 124.230005853425
+shader_parameter/receive_world_shadows = false
+shader_parameter/use_emission = false
+shader_parameter/emission_color = Color(0.16924527, 0.1692453, 0.16924527, 1)
+shader_parameter/emission_intensity = 1.0
+shader_parameter/unaffected_by_bloom = false
+shader_parameter/bloom_threshold = 1.0
+shader_parameter/use_matcap = false
+shader_parameter/matcap_strength = 1.0
+shader_parameter/matcap_tint = Color(1, 1, 1, 1)
+shader_parameter/use_cubemap = false
+shader_parameter/cubemap_strength = 0.4
+shader_parameter/cubemap_blur = 0.0
+shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rrh7k"]
+render_priority = 0
+shader = ExtResource("4_et4l6")
+shader_parameter/base_color = Color(0, 0, 0, 1)
+shader_parameter/shade_color = Color(0.55, 0.5, 0.68, 1)
+shader_parameter/shade_threshold = 0.0
+shader_parameter/shade_softness = 0.08
+shader_parameter/rim_color = Color(0.34, 0.07480001, 0.07480001, 1)
+shader_parameter/rim_power = 8.0
+shader_parameter/rim_strength = 0.5
+shader_parameter/highlight_strength = 0.8650000410875
+shader_parameter/highlight_size = 74.88400350949
+shader_parameter/receive_world_shadows = false
+shader_parameter/use_emission = false
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_intensity = 1.0
+shader_parameter/unaffected_by_bloom = true
+shader_parameter/bloom_threshold = 1.0
+shader_parameter/use_matcap = false
+shader_parameter/matcap_strength = 0.0
+shader_parameter/matcap_tint = Color(1, 1, 1, 1)
+shader_parameter/use_cubemap = false
+shader_parameter/cubemap_strength = 0.4
+shader_parameter/cubemap_blur = 0.0
+shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jhmse"]
+render_priority = 0
+shader = ExtResource("4_et4l6")
+shader_parameter/base_color = Color(0, 0, 0, 1)
+shader_parameter/shade_color = Color(0.55, 0.5, 0.68, 1)
+shader_parameter/shade_threshold = 0.0
+shader_parameter/shade_softness = 0.08
+shader_parameter/rim_color = Color(0.34, 0.07480001, 0.07480001, 1)
+shader_parameter/rim_power = 8.0
+shader_parameter/rim_strength = 0.5
+shader_parameter/highlight_strength = 0.8650000410875
+shader_parameter/highlight_size = 74.88400350949
+shader_parameter/receive_world_shadows = false
+shader_parameter/use_emission = false
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_intensity = 1.0
+shader_parameter/unaffected_by_bloom = true
+shader_parameter/bloom_threshold = 1.0
+shader_parameter/use_matcap = false
+shader_parameter/matcap_strength = 0.0
+shader_parameter/matcap_tint = Color(1, 1, 1, 1)
+shader_parameter/use_cubemap = false
+shader_parameter/cubemap_strength = 0.4
+shader_parameter/cubemap_blur = 0.0
+shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w6lcx"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_452x0")
+shader = ExtResource("4_et4l6")
+shader_parameter/base_color = Color(0.95212406, 0.9024048, 0.8270164, 1)
+shader_parameter/shade_color = Color(0.5762343, 0.3651351, 0.82597625, 1)
+shader_parameter/shade_threshold = 0.3670000649325
+shader_parameter/shade_softness = 0.18000000785148
+shader_parameter/rim_color = Color(0.99514633, 0.5059096, 0.7019968, 1)
+shader_parameter/rim_power = 8.0
+shader_parameter/rim_strength = 0.578000027455
+shader_parameter/highlight_strength = 0.0
+shader_parameter/highlight_size = 1.0
+shader_parameter/receive_world_shadows = false
+shader_parameter/use_emission = false
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_intensity = 1.0
+shader_parameter/unaffected_by_bloom = true
+shader_parameter/bloom_threshold = 1.0
+shader_parameter/use_matcap = false
+shader_parameter/matcap_strength = 1.0
+shader_parameter/matcap_tint = Color(1, 1, 1, 1)
+shader_parameter/use_cubemap = false
+shader_parameter/cubemap_strength = 0.4
+shader_parameter/cubemap_blur = 0.0
+shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_adigk"]
+render_priority = 0
+shader = ExtResource("4_et4l6")
+shader_parameter/base_color = Color(0, 0, 0, 1)
+shader_parameter/shade_color = Color(0.55, 0.5, 0.68, 1)
+shader_parameter/shade_threshold = 0.0
+shader_parameter/shade_softness = 0.08
+shader_parameter/rim_color = Color(0.13406669, 0.027999997, 0.2, 1)
+shader_parameter/rim_power = 8.0
+shader_parameter/rim_strength = 0.5
+shader_parameter/highlight_strength = 0.0
+shader_parameter/highlight_size = 124.230005853425
+shader_parameter/receive_world_shadows = false
+shader_parameter/use_emission = false
+shader_parameter/emission_color = Color(0.16924527, 0.1692453, 0.16924527, 1)
+shader_parameter/emission_intensity = 1.0
+shader_parameter/unaffected_by_bloom = false
+shader_parameter/bloom_threshold = 1.0
+shader_parameter/use_matcap = false
+shader_parameter/matcap_strength = 1.0
+shader_parameter/matcap_tint = Color(1, 1, 1, 1)
+shader_parameter/use_cubemap = false
+shader_parameter/cubemap_strength = 0.4
+shader_parameter/cubemap_blur = 0.0
+shader_parameter/cubemap_tint = Color(1, 1, 1, 1)
 
 [node name="controller_hands_R" unique_id=485016890 node_paths=PackedStringArray("highlight_mesh", "root_node") instance=ExtResource("1_prb25")]
 script = ExtResource("2_jf8k0")
 highlight_mesh = NodePath("R_Controller")
 root_node = NodePath(".")
+highlight_material = ExtResource("3_3adhr")
 
 [node name="R_Controller" parent="." index="0" unique_id=52649525]
-surface_material_override/0 = ExtResource("2_et4l6")
-surface_material_override/1 = ExtResource("3_jf8k0")
-surface_material_override/2 = ExtResource("4_3adhr")
-surface_material_override/3 = ExtResource("2_et4l6")
-surface_material_override/4 = ExtResource("2_et4l6")
-surface_material_override/5 = ExtResource("3_jf8k0")
-surface_material_override/6 = ExtResource("4_3adhr")
+surface_material_override/0 = SubResource("ShaderMaterial_3adhr")
+surface_material_override/1 = SubResource("ShaderMaterial_hap2d")
+surface_material_override/2 = SubResource("ShaderMaterial_in4r4")
+surface_material_override/3 = SubResource("ShaderMaterial_rrh7k")
+surface_material_override/4 = SubResource("ShaderMaterial_jhmse")
+surface_material_override/5 = SubResource("ShaderMaterial_w6lcx")
+surface_material_override/6 = SubResource("ShaderMaterial_adigk")
