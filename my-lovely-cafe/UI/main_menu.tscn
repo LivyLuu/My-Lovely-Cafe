@@ -124,7 +124,6 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_8ovlg")
 text = "⚙️"
 
 [node name="In Game Menu" type="CanvasLayer" parent="." unique_id=122592625]
-visible = false
 
 [node name="Control" type="Control" parent="In Game Menu" unique_id=764000475]
 custom_minimum_size = Vector2(200, 250)
@@ -1169,6 +1168,7 @@ text = "Misc
 "
 
 [node name="Alley Menu" type="CanvasLayer" parent="." unique_id=60712363]
+visible = false
 
 [node name="Control" type="Control" parent="Alley Menu" unique_id=2044967976]
 custom_minimum_size = Vector2(200, 250)
@@ -2396,6 +2396,7 @@ text = "🢀"
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/btn_level_select" to="." method="_on_btn_level_select_pressed"]
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/btn_new_game" to="." method="_on_btn_new_game_pressed"]
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/btn_exit" to="." method="_on_btn_exit_pressed"]
+[connection signal="pressed" from="In Game Menu/Control/MarginContainer/VBoxContainer/btn_recipes" to="." method="_on_btn_recipes_pressed"]
 [connection signal="pressed" from="Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/ScrollContainer/HBoxContainer/VBoxContainer/HBoxContainer/Coffee/btn_coffee_recipe" to="." method="_on_btn_coffee_recipe_pressed"]
 [connection signal="pressed" from="Recipes/Control/btn_back_to_alley_menu" to="." method="_on_btn_back_to_alley_menu_pressed"]
 [connection signal="pressed" from="Level Select/Control/btn_back_to_main_menu" to="." method="_on_btn_back_to_main_menu_pressed"]

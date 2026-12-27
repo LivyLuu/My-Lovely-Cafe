@@ -292,5 +292,7 @@ func _on_vision_area_body_entered(body: Node3D) -> void:
 		return
 
 func _on_vision_area_body_exited(body: Node3D) -> void:
-		if body == treat_check:
-		treat_cup = null   # picked back up, so it's not for sale anymore
+	var treat_check := get_node_or_null("Crunchy Treat") as Area3D
+	if body == treat_check:
+		print("treat left area")
+	treat_check = null   # picked back up, so it's not for sale anymore

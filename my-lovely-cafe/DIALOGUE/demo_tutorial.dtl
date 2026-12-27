@@ -15,7 +15,7 @@
 - That's a bit rude, don't you think? | [hand="true"]
 	"Grandpa Cat": What is? [pause = 1.0] Facts?
 - Bitch, I aged like fine wine. | [hand="true"]
-	"Grandpa Cat": ...  [pause = 1.0] The finest of box wine?
+	"Grandpa Cat": ...  [pause = 1.0] Box wine?
 - Wow, okay... | [hand="true"]
 [beat]
 [scene_trigger type="signal" signal="start_day"]
@@ -24,8 +24,9 @@
 "Grandpa Cat": looks like he wants a coffee [next_ui]
 "Grandpa Cat": why don't you fetch him a cup? [next_ui]
 "Grandpa Cat": Use the B button to open your recipe menu. [next_ui]
-"Grandpa Cat": If you are ever lost all recipes can be found in there [next_ui]
-"Grandpa Cat": Go ahead and give it a shot.
+"Grandpa Cat": If you are ever lost or dont know how to make something. All recipes can be found in there [next_ui]
+"Grandpa Cat": Go ahead and give it a try.
+[scene_trigger]
 [scene_trigger nodes="["UI/UI_arrow"]"]
 [wait_for_item item="PROPS/GlassCup"]
 [scene_trigger type="destroy" nodes="["UI/SFX_Mission_Highlight", "UI/UI_arrow"]"]

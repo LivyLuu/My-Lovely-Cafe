@@ -114,3 +114,7 @@ func _current_menu_in_game() -> void:
 func _on_btn_coffee_recipe_pressed() -> void:
 	$Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/RecipeDisplay.show()
 	$Recipes/Control/MarginContainer/MarginContainer/VBoxContainer/TabContainer/Drinks/MarginContainer.show()
+
+
+func _on_btn_recipes_pressed() -> void:
+	recipe_menu.show()
