@@ -6,8 +6,9 @@
 [ext_resource type="Material" uid="uid://csh1cue87v48p" path="res://ASSETS/M/M_white.tres" id="3_jf8k0"]
 [ext_resource type="Material" uid="uid://daxst8uvgm34s" path="res://ASSETS/M/M_black.tres" id="4_3adhr"]
 
-[node name="controller_hands_R" unique_id=485016890 instance=ExtResource("1_prb25")]
+[node name="controller_hands_R" unique_id=485016890 node_paths=PackedStringArray("highlight_mesh") instance=ExtResource("1_prb25")]
 script = ExtResource("2_jf8k0")
+highlight_mesh = NodePath("R_Controller")
 
 [node name="R_Controller" parent="." index="0" unique_id=52649525]
 surface_material_override/0 = ExtResource("2_et4l6")
