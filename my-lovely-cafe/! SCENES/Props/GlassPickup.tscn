@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://lb3cdvlvg2tg" path="res://SCRIPTS/Stations/item_container.gd" id="12_onmrm"]
 [ext_resource type="Script" uid="uid://cmxfvi84u2jci" path="res://SCRIPTS/helpers/spill_timer.gd" id="13_xqqwx"]
 [ext_resource type="Shader" uid="uid://c7tj7pybqon4n" path="res://SCRIPTS/Shaders/pour_effect.gdshader" id="14_m3gr8"]
+[ext_resource type="Script" uid="uid://dropid82wcpsu" path="res://SCRIPTS/props/on_hover_highlight.gd" id="15_4xv7v"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_m3gr8"]
 height = 0.121435545
@@ -155,4 +156,11 @@ transform = Transform3D(0.02167148, 0, 0, 0, 0.15008251, 0, 0, 0, 0.024783084, 0
 mesh = SubResource("CylinderMesh_4xv7v")
 surface_material_override/0 = SubResource("ShaderMaterial_rmnyx")
 
+[node name="HoverHighlight" type="Node" parent="." index="10" unique_id=855420625 node_paths=PackedStringArray("highlight_mesh", "pickable")]
+script = ExtResource("15_4xv7v")
+highlight_mesh = NodePath("../glass/Cube_001")
+pickable = NodePath("..")
+
 [connection signal="timeout" from="Spill_Timer" to="Spill_Timer" method="_on_timeout"]
+
+[editable path="glass"]

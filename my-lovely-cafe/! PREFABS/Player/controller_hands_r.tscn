@@ -2,10 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://g5gbbsjq1yuy" path="res://ASSETS/3D/player/controller_hands_R.fbx" id="1_prb25"]
 [ext_resource type="Material" uid="uid://02ifn11xdao4" path="res://ASSETS/M/Cats/m_eye.tres" id="2_et4l6"]
+[ext_resource type="Script" uid="uid://oyftuyrfndf8" path="res://SCRIPTS/Player/reactive_controller_hands.gd" id="2_jf8k0"]
 [ext_resource type="Material" uid="uid://csh1cue87v48p" path="res://ASSETS/M/M_white.tres" id="3_jf8k0"]
 [ext_resource type="Material" uid="uid://daxst8uvgm34s" path="res://ASSETS/M/M_black.tres" id="4_3adhr"]
 
 [node name="controller_hands_R" unique_id=485016890 instance=ExtResource("1_prb25")]
+script = ExtResource("2_jf8k0")
 
 [node name="L_Controller" parent="." index="0" unique_id=1904942717]
 surface_material_override/0 = ExtResource("2_et4l6")
