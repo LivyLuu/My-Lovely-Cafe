@@ -3,6 +3,7 @@ extends Node3D
 @onready var controller: XRController3D = get_parent() # the RightHand controller
 @export var highlight_mesh: MeshInstance3D
 @export var player_hand: Node3D
+@export var root_node: Node3D
 
 func _ready() -> void:
 	controller.button_pressed.connect(_on_button_pressed)
@@ -18,7 +19,7 @@ func _process(_delta: float) -> void:
 	highlight_mesh.set("blend_shapes/B_Button_Pressed", float(controller.is_button_pressed("by_button")))
 	SignalBus.highlight_x_btn.connect(highlight_x)
 	SignalBus.tutorial_hands.connect(tutorial_hands_on)
-	$".".hide()
+	SignalBus.tutorial_hands_disabled.connect(tutorial_hands_off)
 	
 func _on_button_pressed(action: String) -> void:
 	if action == "trigger_click":
@@ -39,10 +40,10 @@ func highlight_x() -> void:
 
 func tutorial_hands_on() -> void:
 	print("tutorial hands on")
-	$".".show()
+	root_node.show()
 	player_hand.hide()
 	
 func tutorial_hands_off() -> void:
 	print("tutorial hands off")
-	$".".hide()
+	root_node.hide()
 	player_hand.show()
