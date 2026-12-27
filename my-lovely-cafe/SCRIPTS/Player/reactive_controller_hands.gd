@@ -19,11 +19,12 @@ func _process(_delta: float) -> void:
 
 func _on_button_pressed(action: String) -> void:
 	if action == "trigger_click":
-		print(controller.name, " trigger clicked")
 		highlight_mesh.set("blend_shapes/Trigger_Click", 1.0)
 	if action == "grip_click":
-		print(controller.name, " grip clicked")
+		highlight_mesh.set("blend_shapes/Grip_Click", 1.0)
 		
 func _on_button_released(action: String) -> void:
 	if action == "trigger_click":
 		print(controller.name, " trigger let go")
+	if action == "grip_click":
+		print(controller.name, " grip let go")
